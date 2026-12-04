@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the music archive of Iku Hoshifuri.">
+  <title>Music Archive | Iku Hoshifuri Music Box</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #f5f1ff;
+      background:
+        radial-gradient(ellipse at 80% 10%, #39315e 0%, transparent 38%),
+        linear-gradient(145deg, #101329, #191a39 55%, #252044);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 7%;
+      border-bottom: 1px solid #ffffff18;
+    }
+
+    .logo {
+      color: #e5d9ff;
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: #d4cce9;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover, nav a.active {
+      color: white;
+    }
+
+    .container {
+      width: min(1100px, 88%);
+      margin: 0 auto;
+      padding: 65px 0 90px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .eyebrow {
+      color: #c8b8ed;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 6vw, 58px);
+      font-weight: normal;
+      margin-bottom: 18px;
+    }
+
+    .intro p {
+      color: #c4bfd7;
+      line-height: 1.8;
+      max-width: 570px;
+      margin: auto;
+    }
+
+    .archive-tools {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      border: 1px solid #ffffff25;
+      border-radius: 10px;
+      background: #ffffff0b;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: #bba8ed;
+    }
+
+    .search::placeholder {
+      color: #a9a2c3;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .filter {
+      padding: 10px 17px;
+      border: 1px solid #ffffff25;
+      border-radius: 24px;
+      background: #ffffff08;
+      color: #d4cce9;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .filter:hover, .filter.active {
+      background: #a58bd533;
+      border-color: #bba8ed;
+      color: white;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 15px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 25px;
+    }
+
+    .count {
+      color: #a9a2c3;
+      font-size: 13px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 65px 20px;
+      border: 1px solid #ffffff18;
+      border-radius: 16px;
+      background: #ffffff08;
+    }
+
+    .empty-state .moon {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .empty-state h3 {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .empty-state p {
+      color: #aaa4c4;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8985a8;
+      font-size: 12px;
+      border-top: 1px solid #ffffff18;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 12px;
+      }
+
+      .container {
+        padding-top: 45px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="index.html">✦ IKU MUSIC BOX</a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="archive.html" class="active">Archive</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">A Musical Universe</p>
+      <h1>Music Archive</h1>
+      <p>
+        Explore a collection of songs, covers, collaborations,
+        and memorable singing performances from Iku Hoshifuri.
+        Every song holds a little memory in this universe.
+      </p>
+    </section>
+
+    <section class="archive-tools">
+      <input
+        class="search"
+        id="searchInput"
+        type="search"
+        placeholder="Search songs, artists, or titles..."
+        aria-label="Search music archive"
+      >
+    </section>
+
+    <section class="filters" aria-label="Music categories">
+      <button class="filter active" data-category="all">All</button>
+      <button class="filter" data-category="original">Original Songs</button>
+      <button class="filter" data-category="cover">Solo Covers</button>
+      <button class="filter" data-category="collab">Duets & Collaborations</button>
+      <button class="filter" data-category="karaoke">Karaoke Archive</button>
+      <button class="filter" data-category="special">Special Performances</button>
+      <button class="filter" data-category="misc">Shorts & Misc.</button>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>All Songs & Performances</h2>
+        <span class="count" id="resultCount">Catalog coming soon</span>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="moon">☾</div>
+        <h3>The collection is taking shape</h3>
+        <p>
+          The music catalog is currently being organized.
+          Please come back soon to explore Iku's musical universe.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    A fan-made archive dedicated to Iku Hoshifuri.
+    <br><br>
+    Made with love under the same starry sky ✦
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const filters = document.querySelectorAll(".filter");
+
+    searchInput.addEventListener("input", function () {
+      // Search functionality will be connected to the song catalog later.
+    });
+
+    filters.forEach(function (button) {
+      button.addEventListener("click", function () {
+        filters.forEach(function (item) {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
