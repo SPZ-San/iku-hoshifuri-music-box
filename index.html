@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A little universe filled with music — an Iku Hoshifuri music archive.">
+  <title>Iku Hoshifuri Music Box</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #f5f1ff;
+      background:
+        radial-gradient(ellipse at 75% 20%, #39315e 0%, transparent 38%),
+        linear-gradient(145deg, #101329, #191a39 55%, #252044);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 7%;
+      border-bottom: 1px solid #ffffff18;
+    }
+
+    .logo {
+      color: #e5d9ff;
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #d4cce9;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    main {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero {
+      max-width: 720px;
+    }
+
+    .moon {
+      font-size: 64px;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 20px #c7b3ff88);
+    }
+
+    .eyebrow {
+      color: #c8b8ed;
+      letter-spacing: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 6vw, 62px);
+      font-weight: normal;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .description {
+      color: #c4bfd7;
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 0 auto 32px;
+      max-width: 520px;
+    }
+
+    .archive-button {
+      display: inline-block;
+      padding: 14px 30px;
+      border: 1px solid #bba8ed;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      background: #a58bd522;
+      transition: 0.25s;
+    }
+
+    .archive-button:hover {
+      background: #a58bd544;
+      box-shadow: 0 0 24px #a58bd544;
+    }
+
+    .coming-soon {
+      margin-top: 55px;
+      color: #a9a2c3;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8985a8;
+      font-size: 12px;
+      border-top: 1px solid #ffffff18;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 12px;
+      }
+
+      main {
+        min-height: 70vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">✦ IKU MUSIC BOX</div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#archive">Archive</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="moon">☾</div>
+
+      <p class="eyebrow">A Musical Universe</p>
+
+      <h1>Iku Hoshifuri<br>Music Box</h1>
+
+      <p class="description">
+        A little universe filled with music.
+        Discover songs, covers, collaborations,
+        and memorable singing performances
+        from Iku Hoshifuri.
+      </p>
+
+      <a class="archive-button" href="#archive">
+        Explore the Archive ✦
+      </a>
+
+      <p class="coming-soon" id="archive">
+        ✧ THE ARCHIVE IS TAKING SHAPE ✧
+      </p>
+    </section>
+  </main>
+
+  <footer id="about">
+    A fan-made archive dedicated to Iku Hoshifuri.
+    <br><br>
+    Made with love under the same starry sky ✦
+  </footer>
+</body>
+</html>
