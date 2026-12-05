@@ -184,6 +184,37 @@ body{padding-bottom:118px}
   .song-id{top:14px;right:14px}
 }
 
+
+/* Mobile layout refinements */
+@media(max-width:650px){
+  .player-video{
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+  }
+}
+@media(max-width:380px){
+  .player-volume{
+    gap:6px;
+    padding-right:0;
+  }
+  .player-volume input{
+    width:clamp(76px,30vw,110px);
+    flex:0 1 110px;
+    min-width:76px;
+  }
+  .player-video-toggle{
+    width:96px;
+    flex:0 0 96px;
+    font-size:10px;
+    padding-left:6px;
+    padding-right:6px;
+  }
+  .player-video-shell{
+    width:min(300px,92vw);
+  }
+}
+
 </style>
 </head>
 <body>
