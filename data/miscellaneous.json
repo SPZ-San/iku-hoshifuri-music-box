@@ -92,9 +92,10 @@
     "id": "M012",
     "title": "My coconuts",
     "type": "Short",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "videoId": "g_RQMyaKBis",
+    "url": "https://www.youtube.com/watch?v=g_RQMyaKBis",
+    "status": "verified",
+    "sourceNote": "Video ID matched to the indexed video titled 'My coconuts' with Iku Hoshifuri channel description; cross-checked against public video metadata."
   },
   {
     "id": "M013",
