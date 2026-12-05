@@ -6,4 +6,4 @@ A little universe filled with her majestic voice — an Iku Hoshifuri music arch
 
 - Website: https://spz-san.github.io/iku-hoshifuri-music-box/
 - Music Archive: https://spz-san.github.io/iku-hoshifuri-music-box/archive.html
-- Repository: https://github.com/SPZ-San/iku-hoshififuri-music-box
+- Repository: https://github.com/SPZ-San/iku-hoshifuri-music-box
