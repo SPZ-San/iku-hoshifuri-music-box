@@ -1007,5 +1007,49 @@
     "url": "https://www.youtube.com/watch?v=qaYIf07ZlrU",
     "publishedAt": "2023-08-14",
     "status": "verified"
+  },
+  {
+    "id": "P073",
+    "songId": "S080",
+    "title": "KODOMOi & Iku Hoshifuri - Isshoni (Official Lyric Video)",
+    "performers": [
+      "Iku Hoshifuri",
+      "KODOMOi"
+    ],
+    "type": "Original song / lyric video",
+    "videoId": "8U-ooqmOrI8",
+    "url": "https://www.youtube.com/watch?v=8U-ooqmOrI8",
+    "publishedAt": "2021-05-30",
+    "status": "verified"
+  },
+  {
+    "id": "P074",
+    "songId": "S081",
+    "title": "【PRISM Projectが全員で歌ってみた】うまぴょい伝説 (Umapyoi Densetsu)【Cover】",
+    "performers": [
+      "Luto Araka",
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Rita Kamishiro",
+      "Meno Ibuki"
+    ],
+    "type": "Group cover",
+    "videoId": "3I-E7LcHaSw",
+    "url": "https://www.youtube.com/watch?v=3I-E7LcHaSw",
+    "publishedAt": "2021-05-27",
+    "status": "verified"
+  },
+  {
+    "id": "P075",
+    "songId": "S082",
+    "title": "NATSU☆Shiyouze! (NATSU☆しようぜ!)",
+    "performers": [
+      "PRISM Project Gen 1–2"
+    ],
+    "type": "Group cover",
+    "videoId": "NAT1EOgsR44",
+    "url": "https://www.youtube.com/watch?v=NAT1EOgsR44",
+    "publishedAt": "2021-06-20",
+    "status": "verified"
   }
 ]
