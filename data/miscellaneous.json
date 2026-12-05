@@ -302,5 +302,32 @@
     "videoId": null,
     "url": null,
     "status": "needs_review"
+  },
+  {
+    "id": "M039",
+    "title": "My love for you is as big as...",
+    "type": "Original short",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review",
+    "sourceNote": "Title transcribed from user-provided Covers / Originals playlist screenshot; full title/Video ID not legible."
+  },
+  {
+    "id": "M040",
+    "title": "I'm addicted",
+    "type": "Short cover",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review",
+    "sourceNote": "Title transcribed from user-provided Covers / Originals playlist screenshot; exact stylization/Video ID needs source verification."
+  },
+  {
+    "id": "M041",
+    "title": "STRONG WINDS ALLBACK",
+    "type": "Short / music clip",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review",
+    "sourceNote": "Title transcribed from user-provided Covers / Originals playlist screenshot; exact title/Video ID needs source verification."
   }
 ]
