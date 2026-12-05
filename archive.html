@@ -521,11 +521,12 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
     }
 
     function matchesCategory(entry) {
+      const categories = entry.categories || [entry.category];
       if (activeCategory === "all") return true;
-      if (activeCategory === "misc") return entry.category === "misc";
-      if (activeCategory === "original") return ["original", "original_remix"].includes(entry.category);
-      if (activeCategory === "cover") return entry.category === "cover";
-      if (activeCategory === "collaboration") return ["collaboration", "group_collaboration"].includes(entry.category);
+      if (activeCategory === "misc") return categories.includes("misc");
+      if (activeCategory === "original") return categories.some(category => ["original", "original_remix"].includes(category));
+      if (activeCategory === "cover") return categories.includes("cover");
+      if (activeCategory === "collaboration") return categories.some(category => ["collaboration", "group_collaboration"].includes(category));
       return true;
     }
 
@@ -587,7 +588,7 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
         return '<article class="song-card"><div class="song-card-layout">' +
           '<div class="song-card-content">' +
           '<div class="song-top"><h3>' + escapeHTML(entry.title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
-          '<p class="song-meta">' + escapeHTML(categoryLabel(entry.category || "misc")) +
+          '<p class="song-meta">' + escapeHTML((entry.categories || [entry.category || "misc"]).map(categoryLabel).join(" · ")) +
           (entry.type ? " · " + escapeHTML(entry.type) : "") + '</p>' +
           '<span class="status ' + (verified ? 'verified' : 'review') + '">' + statusText + '</span>' +
           videoLinks + performanceHTML +
