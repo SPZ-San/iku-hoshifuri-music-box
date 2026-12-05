@@ -373,18 +373,18 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
 .vinyl-caption{position:absolute;left:clamp(245px,39%,430px);right:clamp(170px,19%,230px);top:50%;transform:translateY(-50%);color:#cdbddd;line-height:1.5;min-width:0;z-index:2}
 .vinyl-caption strong{display:block;color:#fff4ff;font-family:Georgia,serif;font-size:clamp(20px,2.7vw,30px);font-weight:normal;letter-spacing:.005em;text-transform:none;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 14px #d8a8f355}
 .vinyl-caption span{display:block;color:#c9b6dd;font-size:clamp(10px,1vw,12px);letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.audio-visualizer{position:absolute;right:clamp(25px,4%,52px);top:50%;transform:translateY(-50%);height:72px;width:clamp(100px,13%,150px);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;z-index:2;border-left:1px solid rgba(220,190,245,.15)}
-.audio-visualizer span{display:block;width:5px;height:8px;flex:1;max-width:8px;border-radius:8px;background:linear-gradient(180deg,#f7c8eb 0%,#bb8ce1 48%,#7c83d8 100%);box-shadow:0 0 8px #c99be866;transform:scaleY(.18);transform-origin:center;opacity:.5}
-.vinyl-deck.is-playing .audio-visualizer span{opacity:1;animation:visualizer-dance .72s ease-in-out infinite alternate}
-.vinyl-deck.is-playing .audio-visualizer span:nth-child(2n){animation-duration:.48s}
-.vinyl-deck.is-playing .audio-visualizer span:nth-child(3n){animation-duration:.9s}
-.vinyl-deck.is-playing .audio-visualizer span:nth-child(4n){animation-duration:.62s}
-@keyframes visualizer-dance{0%{transform:scaleY(.18)}25%{transform:scaleY(.55)}55%{transform:scaleY(1)}100%{transform:scaleY(.32)}}
+.audio-visualizer-wrap{position:absolute;right:clamp(18px,3%,42px);top:50%;transform:translateY(-50%);width:clamp(190px,24%,280px);height:104px;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:8px;padding-left:14px;border-left:1px solid rgba(220,190,245,.2)}
+.audio-visualizer{height:76px;width:100%;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
+.audio-visualizer span{display:block;flex:1;max-width:9px;height:100%;border-radius:8px;background:linear-gradient(180deg,#f7c8eb 0%,#bb8ce1 48%,#7c83d8 100%);box-shadow:0 0 10px #c99be866;transform:scaleY(.035);transform-origin:center;opacity:.72;transition:transform 55ms linear}
+.visualizer-enable{align-self:center;border:1px solid rgba(220,190,245,.28);border-radius:20px;padding:4px 12px;background:rgba(18,12,32,.7);color:#e8d8f5;font:600 9px inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.visualizer-enable:hover{background:rgba(122,78,151,.45);border-color:#e8b8ed}
+.visualizer-enable:disabled{opacity:.6;cursor:wait}
+.audio-visualizer-wrap.is-live .visualizer-enable{color:#ffc8e9;border-color:#d68ec9}
 .vinyl-state{position:absolute;right:clamp(38px,4vw,58px);bottom:clamp(29px,3vw,38px);display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid rgba(202,174,255,.2);border-radius:30px;background:rgba(16,11,28,.48);color:#d9c8e9;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
 .vinyl-state::before{content:"";width:6px;height:6px;border-radius:50%;background:#9b83b5}
 .vinyl-deck.is-playing~.vinyl-state::before{background:#f18bc8;box-shadow:0 0 8px #f18bc8}
-@media(max-width:700px){.turntable-panel{margin-top:18px}.vinyl-deck{height:132px}.vinyl-platter{left:24px;top:11px}.tonearm-pivot{left:122px;top:17px}.tonearm{left:129px;top:24px;width:86px}.vinyl-caption{left:220px;right:125px}.vinyl-caption strong{font-size:clamp(17px,3vw,23px)}.audio-visualizer{right:12px;width:96px;gap:3px;height:60px}.audio-visualizer span{width:4px}.vinyl-state{right:30px;bottom:27px}}
-@media(max-width:430px){.turntable-panel{padding:15px}.turntable-heading{align-items:flex-start}.turntable-heading-copy{display:block}.turntable-chip{font-size:8px;padding:5px 7px}.vinyl-deck{height:142px}.vinyl-platter{left:12px;top:16px;width:104px;height:104px}.vinyl-record{width:94px;height:94px}.vinyl-record::before{inset:27px}.tonearm-pivot{left:105px;top:20px}.tonearm{left:112px;top:27px;width:80px}.vinyl-caption{left:132px;right:72px;top:43%}.vinyl-caption strong{font-size:clamp(12px,3.5vw,16px);margin-bottom:3px}.vinyl-caption span{font-size:7px;letter-spacing:.04em}.audio-visualizer{right:5px;width:62px;height:48px;gap:2px;padding:0 4px}.audio-visualizer span{width:3px;max-width:5px}.vinyl-state{right:12px;bottom:20px;font-size:7px;padding:4px 7px}}
+@media(max-width:700px){.turntable-panel{margin-top:18px}.vinyl-deck{height:150px}.vinyl-platter{left:24px;top:20px}.tonearm-pivot{left:122px;top:26px}.tonearm{left:129px;top:33px;width:86px}.vinyl-caption{left:220px;right:clamp(175px,27%,205px)}.vinyl-caption strong{font-size:clamp(17px,3vw,23px)}.audio-visualizer-wrap{right:10px;width:clamp(145px,25%,185px);height:104px;padding-left:9px}.audio-visualizer{height:70px;gap:3px}.audio-visualizer span{max-width:7px}.visualizer-enable{font-size:8px;padding:4px 8px}.vinyl-state{right:30px;bottom:27px}}
+@media(max-width:430px){.turntable-panel{padding:15px}.turntable-heading{align-items:flex-start}.turntable-heading-copy{display:block}.turntable-chip{font-size:8px;padding:5px 7px}.vinyl-deck{height:170px}.vinyl-platter{left:12px;top:32px;width:104px;height:104px}.vinyl-record{width:94px;height:94px}.vinyl-record::before{inset:27px}.tonearm-pivot{left:105px;top:36px}.tonearm{left:112px;top:43px;width:80px}.vinyl-caption{left:132px;right:10px;top:18%;transform:none}.vinyl-caption strong{font-size:clamp(12px,3.5vw,16px);margin-bottom:3px}.vinyl-caption span{font-size:7px;letter-spacing:.04em}.audio-visualizer-wrap{left:132px;right:10px;bottom:10px;top:auto;transform:none;width:auto;height:58px;padding-left:0;border-left:0;gap:3px}.audio-visualizer{height:34px;gap:2px}.audio-visualizer span{max-width:6px}.visualizer-enable{font-size:7px;padding:3px 8px}.vinyl-state{right:12px;bottom:20px;font-size:7px;padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){.vinyl-record{animation:none!important}.tonearm{transition:none}}
 
 </style>
@@ -426,8 +426,11 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
         <div class="vinyl-platter"><div class="vinyl-record"></div></div>
         <div class="tonearm-pivot"></div><div class="tonearm"></div>
         <div class="vinyl-caption"><strong id="turntableTrackTitle">Choose a song to begin</strong><span id="turntableTrackArtist">Iku Hoshifuri · Music Box</span></div>
-        <div class="audio-visualizer" id="audioVisualizer" role="img" aria-label="Audio visualizer, animated while music is playing">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <div class="audio-visualizer-wrap">
+          <div class="audio-visualizer" id="audioVisualizer" role="img" aria-label="Live audio frequency visualizer">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <button class="visualizer-enable" id="enableAudioVisualizer" type="button">Enable live audio</button>
         </div>
       </div>
       <div class="vinyl-state" id="turntableState" aria-live="polite">Waiting for a song</div>
@@ -670,6 +673,85 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
     function updatePlayerStatus(message) {
       document.getElementById("playerStatus").textContent = message;
     }
+
+    let visualizerContext = null;
+    let visualizerStream = null;
+    let visualizerFrame = 0;
+    let visualizerAnalyser = null;
+    let visualizerData = null;
+
+    function stopLiveVisualizer() {
+      if (visualizerFrame) cancelAnimationFrame(visualizerFrame);
+      visualizerFrame = 0;
+      if (visualizerStream) visualizerStream.getTracks().forEach(track => track.stop());
+      visualizerStream = null;
+      if (visualizerContext) visualizerContext.close().catch(() => {});
+      visualizerContext = null;
+      visualizerAnalyser = null;
+      visualizerData = null;
+      document.getElementById("audioVisualizer").querySelectorAll("span").forEach(bar => { bar.style.transform = "scaleY(.035)"; });
+      document.getElementById("audioVisualizer").parentElement.classList.remove("is-live");
+      document.getElementById("enableAudioVisualizer").textContent = "Enable live audio";
+    }
+
+    function drawLiveVisualizer() {
+      if (!visualizerAnalyser || !visualizerData) return;
+      visualizerAnalyser.getByteFrequencyData(visualizerData);
+      const bars = document.getElementById("audioVisualizer").querySelectorAll("span");
+      const usableBins = Math.min(visualizerData.length, 64);
+      bars.forEach((bar, index) => {
+        const start = Math.floor(Math.pow(index / bars.length, 1.65) * usableBins);
+        const end = Math.max(start + 1, Math.floor(Math.pow((index + 1) / bars.length, 1.65) * usableBins));
+        let peak = 0;
+        for (let bin = start; bin < end; bin++) peak = Math.max(peak, visualizerData[bin]);
+        const level = Math.max(.035, Math.min(1, peak / 190));
+        bar.style.transform = "scaleY(" + level.toFixed(3) + ")";
+      });
+      visualizerFrame = requestAnimationFrame(drawLiveVisualizer);
+    }
+
+    async function startLiveVisualizer() {
+      const button = document.getElementById("enableAudioVisualizer");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        button.textContent = "Browser not supported";
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Choose this tab…";
+      try {
+        visualizerStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { displaySurface: "browser" },
+          audio: true
+        });
+        if (!visualizerStream.getAudioTracks().length) {
+          stopLiveVisualizer();
+          button.textContent = "Share tab audio to enable";
+          return;
+        }
+        visualizerContext = new (window.AudioContext || window.webkitAudioContext)();
+        await visualizerContext.resume();
+        visualizerAnalyser = visualizerContext.createAnalyser();
+        visualizerAnalyser.fftSize = 256;
+        visualizerAnalyser.smoothingTimeConstant = 0.78;
+        visualizerData = new Uint8Array(visualizerAnalyser.frequencyBinCount);
+        const source = visualizerContext.createMediaStreamSource(visualizerStream);
+        source.connect(visualizerAnalyser);
+        document.getElementById("audioVisualizer").parentElement.classList.add("is-live");
+        button.textContent = "Live audio · Stop";
+        visualizerStream.getTracks().forEach(track => track.addEventListener("ended", stopLiveVisualizer, { once: true }));
+        visualizerFrame = requestAnimationFrame(drawLiveVisualizer);
+      } catch (error) {
+        stopLiveVisualizer();
+        button.textContent = error && error.name === "NotAllowedError" ? "Permission needed · Try again" : "Could not start · Try again";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.getElementById("enableAudioVisualizer").addEventListener("click", () => {
+      if (visualizerStream) stopLiveVisualizer();
+      else startLiveVisualizer();
+    });
 
     function setTurntablePlaying(playing) {
       turntableDeck.classList.toggle("is-playing", Boolean(playing));
