@@ -817,10 +817,14 @@
     "title": "High School Musical - We're All In This Together",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "lVCzSALZrHY"
+    ],
+    "status": "verified",
     "publishedAt": "2023-05-29",
-    "originalArtist": "High School Musical cast"
+    "originalArtist": "High School Musical cast",
+    "youtubeUrl": "https://www.youtube.com/watch?v=lVCzSALZrHY",
+    "sourceNote": "Video URL supplied by the user."
   },
   {
     "id": "S074",
