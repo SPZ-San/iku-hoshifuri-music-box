@@ -225,7 +225,7 @@ loadSchedule();
     layer.replaceChildren();
     const roll=Math.random();
     const count=roll<.34?0:roll<.67?1:2;
-    const kinds=count===2?["sagittarius","aquarius"]:[Math.random()<.5?"sagittarius":"aquarius"];
+    const kinds=count===2?["sagittarius","aquarius"]:count===1?[Math.random()<.5?"sagittarius":"aquarius"]:[];
     const chosen=chooseSlots(count);
     kinds.forEach((kind,index)=>makeFigure(kind,chosen[index]));
     window.setTimeout(cycle,15000+Math.random()*17000);
