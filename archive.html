@@ -76,7 +76,7 @@ body{padding-bottom:118px}
 .player-volume{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#e8d8f0}
 .player-volume input{width:100px;accent-color:var(--pink);cursor:pointer}
 .player-status{font-size:10px;color:#c9bad9;margin-top:4px}
-.player-video-shell{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s linear .36s;position:fixed;z-index:49;left:auto;top:auto;right:max(4%,calc((100% - 1120px)/2));bottom:104px;width:320px;border:1px solid #f18bc899;border-radius:14px;overflow:hidden;background:#090512;box-shadow:0 12px 40px #090512aa;touch-action:none}.player-video-shell.active{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s}.player-video-shell.hidden{visibility:hidden;opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s linear .36s}.player-video-toolbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;background:linear-gradient(90deg,#241735,#55224e);color:#f6eafa;font-size:11px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}.player-video-toolbar:active{cursor:grabbing}.player-video-shell.dragging{transition:none!important;transform:none!important}.player-video-toolbar button{border:0;background:transparent;color:#fff;font-size:16px;cursor:pointer;padding:2px 6px}.player-video{width:320px;height:200px;background:#090512}.player-video iframe{width:100%;height:100%;border:0}.player-video-toggle{border:1px solid #f18bc899;border-radius:16px;background:#bd4f9c33;color:#fff0fa;padding:7px 10px;cursor:pointer;font-size:11px}.player-video-toggle:hover{background:#bd4f9c66;border-color:var(--pink)}
+.player-video-shell{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s linear .36s;position:fixed;z-index:60;left:auto;top:auto;right:max(4%,calc((100% - 1120px)/2));bottom:104px;width:320px;border:1px solid #f18bc899;border-radius:14px;overflow:hidden;background:#090512;box-shadow:0 12px 40px #090512aa;touch-action:none}.player-video-shell.active{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s}.player-video-shell.hidden{visibility:hidden;opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s linear .36s}.player-video-toolbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;background:linear-gradient(90deg,#241735,#55224e);color:#f6eafa;font-size:11px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}.player-video-toolbar:active{cursor:grabbing}.player-video-shell.dragging{transition:none!important;transform:none!important}.player-video-toolbar button{border:0;background:transparent;color:#fff;font-size:16px;cursor:pointer;padding:2px 6px}.player-video{width:320px;height:200px;background:#090512}.player-video iframe{width:100%;height:100%;border:0}.player-video-toggle{border:1px solid #f18bc899;border-radius:16px;background:#bd4f9c33;color:#fff0fa;padding:7px 10px;cursor:pointer;font-size:11px}.player-video-toggle:hover{background:#bd4f9c66;border-color:var(--pink)}
 .play-in-player{display:inline-block;margin-top:12px;margin-right:7px;padding:7px 12px;border:1px solid #f18bc899;border-radius:18px;color:#fff0fa;background:#bd4f9c33;cursor:pointer;font-size:11px}
 .play-in-player:hover{background:#bd4f9c66;border-color:var(--pink-soft)}
 @media(max-width:700px){
@@ -165,14 +165,16 @@ body{padding-bottom:118px}
       <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
       <button class="player-video-toggle" id="showMiniPlayer" type="button" aria-controls="miniPlayerShell" aria-expanded="false">Show video ↑</button>
     </div>
-    <div class="player-video-shell" id="miniPlayerShell">
+
+  </section>
+
+  <div class="player-video-shell" id="miniPlayerShell">
       <div class="player-video-toolbar" id="miniPlayerDragHandle">
         <span>IKU MUSIC BOX · MINI PLAYER</span>
         <button id="hideMiniPlayer" type="button" aria-label="Hide mini-player" title="Hide video">↓</button>
       </div>
       <div class="player-video" id="youtubePlayer"></div>
     </div>
-  </section>
 
   <footer>
     A fan-made archive dedicated to Iku Hoshifuri.<br><br>
