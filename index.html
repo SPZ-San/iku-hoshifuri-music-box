@@ -146,7 +146,10 @@ header,main,footer,.container{position:relative;z-index:1}
 
 
 /* Randomly appearing constellation pair */
-.constellation-layer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+/* Keep page content above the decorative constellation layer. */
+main,.container{position:relative;z-index:1}
+
+.constellation-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .constellation-figure{position:absolute;width:clamp(145px,22vw,230px);opacity:0;filter:drop-shadow(0 0 10px rgba(206,177,255,.28));will-change:opacity,transform}
 .constellation-figure svg{display:block;width:100%;overflow:visible}
 .constellation-figure .constellation-lines{fill:none;stroke:rgba(231,215,255,.88);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520}
