@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Upcoming livestream schedules from PRIMA Project talents.">
+<meta name="description" content="Upcoming livestream and Premiere schedules from PRIMA Project talents.">
 <title>Schedule | Iku Hoshifuri Music Box</title>
 <style>
 *{box-sizing:border-box}:root{--pink:#f18bc8;--soft:#f6c5e2;--white:#fbf8ff;--muted:#c9bad9;--line:#ffffff25}
@@ -36,7 +36,7 @@ main>.eyebrow,main>h1{text-align:center}
 .event{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:20px;align-items:center;padding:20px;border:1px solid #c9b3e833;border-radius:16px;background:linear-gradient(135deg,#ffffff0d,#8c55b512);min-width:0;box-shadow:0 12px 30px #09051222}
 .thumb{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#39204f,#71345f);display:grid;place-items:center;color:#f6c5e2;font-size:28px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.event h3{font:normal 21px/1.35 Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}
+.event h3{font:normal 21px/1.35 Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}.event-type{display:inline-block;margin:0 0 8px;padding:5px 8px;border:1px solid #f18bc899;border-radius:20px;color:#ffd8ed;background:#bd4f9c22;font-size:9px;font-weight:800;letter-spacing:1.2px}.event-type.livestream{border-color:#9e8bd788;color:#dfd4ff;background:#8267b522}
 .event-meta{font-size:13px;line-height:1.7;color:#d0c2e1;margin:0}
 .open-link{display:inline-flex;margin-top:12px;padding:10px 14px;border:1px solid #f18bc899;border-radius:10px;background:#bd4f9c33;color:#fff0fa;text-decoration:none;font-size:11px;font-weight:700}
 .open-link:hover{background:#bd4f9c66;border-color:var(--soft)}
@@ -57,7 +57,7 @@ footer{position:relative;z-index:1;text-align:center;padding:25px;color:#aa9bbd;
 <main>
 <p class="eyebrow">A Weekly Lineup</p>
 <h1>PRIMA Project<br>Schedule</h1>
-<p class="intro">A little space filled with familiar faces and exciting moments. Discover upcoming livestreams, catch up with PRIMA Project talents, and see what each week has in store.</p>
+<p class="intro">A little space filled with familiar faces and exciting moments. Discover upcoming livestreams and Premieres, catch up with PRIMA Project talents, and see what each week has in store.</p>
 <p class="section-label">01 · Select a group</p>
 <div id="groupGrid" class="group-grid" aria-label="Talent groups"></div>
 <section class="talent-panel" aria-label="Select a talent">
@@ -67,7 +67,7 @@ footer{position:relative;z-index:1;text-align:center;padding:25px;color:#aa9bbd;
 <div class="schedule-toolbar"><span id="scheduleRange">Loading schedule…</span><span class="timezone">Times shown in your local timezone</span></div>
 <div id="scheduleContent" class="loading" aria-live="polite">Loading talent and schedule data…</div>
 </main>
-<footer>A fan-made livestream schedule for PRIMA Project talents.</footer>
+<footer>A fan-made schedule of upcoming livestreams and Premieres for PRIMA Project talents.</footer>
 <script>
 const groupGrid=document.getElementById("groupGrid");
 const talentList=document.getElementById("talentList");
@@ -110,8 +110,9 @@ function renderSchedule(){
   return event.talentId===selectedTalent&&event.url&&date&&date>=weekStart&&date<weekEnd&&date>now;
  }).sort((a,b)=>eventDate(a)-eventDate(b));
  const weekLabel=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}).format(weekStart)+" – "+new Intl.DateTimeFormat(undefined,{day:"numeric",month:"long",year:"numeric"}).format(new Date(weekEnd.getTime()-1));
- rangeLabel.textContent=talent.name+" · "+upcoming.length+" upcoming "+(upcoming.length===1?"livestream":"livestreams")+" · "+weekLabel;
- if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams have been announced for <strong>"+escapeHTML(talent.name)+"</strong> for the Monday–Sunday schedule ("+escapeHTML(weekLabel)+").";return;}
+ const liveCount=upcoming.filter(event=>(event.eventType||"livestream")==="livestream").length;const premiereCount=upcoming.filter(event=>event.eventType==="premiere").length;
+ rangeLabel.textContent=talent.name+" · "+upcoming.length+" upcoming event(s) ("+liveCount+" livestream, "+premiereCount+" Premiere) · "+weekLabel;
+ if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams or Premieres have been announced for <strong>"+escapeHTML(talent.name)+"</strong> for the Monday–Sunday schedule ("+escapeHTML(weekLabel)+").";return;}
  const dayGroups=[];
  upcoming.forEach(event=>{
   const date=eventDate(event);
@@ -124,7 +125,8 @@ function renderSchedule(){
   const cards=group.events.map(event=>{
    const date=eventDate(event);const videoId=getVideoId(event.url);
    const image=event.thumbnail||(videoId?"https://i.ytimg.com/vi/"+encodeURIComponent(videoId)+"/hqdefault.jpg":"");
-   return '<article class="event"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><h3>'+escapeHTML(event.title||talent.name+" Livestream")+'</h3><p class="event-meta">'+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">Open YouTube Waiting Room ↗</a></div></article>';
+   const type=event.eventType==="premiere"?"premiere":"livestream";const label=type==="premiere"?"PREMIERE":"LIVESTREAM";const action=type==="premiere"?"Watch Premiere ↗":"Open YouTube Waiting Room ↗";
+   return '<article class="event"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><span class="event-type '+type+'">'+label+'</span><h3>'+escapeHTML(event.title||talent.name+(type==="premiere"?" Premiere":" Livestream"))+'</h3><p class="event-meta">'+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">'+action+'</a></div></article>';
   }).join("");
   return '<section class="day-section"><h2 class="day-heading">'+escapeHTML(new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long"}).format(group.date))+'</h2><div class="events">'+cards+'</div></section>';
  }).join("");
