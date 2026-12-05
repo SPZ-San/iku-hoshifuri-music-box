@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="About Iku Hoshifuri Music Box — a fan-made music archive, a little note about Iku, and a message from its creator.">
+<title>About | Iku Hoshifuri Music Box</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#100d20;--plum:#211431;--plum2:#321747;--violet:#9a50d6;--lavender:#d9c2f3;--pink:#f18bc8;--ice:#cfe3fa;--white:#fbf8ff;--muted:#c9bad9;--line:rgba(217,194,243,.18);--panel:rgba(35,22,55,.72)}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--white);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 78% 16%,#713a9b55 0,transparent 34%),radial-gradient(ellipse at 12% 80%,#4c286a55 0,transparent 35%),linear-gradient(145deg,#100d20,#211431 52%,#171326);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.8;background-image:radial-gradient(1px 1px at 9% 16%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 74% 24%,#f6c5e2 98%,transparent),radial-gradient(1px 1px at 31% 76%,#d9c2f3 98%,transparent);background-size:190px 190px,260px 260px,310px 310px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(18,13,32,.94),rgba(43,25,65,.88),rgba(18,13,32,.94));backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:11px;color:var(--white);font-size:15px;font-weight:800;letter-spacing:1.5px;text-decoration:none}
+.brand-mark{display:inline-flex;width:39px;height:39px;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px #f18bc866)}
+.brand-mark svg{width:100%;height:100%}
+nav{display:flex;gap:28px;flex-wrap:wrap}
+nav a{color:#d8cce8;text-decoration:none;font-size:13px;transition:.2s}
+nav a:hover,nav a.active{color:var(--pink)}
+main{width:min(1080px,88%);margin:auto;padding:76px 0 100px}
+.intro{text-align:center;max-width:760px;margin:0 auto 64px}
+.eyebrow{color:#f6c5e2;letter-spacing:4px;font-size:11px;text-transform:uppercase;margin-bottom:17px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(42px,7vw,68px);line-height:1.08;margin-bottom:20px;text-shadow:0 0 36px rgba(178,137,232,.24)}
+.lead{color:#d1c4df;font-size:16px;line-height:1.9;max-width:680px;margin:auto}
+.section{margin:0 auto 58px}
+.section-heading{margin-bottom:22px}
+.section-heading .eyebrow{margin-bottom:9px}
+h2{font-size:clamp(29px,4vw,39px);color:#f8eaff}
+h3{font-size:23px;color:#f6d9f0;margin-bottom:12px}
+p{color:#d1c4df;line-height:1.85}
+.panel{padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(62,39,86,.68),rgba(25,19,42,.78));box-shadow:0 18px 55px rgba(4,2,12,.18)}
+.profile-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.profile-copy p+p{margin-top:13px}
+.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.fact{padding:15px;border:1px solid rgba(217,194,243,.13);border-radius:14px;background:rgba(13,10,25,.3)}
+.fact small{display:block;color:#c5a9df;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.fact strong{font-size:14px;color:#fff;font-weight:600}
+.timeline{display:grid;gap:0}
+.timeline-item{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.timeline-item:last-child{border-bottom:0;padding-bottom:0}
+.timeline-year{color:#f6c5e2;font-size:12px;letter-spacing:1.3px;font-weight:700}
+.timeline-item p{font-size:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{padding:22px;border-radius:17px;border:1px solid var(--line);background:rgba(31,20,49,.68)}
+.feature .symbol{font-size:25px;color:var(--pink);margin-bottom:13px}
+.feature h3{font-size:20px}
+.creator{text-align:center;max-width:800px;margin:auto}
+.creator .signature{margin-top:20px;color:#f6c5e2;font-family:Georgia,serif;font-size:22px}
+.creator .subsignature{font-size:11px;letter-spacing:1.6px;color:#bda9d2;margin-top:6px}
+.message{position:relative;max-width:850px;margin:auto;text-align:center}
+.message:before{content:"“";position:absolute;top:-48px;left:50%;transform:translateX(-50%);font:100px Georgia,serif;color:rgba(241,139,200,.2)}
+.message p{position:relative;font-family:Georgia,serif;font-size:clamp(17px,2vw,20px);line-height:1.9;color:#eee4f7}
+.message .salutation{color:#f6c5e2;margin-bottom:12px}
+.message .closing{margin-top:18px;color:#f6c5e2}
+.note{font-size:12px;color:#bba9ce;margin-top:20px}
+.source-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+.source-links a,.text-link{color:#e8c7f5;text-decoration:none;border-bottom:1px solid rgba(232,199,245,.45)}
+.source-links a:hover,.text-link:hover{color:#fff}
+.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+.button{display:inline-block;padding:12px 21px;border:1px solid rgba(246,197,226,.6);border-radius:12px;color:#fff;text-decoration:none;background:linear-gradient(120deg,#7745b6,#a44b9c);font-size:13px;font-weight:700}
+.button.secondary{background:rgba(255,255,255,.04);border-color:var(--line)}
+footer{text-align:center;padding:27px 7%;color:#aa9bbd;font-size:12px;border-top:1px solid var(--line);background:rgba(15,11,27,.56)}
+footer a{color:#e8c7f5;text-decoration:none}
+@media(max-width:700px){header{flex-direction:column;gap:14px;padding:16px 5%}nav{justify-content:center;gap:19px}main{width:88%;padding:55px 0 75px}.intro{margin-bottom:45px}.profile-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:1fr;gap:8px}.fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 4 L62 35 L96 50 L62 65 L50 96 L38 65 L4 50 L38 35 Z" fill="#dcecff" stroke="#829bc9" stroke-width="5" stroke-linejoin="round"/><path d="M50 17 L58 41 L83 50 L58 59 L50 83 L42 59 L17 50 L42 41 Z" fill="#f8f5ff" stroke="#9db5dc" stroke-width="3"/><path d="M34 40 L45 43 L45 55 L34 58 Z" fill="#67d9ed"/><path d="M55 43 L67 40 L67 58 L55 55 Z" fill="#7ce6bd"/><path d="M50 54 L60 65 L50 77 L40 65 Z" fill="#f18bc8" stroke="#fff0ff" stroke-width="2"/></svg></span><span>IKU MUSIC BOX</span></a>
+<nav><a href="index.html">Home</a><a href="archive.html">Archive</a><a href="schedule.html">Schedule</a><a class="active" href="about.html">About</a></nav>
+</header>
+<main>
+<section class="intro">
+<p class="eyebrow">A Little More About This Universe</p>
+<h1>About the Music Box</h1>
+<p class="lead">A fan-made space dedicated to the music, memories, and creative journey of Iku Hoshifuri. This is a personal project made to keep the songs and moments we love close at hand.</p>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">The Project</p><h2>About This Project</h2></div>
+<div class="panel">
+<p>Iku Hoshifuri Music Box is a fan-made music archive created to bring together Iku's songs, covers, collaborations, and memorable singing performances in one place. It also offers a music player and a weekly schedule, making it easier to revisit past performances and keep up with upcoming streams and premieres.</p>
+<p style="margin-top:13px">This project is an independent fan creation and is not officially affiliated with Iku Hoshifuri or any agency.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">The Person Behind the Music</p><h2>Meet Iku Hoshifuri</h2></div>
+<div class="profile-grid">
+<div class="panel profile-copy">
+<h3>A Voice from Cosmia</h3>
+<p>Hoshifuri Iku (星降いく) is a Japanese VTuber and singer whose activities are shared with an international audience, primarily in English. Her content includes singing, music releases and covers, gaming, drawing, and relaxed chatting.</p>
+<p>In her character lore, Iku is an alien scientist and creative from Cosmia. Her bright, curious personality and love for creating are part of the world she shares with her community, the Ikumin.</p>
+<p style="margin-top:15px">You can visit her <a class="text-link" href="https://www.youtube.com/@IkuHoshifuri" target="_blank" rel="noopener">official YouTube channel</a> for her latest activities.</p>
+</div>
+<div class="panel">
+<div class="fact-grid">
+<div class="fact"><small>Name</small><strong>Hoshifuri Iku</strong></div>
+<div class="fact"><small>Japanese</small><strong>星降いく</strong></div>
+<div class="fact"><small>Debut</small><strong>January 30, 2021</strong></div>
+<div class="fact"><small>Birthday</small><strong>October 1</strong></div>
+<div class="fact"><small>Former Agency</small><strong>PRISM Project</strong></div>
+<div class="fact"><small>Generation</small><strong>1st Generation · Cosmia</strong></div>
+<div class="fact"><small>Current Status</small><strong>Independent VTuber</strong></div>
+<div class="fact"><small>Fan Name</small><strong>Ikumin</strong></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">From Agency to Independence</p><h2>Her Journey</h2></div>
+<div class="panel timeline">
+<div class="timeline-item"><div class="timeline-year">JANUARY 30, 2021</div><div><h3>Debut as PRISM Project Gen 1</h3><p>Iku debuted as part of PRISM Project's first generation, <em>Cosmia</em>, alongside Aoi Tokimori and Meno Ibuki.</p></div></div>
+<div class="timeline-item"><div class="timeline-year">MAY 2022</div><div><h3>PRISM Project and Sony Music</h3><p>PRISM Project transitioned to management and operation by Sony Music Entertainment (Japan) Inc.</p></div></div>
+<div class="timeline-item"><div class="timeline-year">MARCH 2024</div><div><h3>A New Chapter</h3><p>PRISM Project announced the end of its talent management operations. Iku chose to continue her activities independently, retaining her talent name and character IP.</p></div></div>
+<div class="timeline-item"><div class="timeline-year">TODAY</div><div><h3>Independent VTuber</h3><p>Iku continues to share music, streams, and creative projects with her community. Though her agency chapter has changed, her journey as Iku Hoshifuri continues.</p></div></div>
+</div>
+<p class="note">Historical information is summarized from public announcements and Iku's channel description. For current updates, please refer to her official channels.</p>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">Explore the Archive</p><h2>What You Can Find Here</h2></div>
+<div class="feature-grid">
+<div class="feature"><div class="symbol">♫</div><h3>Music Player</h3><p>Listen to selected songs and performances in one place.</p></div>
+<div class="feature"><div class="symbol">✧</div><h3>Music Archive</h3><p>Explore original songs, solo covers, collaborations, and more.</p></div>
+<div class="feature"><div class="symbol">☾</div><h3>Weekly Schedule</h3><p>Keep track of upcoming livestreams and scheduled premieres.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">A Personal Note</p><h2>A Note from the Creator</h2></div>
+<div class="panel creator">
+<h3>Created by SPZ-San</h3>
+<p>Iku Hoshifuri has been my kami-oshi for a long time. Her music, personality, and the memories she has shared with us have made her journey especially meaningful to me.</p>
+<p style="margin-top:13px">As a longtime fan, I wanted to create something that could bring together the songs, covers, collaborations, and musical moments I have enjoyed throughout the years.</p>
+<p style="margin-top:13px">This Music Box is more than just an archive. It is a small personal project made with appreciation, gratitude, and love for someone who has been my favorite for so long.</p>
+<div class="signature">SPZ-San</div><div class="subsignature">CREATOR OF IKU HOSHIFURI MUSIC BOX</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">For Iku</p><h2>A Message to Iku</h2></div>
+<div class="panel message">
+<p class="salutation">Dear Iku,</p>
+<p>Thank you for all the wonderful songs, streams, and memories you have shared with us. I've been cheering for you for a long time, and I'm truly happy to have witnessed your journey along the way.</p>
+<p style="margin-top:14px">You have always been my kami-oshi, and this little project is one of the ways I want to express how much your music and presence mean to me.</p>
+<p style="margin-top:14px">I hope this Music Box can preserve some of the memories you've created and remind you that your efforts are cherished.</p>
+<p class="closing">Thank you for being you. Keep shining, Iku! 🤍</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading"><p class="eyebrow">A Fan-made Creation</p><h2>Credits & Disclaimer</h2></div>
+<div class="panel">
+<p>This website is an unofficial, non-commercial fan project created by SPZ-San. It is not affiliated with, endorsed by, or operated by Iku Hoshifuri, PRISM Project, or any associated organization.</p>
+<p style="margin-top:13px">All music, videos, illustrations, character designs, names, and other related materials belong to their respective creators and rights holders. This archive is intended to help fans discover and revisit Iku's publicly available musical works.</p>
+<div class="source-links"><a href="https://www.youtube.com/@IkuHoshifuri" target="_blank" rel="noopener">Iku's YouTube Channel ↗</a><a href="https://x.com/IkuHoshifuri" target="_blank" rel="noopener">Iku on X ↗</a><a href="https://www.anitrendz.com/news/2024/03/01/vtuber-agency-prism-project-to-cease-operations" target="_blank" rel="noopener">PRISM Project announcement coverage ↗</a></div>
+</div>
+</section>
+<div class="actions"><a class="button" href="archive.html">Explore the Archive ✦</a><a class="button secondary" href="schedule.html">View Schedule</a></div>
+</main>
+<footer>Made with love under the same starry sky ✦ &nbsp;·&nbsp; <a href="index.html">Back to Home</a></footer>
+</body>
+</html>
