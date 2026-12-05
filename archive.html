@@ -76,7 +76,7 @@ body{padding-bottom:118px}
 .player-volume{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#e8d8f0}
 .player-volume input{width:100px;accent-color:var(--pink);cursor:pointer}
 .player-status{font-size:10px;color:#c9bad9;margin-top:4px}
-.player-video{display:none;position:fixed;z-index:49;right:max(4%,calc((100% - 1120px)/2));bottom:104px;width:320px;height:200px;border:1px solid #f18bc899;border-radius:14px;overflow:hidden;background:#090512;box-shadow:0 12px 40px #090512aa}.player-video.active{display:block}.player-video iframe{width:100%;height:100%;border:0}
+.player-video-shell{display:none;position:fixed;z-index:49;left:auto;top:auto;right:max(4%,calc((100% - 1120px)/2));bottom:104px;width:320px;border:1px solid #f18bc899;border-radius:14px;overflow:hidden;background:#090512;box-shadow:0 12px 40px #090512aa;touch-action:none}.player-video-shell.active{display:block}.player-video-shell.hidden{opacity:0;pointer-events:none;transform:translateY(18px)}.player-video-toolbar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;background:linear-gradient(90deg,#241735,#55224e);color:#f6eafa;font-size:11px;cursor:move;user-select:none}.player-video-toolbar button{border:0;background:transparent;color:#fff;font-size:16px;cursor:pointer;padding:2px 6px}.player-video{width:320px;height:200px;background:#090512}.player-video iframe{width:100%;height:100%;border:0}.player-video-toggle{border:1px solid #f18bc899;border-radius:16px;background:#bd4f9c33;color:#fff0fa;padding:7px 10px;cursor:pointer;font-size:11px}.player-video-toggle:hover{background:#bd4f9c66;border-color:var(--pink)}
 .play-in-player{display:inline-block;margin-top:12px;margin-right:7px;padding:7px 12px;border:1px solid #f18bc899;border-radius:18px;color:#fff0fa;background:#bd4f9c33;cursor:pointer;font-size:11px}
 .play-in-player:hover{background:#bd4f9c66;border-color:var(--pink-soft)}
 @media(max-width:700px){
@@ -87,7 +87,7 @@ body{padding-bottom:118px}
   .player-volume{grid-column:1 / -1;grid-row:2;justify-content:center}
   .player-volume input{width:min(180px,55vw)}
   .player-art{width:40px;height:40px;flex-basis:40px;font-size:21px}
-  .player-video{right:4%;left:4%;bottom:132px;width:92%;height:auto;aspect-ratio:16/9}
+  .player-video-shell{right:4%;left:auto;bottom:132px;width:min(320px,92vw)}.player-video{width:100%;height:auto;aspect-ratio:16/9}
 }
 @media(max-width:380px){
   .player-track-copy strong{font-size:11px}
@@ -163,8 +163,15 @@ body{padding-bottom:118px}
     <div class="player-volume">
       <span aria-hidden="true">♫</span>
       <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
+      <button class="player-video-toggle" id="showMiniPlayer" type="button">Show video</button>
     </div>
-    <div class="player-video" id="youtubePlayer"></div>
+    <div class="player-video-shell" id="miniPlayerShell">
+      <div class="player-video-toolbar" id="miniPlayerDragHandle">
+        <span>IKU MUSIC BOX · MINI PLAYER</span>
+        <button id="hideMiniPlayer" type="button" aria-label="Hide mini-player" title="Hide video">×</button>
+      </div>
+      <div class="player-video" id="youtubePlayer"></div>
+    </div>
   </section>
 
   <footer>
@@ -357,7 +364,7 @@ body{padding-bottom:118px}
         window.pendingVideo = videoId;
         return;
       }
-      document.getElementById("youtubePlayer").classList.add("active");
+      document.getElementById("miniPlayerShell").classList.add("active");
       ytPlayer.loadVideoById(videoId);
       ytPlayer.setVolume(Number(document.getElementById("volumeControl").value));
       document.getElementById("togglePlayback").textContent = "Ⅱ";
@@ -382,7 +389,7 @@ body{padding-bottom:118px}
             if (window.pendingVideo) {
               const id = window.pendingVideo;
               window.pendingVideo = null;
-              document.getElementById("youtubePlayer").classList.add("active");
+              document.getElementById("miniPlayerShell").classList.add("active");
               ytPlayer.cueVideoById(id);
               document.getElementById("togglePlayback").textContent = "▶";
               updatePlayerStatus("Ready — press Play");
@@ -431,6 +438,45 @@ body{padding-bottom:118px}
     document.getElementById("nextTrack").addEventListener("click", () => playQueueTrack(currentTrackIndex + 1));
     document.getElementById("volumeControl").addEventListener("input", event => {
       if (playerReady) ytPlayer.setVolume(Number(event.target.value));
+    });
+
+    const miniPlayerShell = document.getElementById("miniPlayerShell");
+    const miniPlayerHandle = document.getElementById("miniPlayerDragHandle");
+    document.getElementById("hideMiniPlayer").addEventListener("click", event => {
+      event.stopPropagation();
+      miniPlayerShell.classList.add("hidden");
+      document.getElementById("showMiniPlayer").textContent = "Show video";
+    });
+    document.getElementById("showMiniPlayer").addEventListener("click", () => {
+      miniPlayerShell.classList.remove("hidden");
+      miniPlayerShell.classList.add("active");
+      document.getElementById("showMiniPlayer").textContent = "Hide video";
+    });
+    miniPlayerHandle.addEventListener("pointerdown", event => {
+      if (event.target.closest("button")) return;
+      const rect = miniPlayerShell.getBoundingClientRect();
+      miniPlayerShell.style.left = rect.left + "px";
+      miniPlayerShell.style.top = rect.top + "px";
+      miniPlayerShell.style.right = "auto";
+      miniPlayerShell.style.bottom = "auto";
+      miniPlayerHandle.setPointerCapture(event.pointerId);
+      miniPlayerHandle.dataset.dragX = String(event.clientX - rect.left);
+      miniPlayerHandle.dataset.dragY = String(event.clientY - rect.top);
+    });
+    miniPlayerHandle.addEventListener("pointermove", event => {
+      if (!miniPlayerHandle.hasPointerCapture(event.pointerId)) return;
+      const x = event.clientX - Number(miniPlayerHandle.dataset.dragX);
+      const y = event.clientY - Number(miniPlayerHandle.dataset.dragY);
+      const maxX = Math.max(0, window.innerWidth - miniPlayerShell.offsetWidth);
+      const maxY = Math.max(0, window.innerHeight - miniPlayerShell.offsetHeight);
+      miniPlayerShell.style.left = Math.min(maxX, Math.max(0, x)) + "px";
+      miniPlayerShell.style.top = Math.min(maxY, Math.max(0, y)) + "px";
+    });
+    miniPlayerHandle.addEventListener("pointerup", event => {
+      if (miniPlayerHandle.hasPointerCapture(event.pointerId)) miniPlayerHandle.releasePointerCapture(event.pointerId);
+    });
+    miniPlayerHandle.addEventListener("pointercancel", event => {
+      if (miniPlayerHandle.hasPointerCapture(event.pointerId)) miniPlayerHandle.releasePointerCapture(event.pointerId);
     });
     const youtubeApi = document.createElement("script");
     youtubeApi.src = "https://www.youtube.com/iframe_api";
