@@ -10,7 +10,8 @@
     "url": "https://www.youtube.com/watch?v=iVuiYwmZd-c",
     "thumbnail": "https://i.ytimg.com/vi/iVuiYwmZd-c/hqdefault.jpg?v=6b0e47da",
     "description": "",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "rita-kamishiro",
@@ -23,7 +24,8 @@
     "url": "https://www.youtube.com/watch?v=dR4h5DPKonA",
     "thumbnail": "https://i.ytimg.com/vi/dR4h5DPKonA/hqdefault.jpg?v=6b0f7ec2",
     "description": "",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "luto-araka",
@@ -36,7 +38,8 @@
     "thumbnail": "https://i.ytimg.com/vi/BQoAyxX6Qtk/hqdefault.jpg?v=6b111a4b",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "non-anon",
@@ -49,7 +52,8 @@
     "thumbnail": "https://i.ytimg.com/vi/f5h6RFQCzas/hqdefault.jpg?v=6b0fea33",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "non-anon",
@@ -62,7 +66,8 @@
     "thumbnail": "https://i.ytimg.com/vi/7m84PX0p6EI/hqdefault.jpg?v=6b0d770d",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "rita-kamishiro",
@@ -75,7 +80,8 @@
     "url": "https://www.youtube.com/watch?v=RW9-LyvltVE",
     "thumbnail": "https://i.ytimg.com/vi/RW9-LyvltVE/hqdefault.jpg?v=6b0f7f2a",
     "description": "",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "luto-araka",
@@ -88,7 +94,8 @@
     "thumbnail": "https://i.ytimg.com/vi/jYR3Ppf2M90/hqdefault.jpg?v=6b111a8f",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "non-anon",
@@ -101,7 +108,8 @@
     "thumbnail": "https://i.ytimg.com/vi/buW4-8oELdA/hqdefault.jpg?v=6b0feb0e",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "mako-sameshima",
@@ -114,7 +122,8 @@
     "thumbnail": "https://i.ytimg.com/vi/Z_mAxte-GhU/hqdefault.jpg?v=6b06f4c9",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "luto-araka",
@@ -127,7 +136,8 @@
     "thumbnail": "https://i.ytimg.com/vi/hpx1eLq9hLE/hqdefault.jpg?v=62b25211",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "non-anon",
@@ -140,7 +150,8 @@
     "thumbnail": "https://i.ytimg.com/vi/Pd8LErV0CgE/hqdefault.jpg?v=628a01e7",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "non-anon",
@@ -153,7 +164,8 @@
     "thumbnail": "https://i.ytimg.com/vi/3kZd-kkPFTU/hqdefault.jpg?v=6b0fe7ea",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "naki-kamizuki",
@@ -166,7 +178,8 @@
     "thumbnail": "https://i.ytimg.com/vi/Q0Off4H2ikQ/hqdefault.jpg?v=6202aa54",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "nia-suzune",
@@ -179,7 +192,8 @@
     "thumbnail": "https://i.ytimg.com/vi/F923eBk2A1I/hqdefault.jpg?v=6ad5af40",
     "description": "",
     "talentStatus": "independent",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "iku-hoshifuri",
@@ -192,7 +206,8 @@
     "url": "https://www.youtube.com/watch?v=IcWVL4944V8",
     "thumbnail": "https://i.ytimg.com/vi/IcWVL4944V8/hqdefault.jpg?v=6afd53e8",
     "description": "",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "aoi-tokimori",
@@ -205,19 +220,21 @@
     "url": "https://www.youtube.com/watch?v=uvqEP6gBA7k",
     "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hqdefault.jpg?v=67ad5dd7",
     "description": "",
-    "isLiveRoom": true
+    "isLiveRoom": true,
+    "eventType": "livestream"
   },
   {
     "talentId": "oumiya-emma",
     "talentName": "Oumiya Emma",
     "groupId": "cerulea",
     "groupName": "CERULEA",
+    "talentStatus": "independent",
     "title": "【SAVE POINT】",
     "startAt": "2028-04-29T18:20:00Z",
     "url": "https://www.youtube.com/watch?v=NWZt11LYBlI",
     "thumbnail": "https://i.ytimg.com/vi/NWZt11LYBlI/hqdefault.jpg?v=6ae9e8d4",
     "description": "",
-    "talentStatus": "independent",
+    "eventType": "livestream",
     "isLiveRoom": true
   }
 ]
