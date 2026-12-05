@@ -7,42 +7,42 @@
   <title>Music Archive | Iku Hoshifuri Music Box</title>
   <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#171326;--plum:#241333;--plum2:#321747;--violet:#7628b8;--purple:#9a50d6;--lavender:#d9c2f3;--ice:#cfe3fa;--white:#fbf8ff;--muted:#c9bad9;--line:#ffffff25}
+:root{--ink:#171326;--plum:#241333;--plum2:#321747;--violet:#7628b8;--purple:#9a50d6;--lavender:#d9c2f3;--ice:#cfe3fa;--pink:#f18bc8;--pink-soft:#f6c5e2;--white:#fbf8ff;--muted:#c9bad9;--line:#ffffff25}
 body{min-height:100vh;color:var(--white);background:radial-gradient(ellipse at 82% 8%,#713a9b77 0,transparent 34%),radial-gradient(ellipse at 8% 65%,#4c286a55 0,transparent 35%),linear-gradient(145deg,#171326,#241333 55%,#321747);font-family:Inter,Arial,sans-serif}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;border-bottom:1px solid var(--line);background:#17132699;backdrop-filter:blur(14px)}
 .logo{display:flex;align-items:center;gap:10px;color:var(--white);font-size:14px;font-weight:800;letter-spacing:1.4px;text-decoration:none}
-.brand-mark{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px #9ddcff66)}
+.brand-mark{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px #f18bc866)}
 .brand-mark svg{width:100%;height:100%}
 .brand-copy{display:flex;flex-direction:column;gap:2px}
 .brand-copy small{font-size:9px;letter-spacing:2.4px;color:#c9b3e8;font-weight:600}
 nav{display:flex;gap:27px}
 nav a{color:#d8cce8;text-decoration:none;font-size:13px;transition:.2s}
-nav a:hover,nav a.active{color:var(--ice)}
+nav a:hover,nav a.active{color:var(--pink)}
 .container{width:min(1120px,88%);margin:0 auto;padding:54px 0 100px}
 .intro{text-align:center;margin-bottom:38px}
-.eyebrow{color:#d6b8f5;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:16px}
+.eyebrow{color:var(--pink-soft);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:16px}
 h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,60px);font-weight:normal;margin-bottom:16px}
 .intro p:last-child{color:#d1c4df;line-height:1.8;max-width:620px;margin:auto;font-size:14px}
 .player-panel{padding:23px;margin-bottom:30px;border:1px solid #c9b3e833;border-radius:18px;background:linear-gradient(135deg,#ffffff12,#8c55b51a);box-shadow:0 14px 40px #0b071366}
 .player-panel h2,.section-heading h2{font-family:Georgia,serif;font-size:25px;font-weight:normal}
 .player-panel p{color:#c9bad9;font-size:13px;line-height:1.7;margin:9px 0 16px}
-.primary-button{border:1px solid #c5a7ee;border-radius:24px;padding:11px 19px;color:white;background:linear-gradient(110deg,#7b32b8,#56308b);cursor:pointer;font-size:13px;transition:.2s}
+.primary-button{border:1px solid #f4b2dc;border-radius:24px;padding:11px 19px;color:white;background:linear-gradient(110deg,#8b35bd,#bd4f9c);cursor:pointer;font-size:13px;transition:.2s}
 .primary-button:hover{filter:brightness(1.15);transform:translateY(-1px)}
 .player-frame{display:none;margin-top:18px;aspect-ratio:16/9;width:100%;max-height:520px}
 .player-frame.visible{display:block}
 .player-frame iframe{width:100%;height:100%;border:1px solid #c5a7ee55;border-radius:12px}
 .archive-tools{display:flex;gap:14px;margin-bottom:17px;flex-wrap:wrap}
 .search{flex:1;min-width:220px;padding:14px 18px;border:1px solid #c9b3e844;border-radius:12px;background:#100b1c88;color:white;font-size:14px;outline:none}
-.search:focus{border-color:#c5a7ee;box-shadow:0 0 0 3px #a66cda22}
+.search:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f18bc833}
 .search::placeholder{color:#b7a7c9}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}
 .filter{padding:10px 17px;border:1px solid #c9b3e844;border-radius:24px;background:#ffffff08;color:#e1d5ed;cursor:pointer;font-size:12px;transition:.2s}
-.filter:hover,.filter.active{background:linear-gradient(110deg,#7b32b8aa,#56308baa);border-color:#d6b8f5;color:white}
+.filter:hover,.filter.active{background:linear-gradient(110deg,#8b35b8cc,#bd4f9ccc);border-color:var(--pink-soft);color:white}
 .section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:15px}
 .count{color:#bba9d0;font-size:13px}
 .song-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .song-card{padding:18px;border:1px solid #c9b3e82c;border-radius:15px;background:linear-gradient(135deg,#ffffff0d,#8c55b512);min-width:0;transition:.2s}
-.song-card:hover{border-color:#c5a7ee88;transform:translateY(-2px);box-shadow:0 10px 28px #0b071344}
+.song-card:hover{border-color:#f18bc899;transform:translateY(-2px);box-shadow:0 10px 28px #f18bc822}
 .song-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .song-card h3{font-family:Georgia,serif;font-size:19px;font-weight:normal;line-height:1.4;overflow-wrap:anywhere}
 .song-id{color:#aa99c1;font-size:11px;white-space:nowrap}
@@ -50,8 +50,8 @@ h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,60px);font-weight:normal;m
 .status{display:inline-block;margin-top:13px;padding:5px 9px;border:1px solid #ffffff30;border-radius:20px;color:#d8cce8;font-size:10px}
 .performance-note{margin-top:11px;padding-top:10px;border-top:1px solid #ffffff20;color:#e0d2f0;font-size:12px;line-height:1.6}
 .video-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.video-link{display:inline-block;padding:7px 11px;border:1px solid #b68de477;border-radius:18px;color:#f1e8ff;background:#7b32b833;text-decoration:none;font-size:11px}
-.video-link:hover{background:#9b5bd655;border-color:#d6b8f5}
+.video-link{display:inline-block;padding:7px 11px;border:1px solid #f18bc899;border-radius:18px;color:#fff0fa;background:#bd4f9c33;text-decoration:none;font-size:11px}
+.video-link:hover{background:#bd4f9c66;border-color:var(--pink-soft)}
 .status.verified{border-color:#80dfc488;color:#a8f1d2}
 .status.review{border-color:#f0c58a88;color:#f5d7a7}
 .empty-state{display:none;text-align:center;padding:55px 20px;border:1px solid #c9b3e833;border-radius:16px;background:#ffffff08;color:#c9bad9;line-height:1.7}
