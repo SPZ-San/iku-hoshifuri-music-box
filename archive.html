@@ -450,6 +450,13 @@ main,.container{position:relative;z-index:1}
 @media(max-width:700px){.constellation-figure{width:clamp(125px,39vw,190px)}}
 @media(prefers-reduced-motion:reduce){.constellation-layer{display:none!important}}
 
+
+.player-control-stack{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.playback-modes{display:flex;align-items:center;justify-content:center;gap:7px}
+.playback-modes button{border:1px solid transparent;border-radius:12px;background:transparent;color:#c9bad9;padding:4px 8px;font-size:10px;cursor:pointer;white-space:nowrap}
+.playback-modes button:hover{color:#fff;background:#f18bc822}
+.playback-modes button.active{color:#ffd5ed;border-color:#f18bc877;background:#f18bc822}
+@media(max-width:700px){.player-control-stack{grid-column:2;grid-row:1;gap:2px}.player-controls{gap:4px}.playback-modes{gap:2px}.playback-modes button{font-size:9px;padding:3px 5px}}
 </style>
 </head>
 <body>
@@ -532,10 +539,16 @@ main,.container{position:relative;z-index:1}
         <div class="player-status" id="playerStatus">Ready to play</div>
       </div>
     </div>
-    <div class="player-controls">
-      <button id="previousTrack" type="button" aria-label="Previous track" title="Previous">|◀</button>
-      <button class="play-toggle" id="togglePlayback" type="button" aria-label="Play or pause" title="Play / Pause">▶</button>
-      <button id="nextTrack" type="button" aria-label="Next track" title="Next">▶|</button>
+    <div class="player-control-stack">
+      <div class="player-controls">
+        <button id="previousTrack" type="button" aria-label="Previous track" title="Previous">|◀</button>
+        <button class="play-toggle" id="togglePlayback" type="button" aria-label="Play or pause" title="Play / Pause">▶</button>
+        <button id="nextTrack" type="button" aria-label="Next track" title="Next">▶|</button>
+      </div>
+      <div class="playback-modes" aria-label="Playback modes">
+        <button id="shuffleMode" type="button" aria-pressed="false" title="Shuffle off">⤨ Mix</button>
+        <button id="repeatMode" type="button" aria-pressed="false" title="Repeat off">↻ Repeat: Off</button>
+      </div>
     </div>
     <div class="player-volume">
       <span aria-hidden="true">♫</span>
@@ -569,6 +582,8 @@ main,.container{position:relative;z-index:1}
     let activeCategory = "all";
     let playQueue = [];
     let currentTrackIndex = -1;
+    let shuffleEnabled = false;
+    let repeatMode = "off";
     let ytPlayer = null;
     let playerReady = false;
 
@@ -667,7 +682,7 @@ main,.container{position:relative;z-index:1}
 
       resultCount.textContent = filtered.length + " of " + entries.length + " entries";
       songGrid.querySelectorAll(".play-in-player, .play-thumbnail").forEach(button => {
-        button.addEventListener("click", () => playVideo(button.dataset.videoId, button.dataset.title));
+        button.addEventListener("click", () => playSelectedVideo(button.dataset.videoId, button.dataset.title));
       });
       emptyState.style.display = filtered.length ? "none" : "block";
       songGrid.style.display = filtered.length ? "grid" : "none";
@@ -698,17 +713,7 @@ main,.container{position:relative;z-index:1}
           sensitivity: "base",
           numeric: true
         }));
-        const queuedVideoIds = new Set();
-        playQueue = entries.flatMap(entry => {
-          if (entry.status !== "verified") return [];
-          return getEntryVideoIds(entry, true)
-            .filter(videoId => {
-              if (queuedVideoIds.has(videoId)) return false;
-              queuedVideoIds.add(videoId);
-              return true;
-            })
-            .map(videoId => ({ videoId, title: entry.title }));
-        });
+        rebuildQueue();
         render();
       } catch (error) {
         resultCount.textContent = "Catalog unavailable";
@@ -724,6 +729,7 @@ main,.container{position:relative;z-index:1}
         filters.forEach(item => item.classList.remove("active"));
         button.classList.add("active");
         activeCategory = button.dataset.category;
+        rebuildQueue();
         render();
       });
     });
@@ -746,6 +752,57 @@ main,.container{position:relative;z-index:1}
     function setTurntablePlaying(playing) {
       turntableDeck.classList.toggle("is-playing", Boolean(playing));
       turntableState.textContent = playing ? "Now playing · needle down" : "Paused · needle lifted";
+    }
+
+    function categoryQueue() {
+      const seen = new Set();
+      return entries.filter(entry => matchesCategory(entry) && entry.status === "verified")
+        .flatMap(entry => getEntryVideoIds(entry, true).map(videoId => ({videoId,title:entry.title})))
+        .filter(track => {
+          if (seen.has(track.videoId)) return false;
+          seen.add(track.videoId);
+          return true;
+        });
+    }
+
+    function shuffled(items) {
+      const result = items.slice();
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function rebuildQueue(preferredVideoId = null) {
+      const previousId = preferredVideoId || (currentTrackIndex >= 0 ? playQueue[currentTrackIndex]?.videoId : null);
+      const base = categoryQueue();
+      playQueue = shuffleEnabled ? shuffled(base) : base;
+      currentTrackIndex = previousId ? playQueue.findIndex(track => track.videoId === previousId) : -1;
+      updateModeButtons();
+    }
+
+    function updateModeButtons() {
+      const shuffleButton = document.getElementById("shuffleMode");
+      const repeatButton = document.getElementById("repeatMode");
+      if (!shuffleButton || !repeatButton) return;
+      shuffleButton.classList.toggle("active", shuffleEnabled);
+      shuffleButton.setAttribute("aria-pressed", String(shuffleEnabled));
+      shuffleButton.title = shuffleEnabled ? "Shuffle on" : "Shuffle off";
+      repeatButton.classList.toggle("active", repeatMode !== "off");
+      repeatButton.setAttribute("aria-pressed", String(repeatMode !== "off"));
+      const labels = {off:"↻ Repeat: Off", one:"↻ Repeat: One", all:"↻ Repeat: All"};
+      repeatButton.textContent = labels[repeatMode];
+      repeatButton.title = "Repeat " + repeatMode;
+    }
+
+    function playSelectedVideo(videoId, title) {
+      rebuildQueue(videoId);
+      if (currentTrackIndex < 0) {
+        playQueue.push({videoId,title:title || "Iku Hoshifuri"});
+        currentTrackIndex = playQueue.length - 1;
+      }
+      playVideo(videoId, title);
     }
 
     function playVideo(videoId, title) {
@@ -774,9 +831,14 @@ main,.container{position:relative;z-index:1}
       updatePlayerStatus("Buffering…");
     }
 
-    function playQueueTrack(index) {
-      if (!playQueue.length) { updatePlayerStatus("No verified tracks available yet"); return; }
-      currentTrackIndex = (index + playQueue.length) % playQueue.length;
+    function playQueueTrack(index, allowWrap = false) {
+      if (!playQueue.length) { updatePlayerStatus("No verified tracks in this category"); return; }
+      if (allowWrap) index = (index + playQueue.length) % playQueue.length;
+      else if (index < 0 || index >= playQueue.length) {
+        updatePlayerStatus(index >= playQueue.length ? "End of queue" : "You are at the first track");
+        return;
+      }
+      currentTrackIndex = index;
       const track = playQueue[currentTrackIndex];
       playVideo(track.videoId, track.title);
     }
@@ -801,8 +863,13 @@ main,.container{position:relative;z-index:1}
           },
           onStateChange: function(event) {
             if (event.data === YT.PlayerState.ENDED) {
-              if (currentTrackIndex >= 0 && currentTrackIndex < playQueue.length - 1) {
+              if (repeatMode === "one" && currentTrackIndex >= 0) {
+                ytPlayer.seekTo(0, true);
+                ytPlayer.playVideo();
+              } else if (currentTrackIndex < playQueue.length - 1) {
                 playQueueTrack(currentTrackIndex + 1);
+              } else if (repeatMode === "all" && playQueue.length) {
+                playQueueTrack(0);
               } else {
                 document.getElementById("togglePlayback").textContent = "▶";
                 setTurntablePlaying(false);
@@ -842,9 +909,23 @@ main,.container{position:relative;z-index:1}
       else ytPlayer.playVideo();
     });
     document.getElementById("previousTrack").addEventListener("click", () => {
-      playQueueTrack(currentTrackIndex < 0 ? 0 : currentTrackIndex - 1);
+      if (repeatMode === "all") playQueueTrack(currentTrackIndex < 0 ? 0 : currentTrackIndex - 1, true);
+      else playQueueTrack(currentTrackIndex < 0 ? 0 : currentTrackIndex - 1);
     });
-    document.getElementById("nextTrack").addEventListener("click", () => playQueueTrack(currentTrackIndex + 1));
+    document.getElementById("nextTrack").addEventListener("click", () => {
+      if (repeatMode === "all") playQueueTrack(currentTrackIndex + 1, true);
+      else playQueueTrack(currentTrackIndex + 1);
+    });
+    document.getElementById("shuffleMode").addEventListener("click", () => {
+      shuffleEnabled = !shuffleEnabled;
+      rebuildQueue();
+      updatePlayerStatus(shuffleEnabled ? "Mix enabled" : "Mix disabled");
+    });
+    document.getElementById("repeatMode").addEventListener("click", () => {
+      repeatMode = repeatMode === "off" ? "one" : repeatMode === "one" ? "all" : "off";
+      updateModeButtons();
+      updatePlayerStatus("Repeat " + repeatMode);
+    });
     document.getElementById("volumeControl").addEventListener("input", event => {
       if (playerReady) ytPlayer.setVolume(Number(event.target.value));
     });
