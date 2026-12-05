@@ -17,22 +17,22 @@
     },
     {
       "id": "everafter",
-      "name": "EverAfter",
+      "name": "EVERAFTER",
       "generation": "Generation 4"
     },
     {
       "id": "forecast",
-      "name": "PRISM Forecast",
+      "name": "FORECAST",
       "generation": "Generation 5"
     },
     {
       "id": "polaris",
-      "name": "PRISM Polaris",
+      "name": "POLARIS",
       "generation": "Generation 6"
     },
     {
       "id": "cerulea",
-      "name": "PRISM Cerulea",
+      "name": "CERULEA",
       "generation": "Generation 7"
     }
   ],
