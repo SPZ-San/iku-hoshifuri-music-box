@@ -967,5 +967,19 @@
     "videoId": null,
     "url": null,
     "status": "needs_review"
+  },
+  {
+    "id": "P070",
+    "songId": "S077",
+    "title": "Happy Tanabata! 🎋✨ (from Pina and Iku)",
+    "performers": [
+      "Iku Hoshifuri",
+      "Pina Pengin"
+    ],
+    "type": "Collaboration cover",
+    "videoId": null,
+    "url": null,
+    "publishedAt": "2022-07-07",
+    "status": "needs_review"
   }
 ]
