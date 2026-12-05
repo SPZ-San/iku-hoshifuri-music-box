@@ -144,11 +144,21 @@ header,main,footer,.container{position:relative;z-index:1}
   .cosmic-atmosphere,.cosmic-atmosphere::before,.cosmic-atmosphere::after{animation:none!important}
 }
 
+
+/* Short meteor-shower page transition */
+.meteor-transition{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(20,12,34,.12),rgba(8,5,18,.28));}
+.meteor-transition i{position:absolute;top:-18vh;left:calc((var(--i)*7.3vw) - 4vw);width:2px;height:clamp(75px,12vh,130px);border-radius:50%;opacity:0;transform:rotate(42deg);transform-origin:top center;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.98) 38%,rgba(246,197,226,.9) 70%,transparent);filter:drop-shadow(0 0 5px rgba(241,139,200,.9));}
+body.is-navigating .meteor-transition{opacity:1;visibility:visible;}
+body.is-navigating .meteor-transition i{animation:meteor-flight .68s cubic-bezier(.2,.65,.35,1) both;animation-delay:calc(var(--i)*34ms);}
+@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(42deg)}18%{opacity:1}100%{opacity:0;transform:translate3d(-62vw,112vh,0) rotate(42deg)}}
+@media(prefers-reduced-motion:reduce){.meteor-transition{display:none!important}}
+
 </style>
 </head>
 
 <body>
   <div class="cosmic-atmosphere" aria-hidden="true"></div>
+<div class="meteor-transition" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div>
   <header>
     <a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-copy">IKU MUSIC BOX</span></a>
 
@@ -190,5 +200,22 @@ header,main,footer,.container{position:relative;z-index:1}
     <br><br>
     Made with love under the same starry sky ✦
   </footer>
+
+<script>
+(function(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.addEventListener("click",function(event){
+    const link=event.target.closest("a[href]");
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank"||link.hasAttribute("download"))return;
+    let target;
+    try{target=new URL(link.href,location.href)}catch(_){return}
+    if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search)return;
+    event.preventDefault();
+    if(document.body.classList.contains("is-navigating"))return;
+    document.body.classList.add("is-navigating");
+    window.setTimeout(function(){location.href=target.href},760);
+  });
+})();
+</script>
 </body>
 </html>
