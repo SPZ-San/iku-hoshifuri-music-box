@@ -876,5 +876,50 @@
     "status": "verified",
     "publishedAt": "2023-08-14",
     "originalArtist": "MikitoP"
+  },
+  {
+    "id": "S080",
+    "title": "Isshoni",
+    "category": "original",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "8U-ooqmOrI8"
+    ],
+    "status": "verified",
+    "publishedAt": "2021-05-30",
+    "originalArtist": "KODOMOi",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
+  },
+  {
+    "id": "S081",
+    "title": "Umapyoi Densetsu (うまぴょい伝説)",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "3I-E7LcHaSw"
+    ],
+    "status": "verified",
+    "publishedAt": "2021-05-27",
+    "originalArtist": "Uma Musume",
+    "performers": [
+      "PRISM Project Gen 1–2"
+    ]
+  },
+  {
+    "id": "S082",
+    "title": "NATSU☆Shiyouze! (NATSU☆しようぜ!)",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "NAT1EOgsR44"
+    ],
+    "status": "verified",
+    "publishedAt": "2021-06-20",
+    "originalArtist": "IDOLiSH7",
+    "performers": [
+      "PRISM Project Gen 1–2"
+    ]
   }
 ]
