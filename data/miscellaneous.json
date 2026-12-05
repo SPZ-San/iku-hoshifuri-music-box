@@ -329,5 +329,14 @@
     "url": null,
     "status": "needs_review",
     "sourceNote": "Title transcribed from user-provided Covers / Originals playlist screenshot; exact title/Video ID needs source verification."
+  },
+  {
+    "id": "M042",
+    "title": "# Yoasobi's Idol is great but...Queen bee's MEPHISTO stole my heart [#oshinoko]",
+    "type": "Short / commentary",
+    "videoId": "YWIWE5GbeDg",
+    "url": "https://www.youtube.com/watch?v=YWIWE5GbeDg",
+    "status": "verified",
+    "sourceNote": "YouTube video URL and title supplied by the user on 2026-12-05."
   }
 ]
