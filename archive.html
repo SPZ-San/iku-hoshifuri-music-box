@@ -292,7 +292,8 @@ body{padding-bottom:118px}
         ];
         playQueue = entries.flatMap(entry => {
           if (entry.status !== "verified") return [];
-          const ids = [...new Set([...(entry.videoIds || []), ...(entry.performances || []).map(p => p.videoId).filter(Boolean)])];
+          const verifiedPerformances = (entry.performances || []).filter(performance => performance.status === "verified");
+          const ids = [...new Set([...(entry.videoIds || []), ...verifiedPerformances.map(performance => performance.videoId).filter(Boolean)])];
           return ids.map(videoId => ({ videoId, title: entry.title }));
         });
         render();
@@ -372,14 +373,20 @@ body{padding-bottom:118px}
             }
           },
           onStateChange: function(event) {
-            if (event.data === YT.PlayerState.ENDED) playQueueTrack(currentTrackIndex + 1);
+            if (event.data === YT.PlayerState.ENDED) {
+              playQueueTrack(currentTrackIndex + 1);
+              return;
+            }
             if (event.data === YT.PlayerState.PLAYING) {
               document.getElementById("togglePlayback").textContent = "Ⅱ";
               updatePlayerStatus("Now playing");
-            }
-            if (event.data === YT.PlayerState.PAUSED) {
+            } else if (event.data === YT.PlayerState.PAUSED) {
               document.getElementById("togglePlayback").textContent = "▶";
               updatePlayerStatus("Paused");
+            } else if (event.data === YT.PlayerState.BUFFERING) {
+              updatePlayerStatus("Buffering…");
+            } else if (event.data === YT.PlayerState.CUED) {
+              updatePlayerStatus("Ready to play");
             }
           },
           onError: function() { updatePlayerStatus("This video cannot be played here"); }
@@ -404,6 +411,10 @@ body{padding-bottom:118px}
     });
     const youtubeApi = document.createElement("script");
     youtubeApi.src = "https://www.youtube.com/iframe_api";
+    youtubeApi.onerror = function() {
+      updatePlayerStatus("YouTube player could not be loaded. Check your connection and refresh.");
+      document.getElementById("togglePlayback").textContent = "▶";
+    };
     document.head.appendChild(youtubeApi);
 
     loadCatalog();
