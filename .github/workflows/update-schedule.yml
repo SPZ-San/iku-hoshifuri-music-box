@@ -15,12 +15,20 @@ on:
 permissions:
   contents: write
 
+# Prevent overlapping schedule runs from racing to push data/schedule.json.
+concurrency:
+  group: update-schedules-main
+  cancel-in-progress: false
+
 jobs:
   update-schedules:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+
+      - name: Sync with latest main
+        run: git pull --rebase origin main
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -42,4 +50,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/schedule.json
           git commit -m "chore: update PRISM talent livestream schedules"
-          git push
+
+          # A normal commit may land while this job is fetching YouTube data.
+          # Rebase the generated schedule commit onto the latest main and retry.
+          # Prefer this run's freshly generated schedule.json if that file conflicts.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase -X theirs origin/main && git push; then
+              echo "Schedule changes pushed successfully."
+              exit 0
+            fi
+
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 3))
+          done
+
+          echo "Could not push schedule changes after 3 attempts."
+          exit 1
