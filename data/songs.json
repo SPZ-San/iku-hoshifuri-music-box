@@ -342,5 +342,21 @@
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
     "status": "needs_review"
+  },
+  {
+    "id": "S044",
+    "title": "Snow no Hana",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S045",
+    "title": "Indoor系ならトラックメーカー",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
   }
 ]
