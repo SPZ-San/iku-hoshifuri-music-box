@@ -971,7 +971,7 @@
   {
     "id": "S083",
     "title": "曼珠沙華",
-    "category": "collaboration",
+    "category": "original",
     "videoIds": [
       "avZlwEh5Zxw"
     ],
@@ -980,6 +980,10 @@
     "performers": [
       "Iku Hoshifuri"
     ],
-    "sourceNote": "Original song for the album Project: Phantasia II -Blinding Dawn-. Track title and video credits supplied in the video's description by the user on 2026-12-05."
+    "sourceNote": "Original song for the album Project: Phantasia II -Blinding Dawn-. Track title and video credits supplied in the video's description by the user on 2026-12-05.",
+    "categories": [
+      "original",
+      "collaboration"
+    ]
   }
 ]
