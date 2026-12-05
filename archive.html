@@ -430,13 +430,14 @@ header,main,footer,.container{position:relative;z-index:1}
 
 
 /* Short meteor-shower page transition */
-.meteor-transition{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(20,12,34,.12),rgba(8,5,18,.28));}
-.meteor-transition i{position:absolute;top:-18vh;left:calc((var(--i)*7.3vw) - 4vw);width:2px;height:clamp(75px,12vh,130px);border-radius:50%;opacity:0;transform:rotate(42deg);transform-origin:top center;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.98) 38%,rgba(246,197,226,.9) 70%,transparent);filter:drop-shadow(0 0 5px rgba(241,139,200,.9));}
-body.is-navigating .meteor-transition{opacity:1;visibility:visible;}
-body.is-navigating .meteor-transition i{animation:meteor-flight .68s cubic-bezier(.2,.65,.35,1) both;animation-delay:calc(var(--i)*34ms);}
-@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(42deg)}18%{opacity:1}100%{opacity:0;transform:translate3d(-62vw,112vh,0) rotate(42deg)}}
-@media(prefers-reduced-motion:reduce){.meteor-transition{display:none!important}}
 
+/* Full-viewport, smoother meteor-shower page transition */
+.meteor-transition{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(20,12,34,.18),rgba(8,5,18,.42));}
+.meteor-transition i{position:absolute;left:var(--x);top:var(--y);width:2px;height:clamp(78px,15vh,155px);border-radius:50%;opacity:0;transform:rotate(42deg);transform-origin:top center;background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,.98) 36%,rgba(246,197,226,.95) 70%,transparent 100%);filter:drop-shadow(0 0 5px rgba(241,139,200,.95)) drop-shadow(0 0 11px rgba(207,185,255,.55));}
+body.is-navigating .meteor-transition{opacity:1;visibility:visible;}
+body.is-navigating .meteor-transition i{animation:meteor-flight 1.28s cubic-bezier(.18,.62,.28,1) both;animation-delay:var(--delay);}
+@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(42deg)}12%{opacity:1}68%{opacity:.9}100%{opacity:0;transform:translate3d(-42vw,62vh,0) rotate(42deg)}}
+@media(prefers-reduced-motion:reduce){.meteor-transition{display:none!important}}
 
 /* Randomly appearing constellation pair */
 .constellation-layer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
@@ -461,7 +462,7 @@ body.is-navigating .meteor-transition i{animation:meteor-flight .68s cubic-bezie
 <body>
   <div class="cosmic-atmosphere" aria-hidden="true"></div>
 <div class="constellation-layer" aria-hidden="true"></div>
-<div class="meteor-transition" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div>
+<div class="meteor-transition" aria-hidden="true"><i style="--x:3vw;--y:0vh;--delay:0s"></i><i style="--x:17vw;--y:5vh;--delay:0.085s"></i><i style="--x:32vw;--y:-7vh;--delay:0.17s"></i><i style="--x:48vw;--y:1vh;--delay:0.255s"></i><i style="--x:64vw;--y:-5vh;--delay:0.34s"></i><i style="--x:81vw;--y:4vh;--delay:0.42500000000000004s"></i><i style="--x:96vw;--y:-3vh;--delay:0.51s"></i><i style="--x:10vw;--y:24vh;--delay:0s"></i><i style="--x:26vw;--y:19vh;--delay:0.085s"></i><i style="--x:43vw;--y:28vh;--delay:0.17s"></i><i style="--x:59vw;--y:18vh;--delay:0.255s"></i><i style="--x:75vw;--y:26vh;--delay:0.34s"></i><i style="--x:91vw;--y:20vh;--delay:0.42500000000000004s"></i><i style="--x:2vw;--y:45vh;--delay:0.51s"></i><i style="--x:19vw;--y:39vh;--delay:0s"></i><i style="--x:35vw;--y:51vh;--delay:0.085s"></i><i style="--x:52vw;--y:42vh;--delay:0.17s"></i><i style="--x:68vw;--y:49vh;--delay:0.255s"></i><i style="--x:85vw;--y:40vh;--delay:0.34s"></i><i style="--x:99vw;--y:53vh;--delay:0.42500000000000004s"></i><i style="--x:8vw;--y:68vh;--delay:0.51s"></i><i style="--x:24vw;--y:61vh;--delay:0s"></i><i style="--x:41vw;--y:73vh;--delay:0.085s"></i><i style="--x:57vw;--y:64vh;--delay:0.17s"></i><i style="--x:73vw;--y:76vh;--delay:0.255s"></i><i style="--x:90vw;--y:66vh;--delay:0.34s"></i><i style="--x:15vw;--y:88vh;--delay:0.42500000000000004s"></i><i style="--x:33vw;--y:82vh;--delay:0.51s"></i><i style="--x:51vw;--y:92vh;--delay:0s"></i><i style="--x:69vw;--y:84vh;--delay:0.085s"></i><i style="--x:87vw;--y:91vh;--delay:0.17s"></i></div>
   <header>
     <a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-copy">IKU MUSIC BOX</span></a>
     <nav>
@@ -961,7 +962,7 @@ body.is-navigating .meteor-transition i{animation:meteor-flight .68s cubic-bezie
     event.preventDefault();
     if(document.body.classList.contains("is-navigating"))return;
     document.body.classList.add("is-navigating");
-    window.setTimeout(function(){location.href=target.href},760);
+    window.setTimeout(function(){location.href=target.href},1950);
   });
 })();
 </script>
