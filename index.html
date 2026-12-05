@@ -8,142 +8,36 @@
   <title>Iku Hoshifuri Music Box</title>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      color: #f5f1ff;
-      background:
-        radial-gradient(ellipse at 75% 20%, #39315e 0%, transparent 38%),
-        linear-gradient(145deg, #101329, #191a39 55%, #252044);
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 25px 7%;
-      border-bottom: 1px solid #ffffff18;
-    }
-
-    .logo {
-      color: #e5d9ff;
-      font-size: 19px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    nav a {
-      color: #d4cce9;
-      text-decoration: none;
-      margin-left: 24px;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-    main {
-      min-height: 75vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    .hero {
-      max-width: 720px;
-    }
-
-    .moon {
-      font-size: 64px;
-      margin-bottom: 25px;
-      filter: drop-shadow(0 0 20px #c7b3ff88);
-    }
-
-    .eyebrow {
-      color: #c8b8ed;
-      letter-spacing: 4px;
-      font-size: 12px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(36px, 6vw, 62px);
-      font-weight: normal;
-      line-height: 1.15;
-      margin-bottom: 22px;
-    }
-
-    .description {
-      color: #c4bfd7;
-      font-size: 16px;
-      line-height: 1.8;
-      margin: 0 auto 32px;
-      max-width: 520px;
-    }
-
-    .archive-button {
-      display: inline-block;
-      padding: 14px 30px;
-      border: 1px solid #bba8ed;
-      border-radius: 30px;
-      color: white;
-      text-decoration: none;
-      background: #a58bd522;
-      transition: 0.25s;
-    }
-
-    .archive-button:hover {
-      background: #a58bd544;
-      box-shadow: 0 0 24px #a58bd544;
-    }
-
-    .coming-soon {
-      margin-top: 55px;
-      color: #a9a2c3;
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #8985a8;
-      font-size: 12px;
-      border-top: 1px solid #ffffff18;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav a {
-        margin: 0 8px;
-        font-size: 12px;
-      }
-
-      main {
-        min-height: 70vh;
-      }
-    }
-  </style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#171326;--plum:#241333;--plum2:#321747;--violet:#7628b8;--purple:#9a50d6;--lavender:#d9c2f3;--ice:#cfe3fa;--white:#fbf8ff;--muted:#c9bad9;--line:#ffffff25}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--white);background:radial-gradient(ellipse at 78% 16%,#713a9b88 0,transparent 34%),radial-gradient(ellipse at 12% 80%,#4c286a66 0,transparent 35%),linear-gradient(145deg,#171326,#241333 55%,#321747);font-family:Inter,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid var(--line);background:#17132688;backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:11px;color:var(--white);font-size:15px;font-weight:800;letter-spacing:1.5px;text-decoration:none}
+.brand-mark{display:inline-flex;width:39px;height:39px;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px #9ddcff66)}
+.brand-mark svg{width:100%;height:100%}
+.brand-copy{display:flex;flex-direction:column;gap:2px}
+.brand-copy small{font-size:9px;letter-spacing:2.5px;color:#c9b3e8;font-weight:600}
+nav{display:flex;gap:28px}
+nav a{color:#d8cce8;text-decoration:none;font-size:13px;transition:.2s}
+nav a:hover{color:var(--ice)}
+main{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:72px 20px}
+.hero{max-width:760px}
+.moon{font-size:60px;margin-bottom:22px;color:var(--ice);filter:drop-shadow(0 0 22px #b8a1ff99)}
+.eyebrow{color:#d6b8f5;letter-spacing:4px;font-size:11px;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,72px);font-weight:normal;line-height:1.08;margin-bottom:22px;text-shadow:0 5px 30px #09051266}
+.description{color:#d1c4df;font-size:16px;line-height:1.9;margin:0 auto 32px;max-width:540px}
+.archive-button{display:inline-block;padding:14px 30px;border:1px solid #c5a7ee;border-radius:30px;color:#fff;text-decoration:none;background:linear-gradient(110deg,#7b32b8,#56308b);box-shadow:0 8px 28px #12091f66;transition:.25s}
+.archive-button:hover{transform:translateY(-2px);box-shadow:0 12px 34px #9d63d955}
+.coming-soon{margin-top:48px;color:#bba9d0;font-size:11px;letter-spacing:2px}
+footer{text-align:center;padding:26px;color:#aa9bbd;font-size:12px;border-top:1px solid var(--line);background:#17132666}
+@media(max-width:600px){header{flex-direction:column;gap:16px;padding:17px 5%}nav{gap:22px}nav a{font-size:12px}main{min-height:72vh;padding:55px 20px}.description{font-size:14px}}
+</style>
 </head>
 
 <body>
   <header>
-    <div class="logo">✦ IKU MUSIC BOX</div>
+    <a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img"><path d="M50 4 L62 35 L96 50 L62 65 L50 96 L38 65 L4 50 L38 35 Z" fill="#dcecff" stroke="#829bc9" stroke-width="5" stroke-linejoin="round"/><path d="M50 17 L58 41 L83 50 L58 59 L50 83 L42 59 L17 50 L42 41 Z" fill="#f8f5ff" stroke="#9db5dc" stroke-width="3"/><path d="M34 40 L45 43 L45 55 L34 58 Z" fill="#67d9ed"/><path d="M55 43 L67 40 L67 58 L55 55 Z" fill="#7ce6bd"/><path d="M50 54 L60 65 L50 77 L40 65 Z" fill="#f18bc8" stroke="#fff0ff" stroke-width="2"/></svg></span><span class="brand-copy">IKU MUSIC BOX<small>COSMIA CHARM</small></span></a>
 
     <nav>
       <a href="#">Home</a>
