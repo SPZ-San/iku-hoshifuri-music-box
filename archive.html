@@ -185,6 +185,9 @@ body{padding-bottom:118px}
 }
 
 
+/* Hide internal catalog IDs from song cards */
+.song-id{display:none}
+
 /* Let song titles use the full text-column width, matching the Play here row */
 .song-top{padding-right:0}
 
@@ -388,18 +391,17 @@ body{padding-bottom:118px}
         const verified = entry.status === "verified" && videoIds.length > 0;
         const statusText = verified ? "Video verified" :
           (videoIds.length ? "Video needs review" : "Video link not recorded");
-        const performanceHTML = related.length
-          ? '<div class="performance-note"><strong>Performance:</strong> ' +
-            related.map(performance => {
+        const performanceDetails = related.length
+          ? related.map(performance => {
               const people = (performance.performers || []).join(", ");
               const label = [performance.type, people].filter(Boolean).map(escapeHTML).join(" — ");
               return label || escapeHTML(performance.title || performance.id);
-            }).join("<br>") +
-            '</div>'
+            }).join("<br>")
           : (entry.performers && entry.performers.length
-            ? '<div class="performance-note"><strong>Performers:</strong> ' +
-              entry.performers.map(escapeHTML).join(", ") + '</div>'
-            : "");
+            ? entry.performers.map(escapeHTML).join(", ")
+            : "Not recorded yet");
+        const performanceHTML = '<div class="performance-note"><strong>Performance:</strong> ' +
+          performanceDetails + '</div>';
         return '<article class="song-card"><div class="song-card-layout">' +
           '<div class="song-card-content">' +
           '<div class="song-top"><h3>' + escapeHTML(entry.title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
