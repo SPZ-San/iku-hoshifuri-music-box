@@ -42,7 +42,7 @@ h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,60px);font-weight:normal;m
 .count{color:#bba9d0;font-size:13px}
 .song-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .song-card{padding:18px;border:1px solid #c9b3e82c;border-radius:15px;background:linear-gradient(135deg,#ffffff0d,#8c55b512);min-width:0;transition:.2s}
-.song-card-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.song-card-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:center}
 .song-card-content{min-width:0}
 .song-thumbnail{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #f18bc866;border-radius:11px;background:linear-gradient(135deg,#241735,#54204d);box-shadow:0 5px 18px #09051255;cursor:pointer;padding:0}
 .song-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
@@ -54,8 +54,8 @@ h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,60px);font-weight:normal;m
 .video-links .play-in-player{margin-top:0;margin-right:0;min-height:36px;vertical-align:middle}
 .video-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 13px;border:1px solid #f18bc899;border-radius:10px;color:#fff0fa;background:linear-gradient(135deg,#71345f88,#bd4f9c33);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.1px;transition:background .2s,border-color .2s,transform .2s}
 .video-link:hover{background:linear-gradient(135deg,#8f3d78,#bd4f9c88);border-color:var(--pink-soft);transform:translateY(-1px)}
-@media(max-width:520px){.song-card-layout{grid-template-columns:minmax(0,1fr) 150px;gap:11px}.song-thumbnail,.song-thumbnail-placeholder{border-radius:8px}.song-card{padding:14px}.song-card h3{font-size:17px}}
-@media(max-width:360px){.song-card-layout{grid-template-columns:minmax(0,1fr) 120px;gap:9px}}
+@media(max-width:520px){.song-card-layout{grid-template-columns:minmax(0,1fr) 160px;gap:11px}.song-thumbnail,.song-thumbnail-placeholder{border-radius:8px}.song-card{padding:14px}.song-card h3{font-size:17px}}
+@media(max-width:360px){.song-card-layout{grid-template-columns:minmax(0,1fr) 128px;gap:9px}}
 .song-card:hover{border-color:#f18bc899;transform:translateY(-2px);box-shadow:0 10px 28px #f18bc822}
 .song-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .song-card h3{font-family:Georgia,serif;font-size:19px;font-weight:normal;line-height:1.4;overflow-wrap:anywhere}
