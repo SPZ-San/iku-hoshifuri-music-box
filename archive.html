@@ -298,9 +298,16 @@ body{padding-bottom:118px}
           ...songs.map(song => ({ ...song, performances: performanceMap[song.id] || [] })),
           ...miscellaneous.map(item => ({ ...item, category: "misc" }))
         ];
+        const queuedVideoIds = new Set();
         playQueue = entries.flatMap(entry => {
           if (entry.status !== "verified") return [];
-          return getEntryVideoIds(entry, true).map(videoId => ({ videoId, title: entry.title }));
+          return getEntryVideoIds(entry, true)
+            .filter(videoId => {
+              if (queuedVideoIds.has(videoId)) return false;
+              queuedVideoIds.add(videoId);
+              return true;
+            })
+            .map(videoId => ({ videoId, title: entry.title }));
         });
         render();
       } catch (error) {
