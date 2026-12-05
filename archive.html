@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,214 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explore the music archive of Iku Hoshifuri.">
   <title>Music Archive | Iku Hoshifuri Music Box</title>
-
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      min-height: 100vh;
-      color: #f5f1ff;
-      background:
-        radial-gradient(ellipse at 80% 10%, #39315e 0%, transparent 38%),
-        linear-gradient(145deg, #101329, #191a39 55%, #252044);
+      min-height: 100vh; color: #f5f1ff;
+      background: radial-gradient(ellipse at 80% 10%, #39315e 0%, transparent 38%), linear-gradient(145deg, #101329, #191a39 55%, #252044);
       font-family: Arial, sans-serif;
     }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 7%;
-      border-bottom: 1px solid #ffffff18;
-    }
-
-    .logo {
-      color: #e5d9ff;
-      font-size: 19px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
-
-    nav a {
-      color: #d4cce9;
-      text-decoration: none;
-      margin-left: 24px;
-      font-size: 14px;
-    }
-
-    nav a:hover, nav a.active {
-      color: white;
-    }
-
-    .container {
-      width: min(1100px, 88%);
-      margin: 0 auto;
-      padding: 65px 0 90px;
-    }
-
-    .intro {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .eyebrow {
-      color: #c8b8ed;
-      font-size: 12px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-family: Georgia, serif;
-      font-size: clamp(38px, 6vw, 58px);
-      font-weight: normal;
-      margin-bottom: 18px;
-    }
-
-    .intro p {
-      color: #c4bfd7;
-      line-height: 1.8;
-      max-width: 570px;
-      margin: auto;
-    }
-
-    .archive-tools {
-      display: flex;
-      gap: 14px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .search {
-      flex: 1;
-      min-width: 220px;
-      padding: 14px 18px;
-      border: 1px solid #ffffff25;
-      border-radius: 10px;
-      background: #ffffff0b;
-      color: white;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search:focus {
-      border-color: #bba8ed;
-    }
-
-    .search::placeholder {
-      color: #a9a2c3;
-    }
-
-    .filters {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
-    }
-
-    .filter {
-      padding: 10px 17px;
-      border: 1px solid #ffffff25;
-      border-radius: 24px;
-      background: #ffffff08;
-      color: #d4cce9;
-      cursor: pointer;
-      font-size: 13px;
-      transition: 0.2s;
-    }
-
-    .filter:hover, .filter.active {
-      background: #a58bd533;
-      border-color: #bba8ed;
-      color: white;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      gap: 15px;
-    }
-
-    .section-heading h2 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-      font-size: 25px;
-    }
-
-    .count {
-      color: #a9a2c3;
-      font-size: 13px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 65px 20px;
-      border: 1px solid #ffffff18;
-      border-radius: 16px;
-      background: #ffffff08;
-    }
-
-    .empty-state .moon {
-      font-size: 42px;
-      margin-bottom: 18px;
-    }
-
-    .empty-state h3 {
-      font-family: Georgia, serif;
-      font-size: 23px;
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
-
-    .empty-state p {
-      color: #aaa4c4;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #8985a8;
-      font-size: 12px;
-      border-top: 1px solid #ffffff18;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav a {
-        margin: 0 8px;
-        font-size: 12px;
-      }
-
-      .container {
-        padding-top: 45px;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+    header { display:flex; justify-content:space-between; align-items:center; padding:24px 7%; border-bottom:1px solid #ffffff18; }
+    .logo { color:#e5d9ff; font-size:19px; font-weight:bold; letter-spacing:1px; text-decoration:none; }
+    nav a { color:#d4cce9; text-decoration:none; margin-left:24px; font-size:14px; }
+    nav a:hover, nav a.active { color:white; }
+    .container { width:min(1100px,88%); margin:0 auto; padding:58px 0 90px; }
+    .intro { text-align:center; margin-bottom:42px; }
+    .eyebrow { color:#c8b8ed; font-size:12px; letter-spacing:4px; text-transform:uppercase; margin-bottom:18px; }
+    h1 { font-family:Georgia,serif; font-size:clamp(38px,6vw,58px); font-weight:normal; margin-bottom:18px; }
+    .intro p:last-child { color:#c4bfd7; line-height:1.8; max-width:600px; margin:auto; }
+    .player-panel { padding:22px; margin-bottom:34px; border:1px solid #ffffff20; border-radius:16px; background:#ffffff09; }
+    .player-panel h2, .section-heading h2 { font-family:Georgia,serif; font-size:25px; font-weight:normal; }
+    .player-panel p { color:#bcb5d2; font-size:13px; line-height:1.7; margin:10px 0 16px; }
+    .primary-button { border:1px solid #bba8ed; border-radius:24px; padding:11px 18px; color:white; background:#a58bd533; cursor:pointer; font-size:13px; }
+    .primary-button:hover { background:#a58bd555; }
+    .player-frame { display:none; margin-top:18px; aspect-ratio:16/9; width:100%; max-height:520px; }
+    .player-frame.visible { display:block; }
+    .player-frame iframe { width:100%; height:100%; border:0; border-radius:10px; }
+    .archive-tools { display:flex; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
+    .search { flex:1; min-width:220px; padding:14px 18px; border:1px solid #ffffff25; border-radius:10px; background:#ffffff0b; color:white; font-size:14px; outline:none; }
+    .search:focus { border-color:#bba8ed; }
+    .search::placeholder { color:#a9a2c3; }
+    .filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:30px; }
+    .filter { padding:10px 17px; border:1px solid #ffffff25; border-radius:24px; background:#ffffff08; color:#d4cce9; cursor:pointer; font-size:13px; }
+    .filter:hover, .filter.active { background:#a58bd533; border-color:#bba8ed; color:white; }
+    .section-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; gap:15px; }
+    .count { color:#a9a2c3; font-size:13px; }
+    .song-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .song-card { padding:18px; border:1px solid #ffffff1c; border-radius:13px; background:#ffffff08; min-width:0; }
+    .song-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .song-card h3 { font-family:Georgia,serif; font-size:19px; font-weight:normal; line-height:1.4; overflow-wrap:anywhere; }
+    .song-id { color:#9189ad; font-size:11px; white-space:nowrap; }
+    .song-meta { color:#bcb5d2; font-size:12px; margin-top:9px; line-height:1.6; }
+    .status { display:inline-block; margin-top:13px; padding:5px 9px; border:1px solid #ffffff20; border-radius:20px; color:#c9c0df; font-size:10px; }
+    .performance-note { margin-top:11px; padding-top:10px; border-top:1px solid #ffffff16; color:#d7ccef; font-size:12px; line-height:1.6; }
+    .empty-state { display:none; text-align:center; padding:55px 20px; border:1px solid #ffffff18; border-radius:16px; background:#ffffff08; color:#aaa4c4; line-height:1.7; }
+    footer { text-align:center; padding:25px; color:#8985a8; font-size:12px; border-top:1px solid #ffffff18; }
+    @media(max-width:700px) { .song-grid { grid-template-columns:1fr; } }
+    @media(max-width:600px) {
+      header { flex-direction:column; gap:18px; }
+      nav a { margin:0 8px; font-size:12px; }
+      .container { padding-top:42px; }
+      .section-heading { align-items:flex-start; flex-direction:column; }
+      .player-panel { padding:17px; }
     }
   </style>
 </head>
-
 <body>
   <header>
     <a class="logo" href="index.html">✦ IKU MUSIC BOX</a>
-
     <nav>
       <a href="index.html">Home</a>
       <a href="archive.html" class="active">Archive</a>
@@ -225,73 +72,161 @@
     <section class="intro">
       <p class="eyebrow">A Musical Universe</p>
       <h1>Music Archive</h1>
-      <p>
-        Explore a collection of songs, covers, collaborations,
-        and memorable singing performances from Iku Hoshifuri.
-        Every song holds a little memory in this universe.
-      </p>
+      <p>Explore a collection of songs, covers, collaborations, and memorable singing performances from Iku Hoshifuri. Every song holds a little memory in this universe.</p>
+    </section>
+
+    <section class="player-panel" aria-label="YouTube playlist player">
+      <h2>Listen to the Collection</h2>
+      <p>Play the curated Covers &amp; Originals YouTube playlist here. Individual song playback will be enabled as each video is matched to its catalog entry.</p>
+      <button class="primary-button" id="loadPlaylistButton" type="button">Load YouTube Playlist ✦</button>
+      <div class="player-frame" id="playerFrame">
+        <iframe id="youtubePlaylist" title="Iku Hoshifuri Covers and Originals playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
     </section>
 
     <section class="archive-tools">
-      <input
-        class="search"
-        id="searchInput"
-        type="search"
-        placeholder="Search songs, artists, or titles..."
-        aria-label="Search music archive"
-      >
+      <input class="search" id="searchInput" type="search" placeholder="Search songs or titles..." aria-label="Search music archive">
     </section>
 
     <section class="filters" aria-label="Music categories">
-      <button class="filter active" data-category="all">All</button>
-      <button class="filter" data-category="original">Original Songs</button>
-      <button class="filter" data-category="cover">Solo Covers</button>
-      <button class="filter" data-category="collab">Duets & Collaborations</button>
-      <button class="filter" data-category="karaoke">Karaoke Archive</button>
-      <button class="filter" data-category="special">Special Performances</button>
-      <button class="filter" data-category="misc">Shorts & Misc.</button>
+      <button class="filter active" data-category="all" type="button">All</button>
+      <button class="filter" data-category="original" type="button">Original Songs</button>
+      <button class="filter" data-category="cover" type="button">Solo Covers</button>
+      <button class="filter" data-category="collaboration" type="button">Collaborations</button>
+      <button class="filter" data-category="misc" type="button">Shorts &amp; Misc.</button>
     </section>
 
     <section>
       <div class="section-heading">
-        <h2>All Songs & Performances</h2>
-        <span class="count" id="resultCount">Catalog coming soon</span>
+        <h2>Music Collection</h2>
+        <span class="count" id="resultCount">Loading catalog...</span>
       </div>
-
-      <div class="empty-state" id="emptyState">
-        <div class="moon">☾</div>
-        <h3>The collection is taking shape</h3>
-        <p>
-          The music catalog is currently being organized.
-          Please come back soon to explore Iku's musical universe.
-        </p>
-      </div>
+      <div class="song-grid" id="songGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState">No entries found. Try another title or category.</div>
     </section>
   </main>
 
   <footer>
-    A fan-made archive dedicated to Iku Hoshifuri.
-    <br><br>
+    A fan-made archive dedicated to Iku Hoshifuri.<br><br>
     Made with love under the same starry sky ✦
   </footer>
 
   <script>
+    const PLAYLIST_ID = "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof";
     const searchInput = document.getElementById("searchInput");
-    const filters = document.querySelectorAll(".filter");
+    const filters = [...document.querySelectorAll(".filter")];
+    const songGrid = document.getElementById("songGrid");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    let entries = [];
+    let activeCategory = "all";
 
-    searchInput.addEventListener("input", function () {
-      // Search functionality will be connected to the song catalog later.
-    });
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[character]);
+    }
 
-    filters.forEach(function (button) {
-      button.addEventListener("click", function () {
-        filters.forEach(function (item) {
-          item.classList.remove("active");
+    function categoryLabel(category) {
+      const labels = {
+        original: "Original Song",
+        original_remix: "Original / Remix",
+        cover: "Cover",
+        collaboration: "Collaboration",
+        group_collaboration: "Group Collaboration",
+        misc: "Shorts & Miscellaneous"
+      };
+      return labels[category] || category || "Uncategorized";
+    }
+
+    function matchesCategory(entry) {
+      if (activeCategory === "all") return true;
+      if (activeCategory === "misc") return entry.category === "misc";
+      if (activeCategory === "original") return ["original", "original_remix"].includes(entry.category);
+      if (activeCategory === "cover") return entry.category === "cover";
+      if (activeCategory === "collaboration") return ["collaboration", "group_collaboration"].includes(entry.category);
+      return true;
+    }
+
+    function render() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = entries.filter(entry => {
+        const searchable = [entry.title, entry.id, categoryLabel(entry.category), entry.type].join(" ").toLowerCase();
+        return matchesCategory(entry) && searchable.includes(query);
+      });
+
+      songGrid.innerHTML = filtered.map(entry => {
+        const related = entry.performances || [];
+        const performanceHTML = related.length
+          ? '<div class="performance-note"><strong>Performance record:</strong> ' +
+            related.map(p => escapeHTML(p.type) + " — " + escapeHTML((p.performers || []).join(", "))).join("<br>") +
+            '<br>Individual video link pending verification.</div>'
+          : "";
+        return '<article class="song-card">' +
+          '<div class="song-top"><h3>' + escapeHTML(entry.title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
+          '<p class="song-meta">' + escapeHTML(categoryLabel(entry.category || "misc")) +
+          (entry.type ? " · " + escapeHTML(entry.type) : "") + '</p>' +
+          '<span class="status">Video link pending</span>' + performanceHTML +
+          '</article>';
+      }).join("");
+
+      resultCount.textContent = filtered.length + " of " + entries.length + " entries";
+      emptyState.style.display = filtered.length ? "none" : "block";
+      songGrid.style.display = filtered.length ? "grid" : "none";
+    }
+
+    async function loadCatalog() {
+      try {
+        const [songsResponse, performancesResponse, miscResponse] = await Promise.all([
+          fetch("data/songs.json"),
+          fetch("data/performances.json"),
+          fetch("data/miscellaneous.json")
+        ]);
+        if (![songsResponse, performancesResponse, miscResponse].every(response => response.ok)) {
+          throw new Error("One or more catalog files could not be loaded.");
+        }
+        const [songs, performances, miscellaneous] = await Promise.all([
+          songsResponse.json(), performancesResponse.json(), miscResponse.json()
+        ]);
+        const performanceMap = {};
+        performances.forEach(performance => {
+          if (!performanceMap[performance.songId]) performanceMap[performance.songId] = [];
+          performanceMap[performance.songId].push(performance);
         });
+        entries = [
+          ...songs.map(song => ({ ...song, performances: performanceMap[song.id] || [] })),
+          ...miscellaneous.map(item => ({ ...item, category: "misc" }))
+        ];
+        render();
+      } catch (error) {
+        resultCount.textContent = "Catalog unavailable";
+        emptyState.style.display = "block";
+        emptyState.textContent = "The catalog could not be loaded. Please refresh the page in a moment.";
+        console.error(error);
+      }
+    }
 
+    searchInput.addEventListener("input", render);
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        filters.forEach(item => item.classList.remove("active"));
         button.classList.add("active");
+        activeCategory = button.dataset.category;
+        render();
       });
     });
+
+    document.getElementById("loadPlaylistButton").addEventListener("click", () => {
+      const frame = document.getElementById("playerFrame");
+      const iframe = document.getElementById("youtubePlaylist");
+      if (!iframe.src) {
+        iframe.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(PLAYLIST_ID);
+      }
+      frame.classList.add("visible");
+      document.getElementById("loadPlaylistButton").textContent = "Playlist Loaded";
+    });
+
+    loadCatalog();
   </script>
 </body>
 </html>
