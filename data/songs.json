@@ -749,5 +749,27 @@
     ],
     "status": "verified",
     "publishedAt": "2023-12-23"
+  },
+  {
+    "id": "S070",
+    "title": "Matryoshka (マトリョシカ)",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "ykhNMx9tkyo"
+    ],
+    "status": "verified",
+    "publishedAt": "2022-06-08",
+    "originalArtist": "Hachi"
+  },
+  {
+    "id": "S071",
+    "title": "Bitterroot",
+    "category": "original",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review",
+    "publishedAt": "2025-04-18",
+    "originalArtist": "AIKA"
   }
 ]
