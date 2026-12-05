@@ -213,6 +213,17 @@ body{padding-bottom:118px}
       return true;
     }
 
+    function getEntryVideoIds(entry, verifiedOnly = false) {
+      const related = (entry.performances || []).filter(performance =>
+        !verifiedOnly || performance.status === "verified"
+      );
+      return [...new Set([
+        ...(Array.isArray(entry.videoIds) ? entry.videoIds : []),
+        ...(entry.videoId ? [entry.videoId] : []),
+        ...related.map(performance => performance.videoId).filter(Boolean)
+      ])].filter(Boolean);
+    }
+
     function render() {
       const query = searchInput.value.trim().toLowerCase();
       const filtered = entries.filter(entry => {
@@ -223,10 +234,7 @@ body{padding-bottom:118px}
 
       songGrid.innerHTML = filtered.map(entry => {
         const related = entry.performances || [];
-        const videoIds = [...new Set([
-          ...(entry.videoIds || []),
-          ...related.map(performance => performance.videoId).filter(Boolean)
-        ])];
+        const videoIds = getEntryVideoIds(entry);
         const videoLinks = videoIds.length
           ? '<div class="video-links">' + videoIds.map((videoId, index) =>
               '<button class="play-in-player" type="button" data-video-id="' + escapeHTML(videoId) +
@@ -292,9 +300,7 @@ body{padding-bottom:118px}
         ];
         playQueue = entries.flatMap(entry => {
           if (entry.status !== "verified") return [];
-          const verifiedPerformances = (entry.performances || []).filter(performance => performance.status === "verified");
-          const ids = [...new Set([...(entry.videoIds || []), ...verifiedPerformances.map(performance => performance.videoId).filter(Boolean)])];
-          return ids.map(videoId => ({ videoId, title: entry.title }));
+          return getEntryVideoIds(entry, true).map(videoId => ({ videoId, title: entry.title }));
         });
         render();
       } catch (error) {
@@ -374,7 +380,12 @@ body{padding-bottom:118px}
           },
           onStateChange: function(event) {
             if (event.data === YT.PlayerState.ENDED) {
-              playQueueTrack(currentTrackIndex + 1);
+              if (currentTrackIndex >= 0 && currentTrackIndex < playQueue.length - 1) {
+                playQueueTrack(currentTrackIndex + 1);
+              } else {
+                document.getElementById("togglePlayback").textContent = "▶";
+                updatePlayerStatus("Queue finished");
+              }
               return;
             }
             if (event.data === YT.PlayerState.PLAYING) {
