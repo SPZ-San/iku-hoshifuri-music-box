@@ -111,6 +111,22 @@ body{padding-bottom:118px}
   .player-controls .play-toggle{width:35px;height:35px}
 }
 @media(max-width:650px){.player-video{right:5%;bottom:145px;width:min(320px,90vw);height:200px}body{padding-bottom:142px}.music-player{grid-template-columns:1fr auto;gap:8px 12px;padding:10px 4%}.player-track{grid-column:1;grid-row:1}.player-controls{grid-column:2;grid-row:1;gap:4px}.player-volume{grid-column:1 / -1;grid-row:2;justify-content:center}.player-volume input{width:130px}.player-art{width:40px;height:40px;flex-basis:40px}}
+
+/* Keep Play and YouTube actions on the exact same baseline and height */
+.video-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.video-links .play-in-player,
+.video-links .video-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  height:40px;
+  min-height:40px;
+  margin:0;
+  padding:0 13px;
+  line-height:1;
+  vertical-align:middle;
+}
 </style>
 </head>
 <body>
