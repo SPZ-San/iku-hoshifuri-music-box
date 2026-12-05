@@ -347,6 +347,83 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
   .song-card,.song-thumbnail,.filter,.primary-button{transition:none}
 }
 
+
+/* Animated cosmic vinyl turntable */
+.vinyl-deck{
+  position:relative;height:166px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 48%,rgba(150,105,205,.22),transparent 48%),
+    linear-gradient(135deg,#171126,#302044 58%,#21142f);
+  border-bottom:1px solid rgba(217,194,243,.2);
+  opacity:0;transform:translateY(-28px);
+  transition:opacity .38s ease,transform .52s cubic-bezier(.2,.8,.25,1);
+}
+.player-video-shell.active .vinyl-deck{opacity:1;transform:translateY(0)}
+.vinyl-deck::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(1px 1px at 16% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 76% 68%,#eacafa 98%,transparent),radial-gradient(1px 1px at 54% 15%,#fff 98%,transparent);
+}
+.vinyl-platter{
+  position:absolute;left:43px;top:19px;width:128px;height:128px;border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle,#4b3b60 0 66%,#17121f 67% 72%,#6d5b80 73% 75%,#17121f 76%);
+  box-shadow:0 5px 18px #080510aa,0 0 0 5px #bda4d51c;
+}
+.vinyl-record{
+  position:relative;width:116px;height:116px;border-radius:50%;
+  background:
+    radial-gradient(circle at center,#e8d9f4 0 3px,#5a4770 3.5px 8px,#201b2a 8.5px 10px,transparent 10.5px),
+    repeating-radial-gradient(circle at center,#292431 0 2px,#51465c 2.5px 3px,#211d29 3.5px 5px);
+  border:1px solid #88749b;
+  box-shadow:inset 0 0 18px #05030a,0 0 12px #05030a88;
+}
+.vinyl-record::before{
+  content:"";position:absolute;inset:35px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f8d9f0,#bb7fc4 35%,#633d78 72%,#21152e);
+  border:2px solid #e2b5e7aa;box-shadow:0 0 10px #e9a9e755;
+}
+.vinyl-record::after{
+  content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;
+  background:#f8eafa;transform:translate(-50%,-50%);z-index:2;
+}
+.player-video-shell.is-playing .vinyl-record{animation:vinyl-spin 2.4s linear infinite}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+.tonearm-pivot{
+  position:absolute;left:245px;top:24px;width:17px;height:17px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f4e8fa,#987ba9 55%,#30213e 70%);
+  border:1px solid #e5c9f0;box-shadow:0 0 9px #d9c2f355;z-index:3;
+}
+.tonearm{
+  position:absolute;left:252px;top:31px;width:91px;height:5px;border-radius:8px;
+  background:linear-gradient(90deg,#e7d9ee,#a99ab8 55%,#f6d8f0);
+  transform-origin:4px 50%;transform:rotate(120deg);
+  transition:transform .55s cubic-bezier(.2,.75,.25,1);
+  box-shadow:0 1px 4px #090512aa;z-index:4;
+}
+.tonearm::after{
+  content:"";position:absolute;right:-2px;top:-4px;width:10px;height:13px;
+  border-radius:2px 2px 4px 4px;background:linear-gradient(90deg,#d7c5e2,#735a87);
+  border:1px solid #f1d9f2;transform:rotate(-12deg);
+}
+.tonearm::before{
+  content:"";position:absolute;right:1px;bottom:-7px;width:2px;height:8px;
+  background:#f3c6e6;transform:rotate(12deg);
+}
+.player-video-shell.is-playing .tonearm{transform:rotate(145deg)}
+.vinyl-caption{
+  position:absolute;left:184px;right:12px;bottom:20px;
+  color:#d9c8e9;font-size:9px;letter-spacing:2px;text-transform:uppercase;line-height:1.6;
+}
+.vinyl-caption strong{display:block;color:#f5d9f0;font-size:11px;letter-spacing:1.5px}
+@media(max-width:380px){
+  .vinyl-deck{height:154px}
+  .vinyl-platter{left:25px;top:14px;transform:scale(.92);transform-origin:top left}
+  .tonearm-pivot{left:220px;top:21px}
+  .tonearm{left:227px;top:28px}
+  .vinyl-caption{left:164px;right:8px;bottom:15px;font-size:8px}
+  .vinyl-caption strong{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -420,6 +497,12 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
   </section>
 
   <div class="player-video-shell" id="miniPlayerShell">
+      <div class="vinyl-deck" aria-label="Animated vinyl record turntable">
+        <div class="vinyl-platter"><div class="vinyl-record"></div></div>
+        <div class="tonearm-pivot"></div>
+        <div class="tonearm"></div>
+        <div class="vinyl-caption"><strong>Now on the turntable</strong>IKU MUSIC BOX · COSMIC SIDE A</div>
+      </div>
       <div class="player-video-toolbar" id="miniPlayerDragHandle">
         <span>IKU MUSIC BOX · MINI PLAYER</span>
         <button id="hideMiniPlayer" type="button" aria-label="Hide mini-player" title="Hide video">↓</button>
@@ -613,6 +696,10 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
       document.getElementById("playerStatus").textContent = message;
     }
 
+    function setTurntablePlaying(playing) {
+      miniPlayerShell.classList.toggle("is-playing", Boolean(playing));
+    }
+
     function playVideo(videoId, title) {
       let queueIndex = playQueue.findIndex(track => track.videoId === videoId);
       if (queueIndex < 0) {
@@ -622,6 +709,7 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
       currentTrackIndex = queueIndex;
       document.getElementById("nowPlayingTitle").textContent = title || "Iku Hoshifuri";
       document.getElementById("nowPlayingArtist").textContent = "Iku Hoshifuri · Music Box";
+      setTurntablePlaying(false);
       if (!playerReady) {
         updatePlayerStatus("Loading YouTube player…");
         window.pendingVideo = videoId;
@@ -630,8 +718,8 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
       setMiniPlayerVisible(true);
       ytPlayer.loadVideoById(videoId);
       ytPlayer.setVolume(Number(document.getElementById("volumeControl").value));
-      document.getElementById("togglePlayback").textContent = "Ⅱ";
-      updatePlayerStatus("Now playing");
+      document.getElementById("togglePlayback").textContent = "▶";
+      updatePlayerStatus("Buffering…");
     }
 
     function playQueueTrack(index) {
@@ -655,6 +743,7 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
               setMiniPlayerVisible(true);
               ytPlayer.cueVideoById(id);
               document.getElementById("togglePlayback").textContent = "▶";
+              setTurntablePlaying(false);
               updatePlayerStatus("Ready — press Play");
             }
           },
@@ -664,19 +753,24 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
                 playQueueTrack(currentTrackIndex + 1);
               } else {
                 document.getElementById("togglePlayback").textContent = "▶";
+                setTurntablePlaying(false);
                 updatePlayerStatus("Queue finished");
               }
               return;
             }
             if (event.data === YT.PlayerState.PLAYING) {
               document.getElementById("togglePlayback").textContent = "Ⅱ";
+              setTurntablePlaying(true);
               updatePlayerStatus("Now playing");
             } else if (event.data === YT.PlayerState.PAUSED) {
               document.getElementById("togglePlayback").textContent = "▶";
+              setTurntablePlaying(false);
               updatePlayerStatus("Paused");
             } else if (event.data === YT.PlayerState.BUFFERING) {
+              setTurntablePlaying(false);
               updatePlayerStatus("Buffering…");
             } else if (event.data === YT.PlayerState.CUED) {
+              setTurntablePlaying(false);
               updatePlayerStatus("Ready to play");
             }
           },
