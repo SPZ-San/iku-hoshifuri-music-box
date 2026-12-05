@@ -135,10 +135,9 @@
     "songId": "S044",
     "title": "Yuki no Hana (雪の華)",
     "performers": [
-      "Iku",
-      "Yuki"
+      "Iku"
     ],
-    "type": "Cover collaboration",
+    "type": "Solo cover",
     "videoId": "q0XXwJtmvlg",
     "url": "https://www.youtube.com/watch?v=q0XXwJtmvlg",
     "status": "verified",
@@ -147,7 +146,7 @@
   {
     "id": "P012",
     "songId": "S045",
-    "title": "Indoor系ならトラックメーカー",
+    "title": "Indoor系ならトラックメイカー",
     "performers": [
       "Iku",
       "Meno Ibuki"
