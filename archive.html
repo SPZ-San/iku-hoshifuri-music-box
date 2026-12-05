@@ -458,7 +458,6 @@ body{padding-bottom:118px}
     });
     setMiniPlayerVisible(false);
     let miniPlayerDragging = false;
-    let miniPlayerPointerId = null;
     let miniPlayerDragOffsetX = 0;
     let miniPlayerDragOffsetY = 0;
     function clampMiniPlayerPosition(left, top) {
@@ -469,34 +468,51 @@ body{padding-bottom:118px}
       miniPlayerShell.style.right = "auto";
       miniPlayerShell.style.bottom = "auto";
     }
-    miniPlayerHandle.addEventListener("pointerdown", event => {
-      if (event.target.closest("button") || (event.pointerType === "mouse" && event.button !== 0)) return;
-      event.preventDefault();
+    function startMiniPlayerDrag(clientX, clientY) {
       const rect = miniPlayerShell.getBoundingClientRect();
       miniPlayerDragging = true;
-      miniPlayerPointerId = event.pointerId;
-      miniPlayerDragOffsetX = event.clientX - rect.left;
-      miniPlayerDragOffsetY = event.clientY - rect.top;
+      miniPlayerDragOffsetX = clientX - rect.left;
+      miniPlayerDragOffsetY = clientY - rect.top;
       clampMiniPlayerPosition(rect.left, rect.top);
       miniPlayerShell.classList.add("dragging");
-    });
-    window.addEventListener("pointermove", event => {
-      if (!miniPlayerDragging || event.pointerId !== miniPlayerPointerId) return;
-      event.preventDefault();
+    }
+    function moveMiniPlayerDrag(clientX, clientY) {
+      if (!miniPlayerDragging) return;
       clampMiniPlayerPosition(
-        event.clientX - miniPlayerDragOffsetX,
-        event.clientY - miniPlayerDragOffsetY
+        clientX - miniPlayerDragOffsetX,
+        clientY - miniPlayerDragOffsetY
       );
-    }, { passive: false });
-    function stopMiniPlayerDrag(event) {
-      if (!miniPlayerDragging || (event && event.pointerId !== miniPlayerPointerId)) return;
+    }
+    function stopMiniPlayerDrag() {
       miniPlayerDragging = false;
-      miniPlayerPointerId = null;
       miniPlayerShell.classList.remove("dragging");
     }
-    window.addEventListener("pointerup", stopMiniPlayerDrag);
-    window.addEventListener("pointercancel", stopMiniPlayerDrag);
-    window.addEventListener("blur", () => stopMiniPlayerDrag());
+    miniPlayerHandle.addEventListener("mousedown", event => {
+      if (event.target.closest("button") || event.button !== 0) return;
+      event.preventDefault();
+      startMiniPlayerDrag(event.clientX, event.clientY);
+    });
+    document.addEventListener("mousemove", event => {
+      moveMiniPlayerDrag(event.clientX, event.clientY);
+    });
+    document.addEventListener("mouseup", stopMiniPlayerDrag);
+    miniPlayerHandle.addEventListener("touchstart", event => {
+      if (event.target.closest("button")) return;
+      const touch = event.touches[0];
+      if (!touch) return;
+      event.preventDefault();
+      startMiniPlayerDrag(touch.clientX, touch.clientY);
+    }, { passive: false });
+    document.addEventListener("touchmove", event => {
+      if (!miniPlayerDragging) return;
+      const touch = event.touches[0];
+      if (!touch) return;
+      event.preventDefault();
+      moveMiniPlayerDrag(touch.clientX, touch.clientY);
+    }, { passive: false });
+    document.addEventListener("touchend", stopMiniPlayerDrag);
+    document.addEventListener("touchcancel", stopMiniPlayerDrag);
+    window.addEventListener("blur", stopMiniPlayerDrag);
     window.addEventListener("resize", () => {
       if (miniPlayerShell.style.left && miniPlayerShell.style.top) {
         clampMiniPlayerPosition(
