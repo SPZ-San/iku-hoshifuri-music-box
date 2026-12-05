@@ -193,6 +193,10 @@ def main():
             failed_talent_ids.add(talent["id"])
             print(f'WARNING: Could not check livestreams for {talent["name"]}: {error}')
 
+        # Pilot the Premiere detector on Mako first. Expand to all talents only
+        # after the sample Premiere has been verified in the Actions log.
+        if talent["id"] != "mako-sameshima":
+            continue
         try:
             channel_id = resolve_channel_id(talent)
             premiere_events.update(scan_channel_premieres(channel_id, talent, groups, now))
