@@ -831,8 +831,10 @@
     "title": "Comedy (喜劇)",
     "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "gqKfXipUxKo"
+    ],
+    "status": "verified",
     "publishedAt": "2023-03-23",
     "originalArtist": "Gen Hoshino"
   },
