@@ -74,9 +74,44 @@ footer{text-align:center;padding:27px 7%;color:#aa9bbd;font-size:12px;border-top
 footer a{color:#e8c7f5;text-decoration:none}
 @media(max-width:700px){header{flex-direction:column;gap:14px;padding:16px 5%}nav{justify-content:center;gap:19px}main{width:88%;padding:55px 0 75px}.intro{margin-bottom:45px}.profile-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:1fr;gap:8px}.fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.cosmic-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.82;background:radial-gradient(1.5px 1.5px at 12% 22%,#ffffffdd 98%,transparent 100%),radial-gradient(1px 1px at 68% 14%,#f6c5e2dd 98%,transparent 100%),radial-gradient(2px 2px at 86% 72%,#d9c2f3cc 98%,transparent 100%),radial-gradient(1px 1px at 38% 88%,#ffffffcc 98%,transparent 100%);background-size:310px 280px,390px 340px,460px 420px,350px 390px;animation:about-star-drift 95s linear infinite}
+@keyframes about-star-drift{to{background-position:310px 280px,-390px 340px,460px -420px,-350px 390px}}
+header,main,footer{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.cosmic-atmosphere{animation:none!important}}
+
+/* Short meteor-shower page transition */
+.meteor-transition{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(20,12,34,.12),rgba(8,5,18,.28));}
+.meteor-transition i{position:absolute;top:-18vh;left:calc((var(--i)*7.3vw) - 4vw);width:2px;height:clamp(75px,12vh,130px);border-radius:50%;opacity:0;transform:rotate(42deg);transform-origin:top center;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.98) 38%,rgba(246,197,226,.9) 70%,transparent);filter:drop-shadow(0 0 5px rgba(241,139,200,.9));}
+body.is-navigating .meteor-transition{opacity:1;visibility:visible;}
+body.is-navigating .meteor-transition i{animation:meteor-flight .68s cubic-bezier(.2,.65,.35,1) both;animation-delay:calc(var(--i)*34ms);}
+@keyframes meteor-flight{0%{opacity:0;transform:translate3d(0,0,0) rotate(42deg)}18%{opacity:1}100%{opacity:0;transform:translate3d(-62vw,112vh,0) rotate(42deg)}}
+@media(prefers-reduced-motion:reduce){.meteor-transition{display:none!important}}
+
+
+/* A quiet, occasional Sagittarius constellation reveal */
+.birthday-constellation{position:fixed;z-index:0;right:clamp(18px,8vw,110px);top:clamp(145px,27vh,280px);width:min(260px,43vw);opacity:0;pointer-events:none;filter:drop-shadow(0 0 12px rgba(206,177,255,.22));}
+.birthday-constellation svg{display:block;width:100%;overflow:visible}
+.birthday-constellation .constellation-lines{fill:none;stroke:rgba(224,202,255,.8);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
+.birthday-constellation .constellation-stars{fill:#fff2fc;opacity:0}
+.birthday-constellation .constellation-stars circle{filter:drop-shadow(0 0 4px #f6c5e2);transform-box:fill-box;transform-origin:center}
+.birthday-constellation span{display:block;margin-top:5px;text-align:center;color:rgba(226,205,247,.68);font:8px Inter,Arial,sans-serif;letter-spacing:2.2px}
+.birthday-constellation.is-visible{animation:constellation-reveal 9s ease both}
+.birthday-constellation.is-visible .constellation-lines{animation:constellation-draw 3.6s ease forwards}
+.birthday-constellation.is-visible .constellation-stars{animation:constellation-glow 1.2s ease 3.1s forwards}
+.birthday-constellation.is-visible .constellation-stars circle{animation:constellation-twinkle 2s ease-in-out 4.2s infinite alternate}
+@keyframes constellation-reveal{0%,100%{opacity:0}12%,82%{opacity:.88}}
+@keyframes constellation-draw{to{stroke-dashoffset:0}}
+@keyframes constellation-glow{to{opacity:1}}
+@keyframes constellation-twinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.35)}}
+@media(max-width:700px){.birthday-constellation{right:5vw;top:24vh;width:min(210px,55vw)}}
+@media(prefers-reduced-motion:reduce){.birthday-constellation{display:none!important}}
+
 </style>
 </head>
 <body>
+<div class="cosmic-atmosphere" aria-hidden="true"></div>
+<div class="meteor-transition" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i></div>
 <header>
 <a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>IKU MUSIC BOX</span></a>
 <nav><a href="index.html">Home</a><a href="archive.html">Archive</a><a href="schedule.html">Schedule</a><a class="active" href="about.html">About</a></nav>
@@ -179,5 +214,54 @@ footer a{color:#e8c7f5;text-decoration:none}
 </main>
 <footer>Made with love under the same starry sky ✦ &nbsp;·&nbsp; <a href="index.html">Back to Home</a></footer>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+<script>
+(function(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.addEventListener("click",function(event){
+    const link=event.target.closest("a[href]");
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank"||link.hasAttribute("download"))return;
+    let target;
+    try{target=new URL(link.href,location.href)}catch(_){return}
+    if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search)return;
+    event.preventDefault();
+    if(document.body.classList.contains("is-navigating"))return;
+    document.body.classList.add("is-navigating");
+    window.setTimeout(function(){location.href=target.href},760);
+  });
+})();
+</script>
+
+<div class="birthday-constellation" aria-hidden="true">
+  <svg viewBox="0 0 260 170" role="presentation">
+    <g class="constellation-lines">
+      <path d="M22 94 L66 58 L112 72 L151 35 L204 56 L232 100 L184 128 L145 94 L96 132 L66 91 L22 94"/>
+      <path d="M112 72 L145 94 L184 128"/>
+      <path d="M151 35 L176 13 L204 56"/>
+    </g>
+    <g class="constellation-stars">
+      <circle cx="22" cy="94" r="3.2"/><circle cx="66" cy="58" r="2.8"/><circle cx="112" cy="72" r="3.5"/>
+      <circle cx="151" cy="35" r="3.1"/><circle cx="204" cy="56" r="3.4"/><circle cx="232" cy="100" r="2.8"/>
+      <circle cx="184" cy="128" r="3.2"/><circle cx="145" cy="94" r="2.6"/><circle cx="96" cy="132" r="3"/>
+      <circle cx="66" cy="91" r="2.5"/><circle cx="176" cy="13" r="2.4"/>
+    </g>
+  </svg>
+  <span>SAGITTARIUS · DECEMBER 3</span>
+</div>
+
+<script>
+(function(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const chart=document.querySelector(".birthday-constellation");
+  if(!chart)return;
+  function reveal(){
+    chart.classList.remove("is-visible");
+    void chart.offsetWidth;
+    chart.classList.add("is-visible");
+  }
+  window.setTimeout(reveal,12000);
+  window.setInterval(reveal,58000);
+})();
+</script>
 </body>
 </html>
