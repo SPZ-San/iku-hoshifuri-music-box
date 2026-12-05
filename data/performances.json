@@ -7,10 +7,11 @@
       "Iku",
       "CircusP"
     ],
-    "type": "Full song",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Original song",
+    "videoId": "MGuQrJRa94Y",
+    "url": "https://www.youtube.com/watch?v=MGuQrJRa94Y",
+    "status": "needs_review",
+    "publishedAt": "2025-02-16"
   },
   {
     "id": "P002",
@@ -18,12 +19,13 @@
     "title": "Phantom of the Opera",
     "performers": [
       "Iku",
-      "Aoi"
+      "Aoi Tokimori"
     ],
-    "type": "Full cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Collaboration cover",
+    "videoId": "6KXvNRz2a78",
+    "url": "https://www.youtube.com/watch?v=6KXvNRz2a78",
+    "status": "needs_review",
+    "publishedAt": "2024-10-27"
   },
   {
     "id": "P003",
@@ -31,12 +33,15 @@
     "title": "MIRA",
     "performers": [
       "Iku",
-      "Several collaborators"
+      "Naki Kamizuki",
+      "Yura Rikudou",
+      "Luto Araka"
     ],
-    "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Collaboration cover",
+    "videoId": "oaq_sUDxyDU",
+    "url": "https://www.youtube.com/watch?v=oaq_sUDxyDU",
+    "status": "needs_review",
+    "publishedAt": "2023-10-21"
   },
   {
     "id": "P004",
@@ -44,12 +49,13 @@
     "title": "Magnet",
     "performers": [
       "Iku",
-      "Aoi"
+      "Aoi Tokimori"
     ],
-    "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Collaboration cover",
+    "videoId": "tphIEj2uaH0",
+    "url": "https://www.youtube.com/watch?v=tphIEj2uaH0",
+    "status": "needs_review",
+    "publishedAt": "2021-08-15"
   },
   {
     "id": "P005",
@@ -72,9 +78,10 @@
       "PRIMA"
     ],
     "type": "Group cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "videoId": "aoR4Rbhkkag",
+    "url": "https://www.youtube.com/watch?v=aoR4Rbhkkag",
+    "status": "needs_review",
+    "publishedAt": "2025-07-27"
   },
   {
     "id": "P007",
@@ -122,13 +129,13 @@
     "songId": "S031",
     "title": "Kapp'n Song",
     "performers": [
-      "Iku",
-      "Pina"
+      "Iku"
     ],
     "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "videoId": "AVkth4Ln3Vk",
+    "url": "https://www.youtube.com/watch?v=AVkth4Ln3Vk",
+    "status": "needs_review",
+    "publishedAt": "2024-05-13"
   },
   {
     "id": "P011",
@@ -140,7 +147,7 @@
     "type": "Solo cover",
     "videoId": "q0XXwJtmvlg",
     "url": "https://www.youtube.com/watch?v=q0XXwJtmvlg",
-    "status": "verified",
+    "status": "needs_review",
     "publishedAt": "2022-01-29"
   },
   {
@@ -151,10 +158,10 @@
       "Iku",
       "Meno Ibuki"
     ],
-    "type": "Cover collaboration",
+    "type": "Collaboration cover",
     "videoId": "kvM3cG4HGkI",
     "url": "https://www.youtube.com/watch?v=kvM3cG4HGkI",
-    "status": "verified",
+    "status": "needs_review",
     "publishedAt": "2022-01-22"
   },
   {
@@ -169,5 +176,242 @@
     "url": "https://www.youtube.com/watch?v=4uIgBiSJb2c",
     "publishedAt": "2021-10-15",
     "status": "verified"
+  },
+  {
+    "id": "P014",
+    "songId": "S004",
+    "title": "Mad Scientist",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Original song",
+    "videoId": "vlcDkmwhoAE",
+    "url": "https://www.youtube.com/watch?v=vlcDkmwhoAE",
+    "publishedAt": "2024-02-19",
+    "status": "needs_review"
+  },
+  {
+    "id": "P015",
+    "songId": "S005",
+    "title": "blue green",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Original song",
+    "videoId": "FS6xpKFUUUM",
+    "url": "https://www.youtube.com/watch?v=FS6xpKFUUUM",
+    "publishedAt": "2023-02-26",
+    "status": "needs_review"
+  },
+  {
+    "id": "P016",
+    "songId": "S006",
+    "title": "PRISM no Youni",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Original song",
+    "videoId": "LfzwPhdDh9k",
+    "url": "https://www.youtube.com/watch?v=LfzwPhdDh9k",
+    "publishedAt": "2023-02-19",
+    "status": "needs_review"
+  },
+  {
+    "id": "P017",
+    "songId": "S008",
+    "title": "Happy to Call You Mine (The Ikumin Song)",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Original song",
+    "videoId": "spRz_6B3Leg",
+    "url": "https://www.youtube.com/watch?v=spRz_6B3Leg",
+    "publishedAt": "2022-05-30",
+    "status": "needs_review"
+  },
+  {
+    "id": "P018",
+    "songId": "S009",
+    "title": "Your Princess",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Original song",
+    "videoId": "RpSMbi9uoRg",
+    "url": "https://www.youtube.com/watch?v=RpSMbi9uoRg",
+    "publishedAt": "2021-10-01",
+    "status": "needs_review"
+  },
+  {
+    "id": "P019",
+    "songId": "S010",
+    "title": "Cloudscapes",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Original song",
+    "videoId": "DF8L0fRqaTI",
+    "url": "https://www.youtube.com/watch?v=DF8L0fRqaTI",
+    "publishedAt": "2021-08-08",
+    "status": "needs_review"
+  },
+  {
+    "id": "P020",
+    "songId": "S011",
+    "title": "Isshoni (Remix)",
+    "performers": [
+      "Iku",
+      "KODOMOi"
+    ],
+    "type": "Original remix",
+    "videoId": "3QlLHvEfrRc",
+    "url": "https://www.youtube.com/watch?v=3QlLHvEfrRc",
+    "publishedAt": "2024-10-01",
+    "status": "needs_review"
+  },
+  {
+    "id": "P021",
+    "songId": "S012",
+    "title": "One Room All That Jazz",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "X7JkRRhFmGk",
+    "url": "https://www.youtube.com/watch?v=X7JkRRhFmGk",
+    "publishedAt": "2025-04-13",
+    "status": "needs_review"
+  },
+  {
+    "id": "P022",
+    "songId": "S013",
+    "title": "Dr. Stone ED – Suki ni Shinayo",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "sTr3g4B9mYQ",
+    "url": "https://www.youtube.com/watch?v=sTr3g4B9mYQ",
+    "publishedAt": "2024-12-21",
+    "status": "needs_review"
+  },
+  {
+    "id": "P023",
+    "songId": "S016",
+    "title": "Scientist",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "cKBnY8sWnhE",
+    "url": "https://www.youtube.com/watch?v=cKBnY8sWnhE",
+    "publishedAt": "2023-09-03",
+    "status": "needs_review"
+  },
+  {
+    "id": "P024",
+    "songId": "S017",
+    "title": "SUN",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "765IHgAdQTw",
+    "url": "https://www.youtube.com/watch?v=765IHgAdQTw",
+    "publishedAt": "2023-02-09",
+    "status": "needs_review"
+  },
+  {
+    "id": "P025",
+    "songId": "S018",
+    "title": "It's the Most Wonderful Time of the Year",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "0cmXX8PjkrE",
+    "url": "https://www.youtube.com/watch?v=0cmXX8PjkrE",
+    "publishedAt": "2022-12-24",
+    "status": "needs_review"
+  },
+  {
+    "id": "P026",
+    "songId": "S020",
+    "title": "Good Morning [New] World!",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "go9nCwGNnxE",
+    "url": "https://www.youtube.com/watch?v=go9nCwGNnxE",
+    "publishedAt": "2026-04-05",
+    "status": "needs_review"
+  },
+  {
+    "id": "P027",
+    "songId": "S021",
+    "title": "Sunday Morning",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "k3KFH4leHDQ",
+    "url": "https://www.youtube.com/watch?v=k3KFH4leHDQ",
+    "publishedAt": "2021-07-18",
+    "status": "needs_review"
+  },
+  {
+    "id": "P028",
+    "songId": "S022",
+    "title": "Say It",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "yCTTd6TeujQ",
+    "url": "https://www.youtube.com/watch?v=yCTTd6TeujQ",
+    "publishedAt": "2021-08-29",
+    "status": "needs_review"
+  },
+  {
+    "id": "P029",
+    "songId": "S023",
+    "title": "Muddy Cloud",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Solo cover",
+    "videoId": "4EQQSPxc5eA",
+    "url": "https://www.youtube.com/watch?v=4EQQSPxc5eA",
+    "publishedAt": "2021-08-22",
+    "status": "needs_review"
+  },
+  {
+    "id": "P030",
+    "songId": "S032",
+    "title": "KANPAI FUNK",
+    "performers": [
+      "Iku",
+      "Aoi Tokimori",
+      "Pina Pengin"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "G1K_GaPdWdQ",
+    "url": "https://www.youtube.com/watch?v=G1K_GaPdWdQ",
+    "publishedAt": "2023-04-23",
+    "status": "needs_review"
+  },
+  {
+    "id": "P031",
+    "songId": "S041",
+    "title": "Dear",
+    "performers": [
+      "PRISM Project Gen 1"
+    ],
+    "type": "Group cover",
+    "videoId": "8J4_8Hg1mpQ",
+    "url": "https://www.youtube.com/watch?v=8J4_8Hg1mpQ",
+    "publishedAt": "2021-11-03",
+    "status": "needs_review"
   }
 ]
