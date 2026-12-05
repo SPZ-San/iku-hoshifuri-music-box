@@ -12,7 +12,7 @@ body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,Arial,sans-s
 .cosmic-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8;background:radial-gradient(1.5px 1.5px at 12% 22%,#ffffffdd 98%,transparent 100%),radial-gradient(1px 1px at 68% 14%,#f6c5e2dd 98%,transparent 100%),radial-gradient(2px 2px at 86% 72%,#d9c2f3cc 98%,transparent 100%);background-size:310px 280px,390px 340px,460px 420px;animation:drift 95s linear infinite}
 @keyframes drift{to{background-position:310px 280px,-390px 340px,460px -420px}}
 header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:18px 7%;border-bottom:1px solid var(--line);background:#171326bb;backdrop-filter:blur(14px)}
-.logo{color:var(--white);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:1.7px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:1.7px}.brand-mark{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;color:#f5c5e2;font-size:31px;line-height:1;text-shadow:0 0 10px #f18bc899,0 0 22px #9a50d655}
 nav{display:flex;gap:26px}nav a{color:#d8cce8;text-decoration:none;font-size:13px}nav a:hover,nav a.active{color:var(--pink)}
 main{position:relative;z-index:1;width:min(1120px,92%);margin:auto;padding:58px 0 100px}
 .eyebrow{color:var(--soft);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin:0 0 14px}
@@ -51,7 +51,7 @@ footer{position:relative;z-index:1;text-align:center;padding:25px;color:#aa9bbd;
 <body>
 <div class="cosmic-atmosphere" aria-hidden="true"></div>
 <header>
-<a class="logo" href="index.html">✦ IKU MUSIC BOX</a>
+<a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span>IKU MUSIC BOX</span></a>
 <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="archive.html">Archive</a><a class="active" href="schedule.html">Schedule</a><a href="about.html">About</a></nav>
 </header>
 <main>
@@ -112,7 +112,7 @@ function renderSchedule(){
  const weekLabel=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}).format(weekStart)+" – "+new Intl.DateTimeFormat(undefined,{day:"numeric",month:"long",year:"numeric"}).format(new Date(weekEnd.getTime()-1));
  const liveCount=upcoming.filter(event=>(event.eventType||"livestream")==="livestream").length;const premiereCount=upcoming.filter(event=>event.eventType==="premiere").length;
  rangeLabel.textContent=talent.name+" · "+upcoming.length+" upcoming event(s) ("+liveCount+" livestream, "+premiereCount+" Premiere) · "+weekLabel;
- if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams or Premieres have been announced for <strong>"+escapeHTML(talent.name)+"</strong> for the Monday–Sunday schedule ("+escapeHTML(weekLabel)+").";return;}
+ if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams or Premieres have been announced for <strong>"+escapeHTML(talent.name)+"</strong> for the current Monday–Sunday week ("+escapeHTML(weekLabel)+").";return;}
  const dayGroups=[];
  upcoming.forEach(event=>{
   const date=eventDate(event);
