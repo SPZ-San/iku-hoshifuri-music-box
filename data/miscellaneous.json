@@ -273,9 +273,10 @@
     "id": "M033",
     "title": "It's my birthday so I'm singing the best song ever heard!",
     "type": "Short / music clip — needs review",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "videoId": "9vcCam8sPRM",
+    "url": "https://www.youtube.com/watch?v=9vcCam8sPRM",
+    "status": "verified",
+    "sourceNote": "Video ID verified through VMedia's Iku Hoshifuri song listing; exact title and channel match."
   },
   {
     "id": "M034",
@@ -321,10 +322,10 @@
     "id": "M039",
     "title": "My love for you is as big as...",
     "type": "Original short",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review",
-    "sourceNote": "Title transcribed from user-provided Covers / Originals playlist screenshot; full title/Video ID not legible."
+    "videoId": "TnprgvpHHhc",
+    "url": "https://www.youtube.com/watch?v=TnprgvpHHhc",
+    "status": "verified",
+    "sourceNote": "Video ID verified through VMedia's Iku Hoshifuri song listing; exact title and channel match."
   },
   {
     "id": "M040",
