@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Upcoming Iku Hoshifuri livestream waiting rooms and schedule.">
+<meta name="description" content="Upcoming livestream waiting rooms from former PRISM Project talents.">
 <title>Schedule | Iku Hoshifuri Music Box</title>
 <style>
-*{box-sizing:border-box} :root{--pink:#f18bc8;--soft:#f6c5e2;--white:#fbf8ff;--muted:#c9bad9;--line:#ffffff25}
+*{box-sizing:border-box}:root{--pink:#f18bc8;--soft:#f6c5e2;--white:#fbf8ff;--muted:#c9bad9;--line:#ffffff25}
 html{background:#171326;scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 82% 8%,#713a9b77 0,transparent 34%),radial-gradient(ellipse at 8% 65%,#4c286a55 0,transparent 35%),linear-gradient(145deg,#100d20,#211431 55%,#321747)}
 .cosmic-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8;background:radial-gradient(1.5px 1.5px at 12% 22%,#ffffffdd 98%,transparent 100%),radial-gradient(1px 1px at 68% 14%,#f6c5e2dd 98%,transparent 100%),radial-gradient(2px 2px at 86% 72%,#d9c2f3cc 98%,transparent 100%);background-size:310px 280px,390px 340px,460px 420px;animation:drift 95s linear infinite}
@@ -14,31 +14,36 @@ body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,Arial,sans-s
 header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:18px 7%;border-bottom:1px solid var(--line);background:#171326bb;backdrop-filter:blur(14px)}
 .logo{color:var(--white);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:1.7px}
 nav{display:flex;gap:26px}nav a{color:#d8cce8;text-decoration:none;font-size:13px}nav a:hover,nav a.active{color:var(--pink)}
-main{position:relative;z-index:1;width:min(1040px,90%);margin:auto;padding:58px 0 100px}
+main{position:relative;z-index:1;width:min(1120px,92%);margin:auto;padding:58px 0 100px}
 .eyebrow{color:var(--soft);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin:0 0 14px}
 h1{font:normal clamp(42px,6vw,62px) Georgia,serif;margin:0 0 14px}
-.intro{max-width:680px;color:#d1c4df;font-size:14px;line-height:1.8;margin-bottom:36px}
-.schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;color:var(--muted);font-size:12px}
-.timezone{border:1px solid #c9b3e844;border-radius:20px;padding:7px 11px;color:#e5d7f0;background:#ffffff08}
-.day{margin:0 0 25px}
-.day-heading{display:flex;align-items:center;gap:12px;margin-bottom:13px}
-.day-heading h2{font:normal 23px Georgia,serif;margin:0}
-.day-heading span{font-size:11px;color:var(--muted)}
+.intro{max-width:720px;color:#d1c4df;font-size:14px;line-height:1.8;margin-bottom:34px}
+.section-label{color:var(--soft);font-size:10px;letter-spacing:2.8px;text-transform:uppercase;margin:0 0 12px}
+.group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:27px}
+.group-button,.talent-button{font:inherit;cursor:pointer;color:#e9dff2;border:1px solid #c9b3e844;background:#ffffff08;transition:background .18s,border-color .18s,transform .18s}
+.group-button{min-height:58px;padding:12px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:.7px}
+.group-button:hover,.talent-button:hover{border-color:#f18bc899;background:#bd4f9c20}
+.group-button.active,.talent-button.active{border-color:#f18bc8;background:linear-gradient(135deg,#bd4f9c55,#8155a755);color:#fff}
+.group-button:focus-visible,.talent-button:focus-visible,.open-link:focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+.group-button small{display:block;margin-top:5px;color:#c9bad9;font-size:10px;font-weight:400;letter-spacing:0}
+.talent-panel{padding:20px;border:1px solid #c9b3e833;border-radius:16px;background:#ffffff07;margin-bottom:26px}
+.talent-list{display:flex;flex-wrap:wrap;gap:9px}
+.talent-button{padding:10px 15px;border-radius:24px;font-size:12px}
+.schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;color:var(--muted);font-size:12px}
+.timezone,.range-pill{border:1px solid #c9b3e844;border-radius:20px;padding:7px 11px;color:#e5d7f0;background:#ffffff08;white-space:nowrap}
 .events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.event{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:center;padding:22px;border:1px solid #c9b3e833;border-radius:16px;background:linear-gradient(135deg,#ffffff0d,#8c55b512);min-width:0;box-shadow:0 12px 30px #09051222}
+.event{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:20px;align-items:center;padding:20px;border:1px solid #c9b3e833;border-radius:16px;background:linear-gradient(135deg,#ffffff0d,#8c55b512);min-width:0;box-shadow:0 12px 30px #09051222}
 .thumb{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#39204f,#71345f);display:grid;place-items:center;color:#f6c5e2;font-size:28px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.event h3{font:normal 23px/1.35 Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}
-.event-meta{font-size:14px;line-height:1.6;color:#d0c2e1}
-.event-description{font-size:14px;line-height:1.6;color:var(--muted);margin-top:7px}
-.open-link{display:inline-flex;margin-top:12px;padding:11px 15px;border:1px solid #f18bc899;border-radius:10px;background:#bd4f9c33;color:#fff0fa;text-decoration:none;font-size:12px;font-weight:700}
+.event h3{font:normal 21px/1.35 Georgia,serif;margin:0 0 8px;overflow-wrap:anywhere}
+.event-meta{font-size:13px;line-height:1.7;color:#d0c2e1;margin:0}
+.open-link{display:inline-flex;margin-top:12px;padding:10px 14px;border:1px solid #f18bc899;border-radius:10px;background:#bd4f9c33;color:#fff0fa;text-decoration:none;font-size:11px;font-weight:700}
 .open-link:hover{background:#bd4f9c66;border-color:var(--soft)}
-.no-events{padding:20px;border:1px dashed #c9b3e855;border-radius:13px;color:var(--muted);background:#ffffff06;font-size:13px}
-.loading,.error{padding:28px;border:1px solid #c9b3e833;border-radius:14px;color:var(--muted);text-align:center}
+.no-events,.loading,.error{padding:24px;border:1px dashed #c9b3e855;border-radius:13px;color:var(--muted);background:#ffffff06;font-size:13px;line-height:1.7}
 footer{position:relative;z-index:1;text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1px solid var(--line)}
-@media(max-width:760px){.events{grid-template-columns:1fr}}
-@media(max-width:560px){header{flex-direction:column;gap:14px;padding:16px 5%}nav{gap:20px}main{padding-top:42px}.event{grid-template-columns:155px minmax(0,1fr);gap:14px;padding:15px}.event h3{font-size:18px}.day-heading h2{font-size:21px}}
-@media(max-width:370px){.event{grid-template-columns:1fr}.thumb{max-height:180px}}
+@media(max-width:900px){.group-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.events{grid-template-columns:1fr}}
+@media(max-width:560px){header{flex-direction:column;gap:14px;padding:16px 5%}nav{gap:20px}main{padding-top:42px}.group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.group-button{min-height:54px;padding:9px;font-size:11px}.talent-panel{padding:15px}.event{grid-template-columns:145px minmax(0,1fr);gap:13px;padding:14px}.event h3{font-size:18px}.schedule-toolbar{align-items:flex-start;flex-direction:column}}
+@media(max-width:370px){.event{grid-template-columns:1fr}.thumb{max-height:190px}}
 @media(prefers-reduced-motion:reduce){.cosmic-atmosphere{animation:none}}
 </style>
 </head>
@@ -49,36 +54,74 @@ footer{position:relative;z-index:1;text-align:center;padding:25px;color:#aa9bbd;
 <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="archive.html">Archive</a><a class="active" href="schedule.html">Schedule</a><a href="index.html#about">About</a></nav>
 </header>
 <main>
-<p class="eyebrow">Upcoming Livestreams</p>
+<p class="eyebrow">PRISM Project · Former Agents</p>
 <h1>Schedule</h1>
-<p class="intro">A little place to keep track of Iku Hoshifuri’s upcoming livestreams. Waiting rooms will appear here as they are announced, with direct links to YouTube.</p>
-<div class="schedule-toolbar"><span id="scheduleRange">Loading upcoming dates…</span><span class="timezone">Times shown in your local timezone</span></div>
-<div id="scheduleContent" class="loading" aria-live="polite">Loading schedule…</div>
+<p class="intro">Find upcoming livestream waiting rooms from the former PRISM Project talents. Choose a group, select a talent, and see only that talent’s streams scheduled within the next seven days.</p>
+<p class="section-label">01 · Select a group</p>
+<div id="groupGrid" class="group-grid" aria-label="Talent groups"></div>
+<section class="talent-panel" aria-label="Select a talent">
+<p class="section-label">02 · Select a talent</p>
+<div id="talentList" class="talent-list"></div>
+</section>
+<div class="schedule-toolbar"><span id="scheduleRange">Loading schedule…</span><span class="timezone">Times shown in your local timezone</span></div>
+<div id="scheduleContent" class="loading" aria-live="polite">Loading talent and schedule data…</div>
 </main>
-<footer>A fan-made schedule dedicated to Iku Hoshifuri.<br><br>Made with love under the same starry sky ✦</footer>
+<footer>A fan-made schedule dedicated to the former PRISM Project talents.<br><br>Made with love under the same starry sky ✦</footer>
 <script>
+const groupGrid=document.getElementById("groupGrid");
+const talentList=document.getElementById("talentList");
 const content=document.getElementById("scheduleContent");
 const rangeLabel=document.getElementById("scheduleRange");
+let groups=[];
+let talents=[];
+let events=[];
+let selectedGroup="";
+let selectedTalent="";
+
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function localDayKey(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
-function eventDate(e){if(e.startAt){const d=new Date(e.startAt);if(!Number.isNaN(d.getTime()))return d;}if(e.date){const parts=String(e.date).split("-").map(Number);const t=String(e.time||"23:59").split(":").map(Number);return new Date(parts[0],parts[1]-1,parts[2],t[0]||0,t[1]||0);}return new Date(NaN);}
-function getVideoId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||"";if(u.searchParams.get("v"))return u.searchParams.get("v");const p=u.pathname.split("/").filter(Boolean);const i=p.findIndex(x=>["live","embed","shorts"].includes(x));return i>=0?(p[i+1]||""):"";}catch{return "";}}
+function eventDate(event){const date=new Date(event.startAt);return Number.isNaN(date.getTime())?null:date;}
 function formatDate(date){return new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);}
-function formatTime(time){if(!time)return "Time to be announced";const m=String(time).match(/^(\d{1,2}):(\d{2})$/);if(!m)return escapeHTML(time);const d=new Date();d.setHours(Number(m[1]),Number(m[2]),0,0);return new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(d);}
-function render(events){
+function formatTime(date){return new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(date);}
+function getVideoId(url){try{const parsed=new URL(url);if(parsed.hostname.includes("youtu.be"))return parsed.pathname.split("/").filter(Boolean)[0]||"";return parsed.searchParams.get("v")||"";}catch{return "";}}
+function renderGroups(){
+ groupGrid.innerHTML=groups.map(group=>'<button type="button" class="group-button'+(group.id===selectedGroup?' active':'')+'" data-group="'+escapeHTML(group.id)+'" aria-pressed="'+(group.id===selectedGroup)+'">'+escapeHTML(group.name)+'<small>'+escapeHTML(group.generation)+'</small></button>').join("");
+ groupGrid.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>selectGroup(button.dataset.group)));
+}
+function renderTalents(){
+ const members=talents.filter(talent=>talent.groupId===selectedGroup);
+ if(!members.some(talent=>talent.id===selectedTalent))selectedTalent=members[0]?.id||"";
+ talentList.innerHTML=members.map(talent=>'<button type="button" class="talent-button'+(talent.id===selectedTalent?' active':'')+'" data-talent="'+escapeHTML(talent.id)+'" aria-pressed="'+(talent.id===selectedTalent)+'">'+escapeHTML(talent.name)+'</button>').join("");
+ talentList.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>selectTalent(button.dataset.talent)));
+}
+function selectGroup(groupId){selectedGroup=groupId;renderGroups();renderTalents();renderSchedule();}
+function selectTalent(talentId){selectedTalent=talentId;renderTalents();renderSchedule();}
+function renderSchedule(){
+ const talent=talents.find(item=>item.id===selectedTalent);
+ if(!talent){content.className="no-events";content.textContent="No talent is available in this group.";rangeLabel.textContent="No talent selected";return;}
  const now=new Date();
- const upcoming=events.filter(e=>e.url&&eventDate(e)>now&&(()=>{try{return /^https?:$/.test(new URL(e.url).protocol)}catch{return false}})()).sort((a,b)=>eventDate(a)-eventDate(b));
- rangeLabel.textContent="All upcoming dates · "+upcoming.length+" upcoming "+(upcoming.length===1?"livestream":"livestreams");
- if(!upcoming.length){content.className="";content.innerHTML='<div class="no-events">No upcoming livestreams have been announced yet.</div>';return;}
- const cards=upcoming.map(e=>{
-  const date=eventDate(e);const id=getVideoId(e.url);const image=e.thumbnail|| (id?"https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg":"");
-  const dateText=formatDate(date);
-  const timeText=e.startAt?new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(date):formatTime(e.time);
-  return '<article class="event"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><h3>'+escapeHTML(e.title||"Iku Hoshifuri Livestream")+'</h3><p class="event-meta">'+escapeHTML(dateText)+'<br>'+escapeHTML(timeText)+(e.timezone?" · "+escapeHTML(e.timezone):"")+'</p>'+(e.description?'<p class="event-description">'+escapeHTML(e.description)+'</p>':"")+'<a class="open-link" href="'+escapeHTML(e.url)+'" target="_blank" rel="noopener noreferrer">Open YouTube Waiting Room ↗</a></div></article>';
+ const end=new Date(now.getTime()+7*24*60*60*1000);
+ const upcoming=events.filter(event=>event.talentId===selectedTalent&&event.url&&eventDate(event)>now&&eventDate(event)<=end).sort((a,b)=>eventDate(a)-eventDate(b));
+ rangeLabel.textContent=talent.name+" · "+upcoming.length+" upcoming "+(upcoming.length===1?"livestream":"livestreams")+" in the next 7 days";
+ if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams have been announced for <strong>"+escapeHTML(talent.name)+"</strong> in the next seven days.";return;}
+ const cards=upcoming.map(event=>{
+  const date=eventDate(event);const videoId=getVideoId(event.url);
+  const image=event.thumbnail||(videoId?"https://i.ytimg.com/vi/"+encodeURIComponent(videoId)+"/hqdefault.jpg":"");
+  return '<article class="event"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><h3>'+escapeHTML(event.title||talent.name+" Livestream")+'</h3><p class="event-meta">'+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">Open YouTube Waiting Room ↗</a></div></article>';
  }).join("");
  content.className="";content.innerHTML='<div class="events">'+cards+'</div>';
 }
-async function loadSchedule(){try{const response=await fetch("data/schedule.json");if(!response.ok)throw new Error("Schedule data could not be loaded.");const events=await response.json();if(!Array.isArray(events))throw new Error("Schedule data format is invalid.");render(events);}catch(error){content.className="error";content.textContent="The schedule is temporarily unavailable. Please refresh the page later.";rangeLabel.textContent="Schedule unavailable";}}
+async function loadSchedule(){
+ try{
+  const [talentResponse,scheduleResponse]=await Promise.all([fetch("data/talents.json"),fetch("data/schedule.json")]);
+  if(!talentResponse.ok||!scheduleResponse.ok)throw new Error("Schedule data could not be loaded.");
+  const config=await talentResponse.json();const schedule=await scheduleResponse.json();
+  if(!Array.isArray(config.groups)||!Array.isArray(config.talents)||!Array.isArray(schedule))throw new Error("Schedule data format is invalid.");
+  groups=config.groups;talents=config.talents;events=schedule;
+  if(!groups.length||!talents.length)throw new Error("No talent configuration found.");
+  selectedGroup=groups[0].id;selectedTalent=talents.find(talent=>talent.groupId===selectedGroup)?.id||"";
+  renderGroups();renderTalents();renderSchedule();
+ }catch(error){content.className="error";content.textContent="The schedule is temporarily unavailable. Please refresh the page later.";rangeLabel.textContent="Schedule unavailable";}
+}
 loadSchedule();
 </script>
 </body>
