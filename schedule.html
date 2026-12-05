@@ -31,7 +31,7 @@ h1{font:normal clamp(42px,6vw,62px) Georgia,serif;margin:0 0 14px}
 .talent-button{padding:10px 15px;border-radius:24px;font-size:12px}.talent-status{display:block;margin-top:4px;font-size:9px;letter-spacing:1px;color:#f4b9db}
 .schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;color:var(--muted);font-size:12px}
 .timezone,.range-pill{border:1px solid #c9b3e844;border-radius:20px;padding:7px 11px;color:#e5d7f0;background:#ffffff08;white-space:nowrap}
-.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.day-section{margin:0 0 28px}.day-heading{font:normal 23px Georgia,serif;color:var(--soft);margin:0 0 13px;padding-bottom:9px;border-bottom:1px solid var(--line)}.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .event{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:20px;align-items:center;padding:20px;border:1px solid #c9b3e833;border-radius:16px;background:linear-gradient(135deg,#ffffff0d,#8c55b512);min-width:0;box-shadow:0 12px 30px #09051222}
 .thumb{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#39204f,#71345f);display:grid;place-items:center;color:#f6c5e2;font-size:28px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -56,7 +56,7 @@ footer{position:relative;z-index:1;text-align:center;padding:25px;color:#aa9bbd;
 <main>
 <p class="eyebrow">PRISM Project · Former Agents</p>
 <h1>Schedule</h1>
-<p class="intro">Find upcoming livestream waiting rooms from the former PRISM Project talents. Choose a group, select a talent, and see only that talent’s streams scheduled within the next seven days.</p>
+<p class="intro">Find upcoming livestream waiting rooms from the former PRISM Project talents. Choose a group, select a talent, and see that talent’s upcoming streams arranged from Monday through Sunday.</p>
 <p class="section-label">01 · Select a group</p>
 <div id="groupGrid" class="group-grid" aria-label="Talent groups"></div>
 <section class="talent-panel" aria-label="Select a talent">
@@ -99,16 +99,35 @@ function renderSchedule(){
  const talent=talents.find(item=>item.id===selectedTalent);
  if(!talent){content.className="no-events";content.textContent="No talent is available in this group.";rangeLabel.textContent="No talent selected";return;}
  const now=new Date();
- const end=new Date(now.getTime()+7*24*60*60*1000);
- const upcoming=events.filter(event=>event.talentId===selectedTalent&&event.url&&eventDate(event)>now&&eventDate(event)<=end).sort((a,b)=>eventDate(a)-eventDate(b));
- rangeLabel.textContent=talent.name+" · "+upcoming.length+" upcoming "+(upcoming.length===1?"livestream":"livestreams")+" in the next 7 days";
- if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams have been announced for <strong>"+escapeHTML(talent.name)+"</strong> in the next seven days.";return;}
- const cards=upcoming.map(event=>{
-  const date=eventDate(event);const videoId=getVideoId(event.url);
-  const image=event.thumbnail||(videoId?"https://i.ytimg.com/vi/"+encodeURIComponent(videoId)+"/hqdefault.jpg":"");
-  return '<article class="event"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><h3>'+escapeHTML(event.title||talent.name+" Livestream")+'</h3><p class="event-meta">'+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">Open YouTube Waiting Room ↗</a></div></article>';
+ // Weekly schedule starts on Monday. If today is after Monday, show the next Monday-Sunday week.
+ const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const daysUntilMonday=(8-weekStart.getDay())%7;
+ weekStart.setDate(weekStart.getDate()+daysUntilMonday);
+ const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+7);
+ const upcoming=events.filter(event=>{
+  const date=eventDate(event);
+  return event.talentId===selectedTalent&&event.url&&date&&date>=weekStart&&date<weekEnd&&date>now;
+ }).sort((a,b)=>eventDate(a)-eventDate(b));
+ const weekLabel=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}).format(weekStart)+" – "+new Intl.DateTimeFormat(undefined,{day:"numeric",month:"long",year:"numeric"}).format(new Date(weekEnd.getTime()-1));
+ rangeLabel.textContent=talent.name+" · "+upcoming.length+" upcoming "+(upcoming.length===1?"livestream":"livestreams")+" · "+weekLabel;
+ if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams have been announced for <strong>"+escapeHTML(talent.name)+"</strong> for the Monday–Sunday schedule ("+escapeHTML(weekLabel)+").";return;}
+ const dayGroups=[];
+ upcoming.forEach(event=>{
+  const date=eventDate(event);
+  const key=date.getFullYear()+"-"+date.getMonth()+"-"+date.getDate();
+  let group=dayGroups.find(item=>item.key===key);
+  if(!group){group={key,date,events:[]};dayGroups.push(group);}
+  group.events.push(event);
+ });
+ const sections=dayGroups.map(group=>{
+  const cards=group.events.map(event=>{
+   const date=eventDate(event);const videoId=getVideoId(event.url);
+   const image=event.thumbnail||(videoId?"https://i.ytimg.com/vi/"+encodeURIComponent(videoId)+"/hqdefault.jpg":"");
+   return '<article class="event"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><h3>'+escapeHTML(event.title||talent.name+" Livestream")+'</h3><p class="event-meta">'+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">Open YouTube Waiting Room ↗</a></div></article>';
+  }).join("");
+  return '<section class="day-section"><h2 class="day-heading">'+escapeHTML(new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long"}).format(group.date))+'</h2><div class="events">'+cards+'</div></section>';
  }).join("");
- content.className="";content.innerHTML='<div class="events">'+cards+'</div>';
+ content.className="";content.innerHTML=sections;
 }
 async function loadSchedule(){
  try{
