@@ -100,10 +100,10 @@ function renderSchedule(){
  const talent=talents.find(item=>item.id===selectedTalent);
  if(!talent){content.className="no-events";content.textContent="No talent is available in this group.";rangeLabel.textContent="No talent selected";return;}
  const now=new Date();
- // Weekly schedule starts on Monday. If today is after Monday, show the next Monday-Sunday week.
+ // Show the current Monday–Sunday week, including the six days before today.
  const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- const daysUntilMonday=(8-weekStart.getDay())%7;
- weekStart.setDate(weekStart.getDate()+daysUntilMonday);
+ const daysSinceMonday=(weekStart.getDay()+6)%7;
+ weekStart.setDate(weekStart.getDate()-daysSinceMonday);
  const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+7);
  const upcoming=events.filter(event=>{
   const date=eventDate(event);
