@@ -1,8 +1,9 @@
 import json
 import os
+import time
 import urllib.parse
 import urllib.request
-import time
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -10,6 +11,8 @@ API_KEY = os.environ["YOUTUBE_API_KEY"]
 BASE = "https://www.googleapis.com/youtube/v3/"
 CONFIG_PATH = Path("data/talents.json")
 OUTPUT_PATH = Path("data/schedule.json")
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+SAMPLE_PREMIERE_ID = "AwsDGI6oNVQ"
 
 
 def api_get(resource, params):
@@ -33,6 +36,124 @@ def api_get(resource, params):
             time.sleep(delay)
 
 
+def fetch_channel_page(channel_id):
+    url = f"https://www.youtube.com/channel/{channel_id}/videos?hl=en"
+    request = urllib.request.Request(url, headers={
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9",
+        "User-Agent": USER_AGENT
+    })
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(2 ** (attempt + 1))
+
+
+def extract_initial_data(page):
+    marker_index = page.find("ytInitialData")
+    if marker_index < 0:
+        raise RuntimeError("YouTube channel page did not contain ytInitialData.")
+    start = page.find("{", marker_index)
+    if start < 0:
+        raise RuntimeError("Could not locate YouTube initial-data JSON.")
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(start, len(page)):
+        char = page[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == chr(92):
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return json.loads(page[start:index + 1])
+    raise RuntimeError("YouTube initial-data JSON was incomplete.")
+
+
+def walk_video_renderers(value):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key in ("videoRenderer", "gridVideoRenderer") and isinstance(child, dict):
+                yield child
+            yield from walk_video_renderers(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk_video_renderers(child)
+
+
+def renderer_text(value):
+    if isinstance(value, dict):
+        if isinstance(value.get("simpleText"), str):
+            return value["simpleText"]
+        runs = value.get("runs")
+        if isinstance(runs, list):
+            return "".join(run.get("text", "") for run in runs if isinstance(run, dict))
+    return ""
+
+
+def is_premiere_renderer(renderer):
+    upcoming = renderer.get("upcomingEventData") or {}
+    labels = [renderer_text(upcoming.get("upcomingEventText", {}))]
+    for overlay in renderer.get("thumbnailOverlays", []) or []:
+        status = overlay.get("thumbnailOverlayTimeStatusRenderer", {})
+        labels.append(status.get("text", {}).get("simpleText", ""))
+    for badge in renderer.get("badges", []) or []:
+        labels.append(badge.get("metadataBadgeRenderer", {}).get("label", ""))
+    return "premiere" in " ".join(labels).casefold()
+
+
+def scan_channel_premieres(channel_id, talent, groups, now):
+    data = extract_initial_data(fetch_channel_page(channel_id))
+    found = {}
+    renderer_count = 0
+    for renderer in walk_video_renderers(data):
+        renderer_count += 1
+        video_id = renderer.get("videoId")
+        upcoming = renderer.get("upcomingEventData") or {}
+        start_epoch = upcoming.get("startTime")
+        if not video_id or not start_epoch or not is_premiere_renderer(renderer):
+            continue
+        try:
+            start = datetime.fromtimestamp(int(start_epoch), tz=timezone.utc)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if start <= now:
+            continue
+        title = renderer_text(renderer.get("title", {}))
+        thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
+        thumbnail = thumbnails[-1].get("url", "") if thumbnails else ""
+        found[video_id] = {
+            "talentId": talent["id"],
+            "talentName": talent["name"],
+            "groupId": talent["groupId"],
+            "groupName": groups.get(talent["groupId"], talent["groupId"]),
+            "talentStatus": talent.get("status", "independent"),
+            "title": title or f'{talent["name"]} Premiere',
+            "startAt": start.isoformat().replace("+00:00", "Z"),
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "thumbnail": thumbnail,
+            "description": "",
+            "eventType": "premiere",
+            "isLiveRoom": False
+        }
+    print(f"Scanned {talent['name']} Videos tab: {renderer_count} video cards, {len(found)} upcoming Premiere(s).")
+    return found
+
+
 def resolve_channel_id(talent):
     if talent.get("channelId"):
         return talent["channelId"]
@@ -49,7 +170,8 @@ def main():
     groups = {group["id"]: group["name"] for group in config["groups"]}
     talents = config["talents"]
     now = datetime.now(timezone.utc)
-    video_owners = {}
+    live_video_owners = {}
+    premiere_events = {}
     failures = []
     failed_talent_ids = set()
     previous_events = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else []
@@ -58,36 +180,37 @@ def main():
         try:
             channel_id = resolve_channel_id(talent)
             search_data = api_get("search", {
-                "part": "snippet",
-                "channelId": channel_id,
-                "type": "video",
-                "eventType": "upcoming",
-                "maxResults": 50,
-                "order": "date"
+                "part": "snippet", "channelId": channel_id, "type": "video",
+                "eventType": "upcoming", "maxResults": 50, "order": "date"
             })
             for item in search_data.get("items", []):
                 video_id = item.get("id", {}).get("videoId")
                 if video_id:
-                    video_owners[video_id] = talent
-            print(f'Checked {talent["name"]} ({talent.get("status", "independent")}): {len(search_data.get("items", []))} YouTube upcoming live result(s).')
+                    live_video_owners[video_id] = talent
+            print(f'Checked {talent["name"]}: {len(search_data.get("items", []))} upcoming live result(s).')
         except Exception as error:
-            failures.append(f'{talent["name"]}: {error}')
+            failures.append(f'{talent["name"]} livestream lookup: {error}')
             failed_talent_ids.add(talent["id"])
-            print(f'WARNING: Could not check {talent["name"]}: {error}')
+            print(f'WARNING: Could not check livestreams for {talent["name"]}: {error}')
 
-    events = []
-    video_ids = list(video_owners)
+        try:
+            channel_id = resolve_channel_id(talent)
+            premiere_events.update(scan_channel_premieres(channel_id, talent, groups, now))
+        except Exception as error:
+            failures.append(f'{talent["name"]} Premiere scan: {error}')
+            failed_talent_ids.add(talent["id"])
+            print(f'WARNING: Could not scan Videos tab for {talent["name"]}: {error}')
+
+    events = list(premiere_events.values())
+    video_ids = list(live_video_owners)
     for offset in range(0, len(video_ids), 50):
         batch = video_ids[offset:offset + 50]
         detail_data = api_get("videos", {
-            "part": "snippet,liveStreamingDetails",
-            "id": ",".join(batch)
+            "part": "snippet,liveStreamingDetails", "id": ",".join(batch)
         })
         for video in detail_data.get("items", []):
             snippet = video.get("snippet", {})
-            details = video.get("liveStreamingDetails", {})
-            scheduled = details.get("scheduledStartTime")
-            # Keep only videos that YouTube still identifies as upcoming live broadcasts.
+            scheduled = video.get("liveStreamingDetails", {}).get("scheduledStartTime")
             if snippet.get("liveBroadcastContent") != "upcoming" or not scheduled:
                 continue
             title = snippet.get("title", "")
@@ -97,25 +220,21 @@ def main():
             start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
             if start <= now:
                 continue
-            talent = video_owners[video["id"]]
+            talent = live_video_owners[video["id"]]
             thumbnails = snippet.get("thumbnails", {})
             thumbnail = (thumbnails.get("high") or thumbnails.get("medium") or thumbnails.get("default") or {}).get("url", "")
             events.append({
-                "talentId": talent["id"],
-                "talentName": talent["name"],
+                "talentId": talent["id"], "talentName": talent["name"],
                 "groupId": talent["groupId"],
                 "groupName": groups.get(talent["groupId"], talent["groupId"]),
                 "talentStatus": talent.get("status", "independent"),
                 "title": title or f'{talent["name"]} Livestream',
                 "startAt": start.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "url": f'https://www.youtube.com/watch?v={video["id"]}',
-                "thumbnail": thumbnail,
-                "description": "",
-                "isLiveRoom": True
+                "thumbnail": thumbnail, "description": "",
+                "eventType": "livestream", "isLiveRoom": True
             })
 
-    # Keep last-known future rooms for channels that failed this run.
-    # Temporary API errors must not erase previously collected schedules.
     known_urls = {event.get("url") for event in events}
     talent_by_id = {talent["id"]: talent for talent in talents}
     for old_event in previous_events:
@@ -129,27 +248,35 @@ def main():
         if old_start <= now:
             continue
         talent = talent_by_id[talent_id]
+        event_type = old_event.get("eventType", "livestream")
         old_event.update({
-            "talentName": talent["name"],
-            "groupId": talent["groupId"],
+            "talentName": talent["name"], "groupId": talent["groupId"],
             "groupName": groups.get(talent["groupId"], talent["groupId"]),
             "talentStatus": talent.get("status", "independent"),
-            "isLiveRoom": True
+            "eventType": event_type, "isLiveRoom": event_type == "livestream"
         })
         events.append(old_event)
         known_urls.add(old_event.get("url"))
-        print("Preserved last-known future room for " + talent["name"] + ": " + old_event.get("title", ""))
+        print(f"Preserved last-known future {event_type} for {talent['name']}: {old_event.get('title', '')}")
+
+    sample = next((event for event in events if SAMPLE_PREMIERE_ID in event.get("url", "")), None)
+    if sample:
+        print("SAMPLE CHECK PASSED: AwsDGI6oNVQ detected as " + sample.get("eventType", "unknown") + " at " + sample["startAt"])
+    else:
+        print("SAMPLE CHECK: AwsDGI6oNVQ was not found as a future Premiere in the Mako Videos page scan.")
 
     events.sort(key=lambda event: event["startAt"])
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Verified {len(events)} real upcoming YouTube live room(s) across {len(talents) - len(failures)}/{len(talents)} talent channels.")
+    premiere_count = sum(event.get("eventType") == "premiere" for event in events)
+    live_count = sum(event.get("eventType", "livestream") == "livestream" for event in events)
+    print(f"Saved {len(events)} upcoming events: {live_count} livestream(s), {premiere_count} Premiere(s), across {len(talents) - len(failed_talent_ids)}/{len(talents)} fully checked talent channels.")
     if failures:
         print("Channel warnings:")
         for failure in failures:
             print(" - " + failure)
-        if len(failures) == len(talents):
-            raise RuntimeError("No talent channels could be checked.")
+        if len(failed_talent_ids) == len(talents):
+            raise RuntimeError("No talent channels could be fully checked.")
 
 
 if __name__ == "__main__":
