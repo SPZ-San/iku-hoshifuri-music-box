@@ -60,8 +60,12 @@
     "title": "Artificial",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "Hn0sj-jAScY"
+    ],
+    "status": "verified",
+    "publishedAt": "2022-09-18",
+    "originalArtist": "CircusP"
   },
   {
     "id": "S008",
@@ -174,8 +178,12 @@
     "title": "Next Color Planet",
     "category": "cover",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "4kE7vesfhR4"
+    ],
+    "status": "verified",
+    "publishedAt": "2026-10-12",
+    "originalArtist": "Hoshimachi Suisei"
   },
   {
     "id": "S020",
@@ -254,8 +262,12 @@
     "title": "Where Shall We Go?",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "etKIeK7DMwI"
+    ],
+    "status": "verified",
+    "publishedAt": "2025-04-20",
+    "originalArtist": "Mellowcle"
   },
   {
     "id": "S028",
@@ -446,5 +458,113 @@
     "publishedAt": "2021-10-15",
     "originalArtist": "ika",
     "contentNote": "Parody cover of Miku Miku ni Shite Ageru"
+  },
+  {
+    "id": "S047",
+    "title": "4BLOOD",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "YY6A4E1LuQA"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-08",
+    "originalArtist": "KIRA"
+  },
+  {
+    "id": "S048",
+    "title": "Ready Steady",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "4ZsLKz7Hxwk"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-22",
+    "originalArtist": "Giga"
+  },
+  {
+    "id": "S049",
+    "title": "Setsuna Plus",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "SxHViR6hn8k"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-23",
+    "originalArtist": "MikitoP"
+  },
+  {
+    "id": "S050",
+    "title": "Newly Edgy Idol",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "CJYV0vPMkBY"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-29",
+    "originalArtist": "MitchieM"
+  },
+  {
+    "id": "S051",
+    "title": "Mixed Nuts",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "U0CJjjGVr68"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-28",
+    "originalArtist": "Official Hige Dandism"
+  },
+  {
+    "id": "S052",
+    "title": "Timing",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "U1rm8M8m5vs"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-16",
+    "originalArtist": "Black Biscuits"
+  },
+  {
+    "id": "S053",
+    "title": "Mitsugetsu Un Deux Trois",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "J8WhOzEx3Hs"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-15",
+    "originalArtist": "DATEKEN"
+  },
+  {
+    "id": "S054",
+    "title": "BEAUTIFUL PRAYER",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "voD0Cdecp7s"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-09",
+    "originalArtist": "Trigger (Idolish7)"
+  },
+  {
+    "id": "S055",
+    "title": "Love the World",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "kczQ9ndBPJ4"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-10-14",
+    "originalArtist": "Perfume"
   }
 ]
