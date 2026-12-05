@@ -1054,5 +1054,62 @@
     "url": "https://www.youtube.com/watch?v=NAT1EOgsR44",
     "publishedAt": "2021-06-20",
     "status": "verified"
+  },
+  {
+    "id": "P076",
+    "songId": "S083",
+    "title": "[Project: Phantasia II] 曼珠沙華 (feat. @IkuHoshifuri)",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Original song",
+    "videoId": "avZlwEh5Zxw",
+    "url": "https://www.youtube.com/watch?v=avZlwEh5Zxw",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Composition & Arrangement",
+        "people": [
+          "MB (Resonant Union)"
+        ]
+      },
+      {
+        "role": "Vocals & Lyrics",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      },
+      {
+        "role": "Acoustic Guitar & Piano",
+        "people": [
+          "MB (Resonant Union)"
+        ]
+      },
+      {
+        "role": "Accordion",
+        "people": [
+          "Justin Thornburgh"
+        ]
+      },
+      {
+        "role": "Violin",
+        "people": [
+          "v1ris"
+        ]
+      },
+      {
+        "role": "Viola",
+        "people": [
+          "Rita Kamishiro"
+        ]
+      },
+      {
+        "role": "Cello",
+        "people": [
+          "Marcus Ho"
+        ]
+      }
+    ],
+    "sourceNote": "Musical credits transcribed from the YouTube video description supplied by the user on 2026-12-05. Album: Project: Phantasia II -Blinding Dawn-."
   }
 ]
