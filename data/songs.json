@@ -566,5 +566,125 @@
     "status": "verified",
     "publishedAt": "2023-10-14",
     "originalArtist": "Perfume"
+  },
+  {
+    "id": "S056",
+    "title": "Climax Anthem (絶頂讃歌)",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "PpGLS4GNAv0"
+    ],
+    "status": "verified",
+    "publishedAt": "2024-03-30",
+    "originalArtist": "Wanuka"
+  },
+  {
+    "id": "S057",
+    "title": "Spring Thief (春泥棒)",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "m7y124O5fgs"
+    ],
+    "status": "verified",
+    "publishedAt": "2024-03-19",
+    "originalArtist": "Yorushika"
+  },
+  {
+    "id": "S058",
+    "title": "Coconuts",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "opvCuTqJynY"
+    ],
+    "status": "verified",
+    "publishedAt": "2024-03-09",
+    "originalArtist": "Kim Petras"
+  },
+  {
+    "id": "S059",
+    "title": "The Chipmunk Song (Christmas Don't Be Late)",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "daYfMBJOP9U"
+    ],
+    "status": "verified",
+    "publishedAt": "2024-12-22",
+    "originalArtist": "The Chipmunks"
+  },
+  {
+    "id": "S060",
+    "title": "Turing Love",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "a4BUtu7JK5Y"
+    ],
+    "status": "verified",
+    "publishedAt": "2024-01-26",
+    "originalArtist": "nanawoakari"
+  },
+  {
+    "id": "S061",
+    "title": "Universe",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "EXM8xM52UkI"
+    ],
+    "status": "verified",
+    "publishedAt": "2022-10-01",
+    "originalArtist": "Official Hige Dandism"
+  },
+  {
+    "id": "S062",
+    "title": "MEPHISTO",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "VU_M61rCZN0"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-06-18",
+    "originalArtist": "Queen Bee"
+  },
+  {
+    "id": "S063",
+    "title": "Ai♡Scream!",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "yyre86x1i1k"
+    ],
+    "status": "verified",
+    "publishedAt": "2026-02-14",
+    "originalArtist": "Ai♡Scream!"
+  },
+  {
+    "id": "S064",
+    "title": "Yona Yona Dance",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "xVScnqQOZ4Y"
+    ],
+    "status": "verified",
+    "publishedAt": "2022-03-07",
+    "originalArtist": "Akiko Wada x Frederic"
+  },
+  {
+    "id": "S065",
+    "title": "My Heart Will Go On",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "Ye1phMQXPpQ"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-04-01",
+    "originalArtist": "Celine Dion"
   }
 ]
