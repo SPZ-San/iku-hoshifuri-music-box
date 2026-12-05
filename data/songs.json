@@ -859,8 +859,10 @@
     "title": "Thought Crime (思想犯)",
     "category": "cover",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "Cv4soFBRdxA"
+    ],
+    "status": "verified",
     "originalArtist": "Yorushika"
   },
   {
