@@ -408,16 +408,24 @@
     "title": "Snow Halation",
     "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "O632JhrCwVg"
+    ],
+    "status": "verified",
+    "publishedAt": "2021-12-18",
+    "originalArtist": "μ's"
   },
   {
     "id": "S043",
     "title": "BAD End Night",
     "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "jtXnLpTTdJU"
+    ],
+    "status": "verified",
+    "publishedAt": "2021-10-23",
+    "originalArtist": "Hitoshizuku-P x Yama△"
   },
   {
     "id": "S044",
@@ -686,5 +694,52 @@
     "status": "verified",
     "publishedAt": "2023-04-01",
     "originalArtist": "Celine Dion"
+  },
+  {
+    "id": "S066",
+    "title": "Be the light",
+    "category": "original",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "G1w9aEfTAbo"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-07-04",
+    "originalArtist": "TeddyLoid"
+  },
+  {
+    "id": "S067",
+    "title": "Re-raise",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "MAZRlybkmIw"
+    ],
+    "status": "verified",
+    "publishedAt": "2022-02-13",
+    "originalArtist": "Re:vale"
+  },
+  {
+    "id": "S068",
+    "title": "flos",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "btHPntXtBt0"
+    ],
+    "status": "verified",
+    "publishedAt": "2022-03-18",
+    "originalArtist": "R Sound Design"
+  },
+  {
+    "id": "S069",
+    "title": "Have Yourself a Merry Lo-fi Christmas",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "9-eoUDHHttw"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-12-23"
   }
 ]
