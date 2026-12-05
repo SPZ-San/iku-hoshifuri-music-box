@@ -909,10 +909,11 @@
       "Non Anon"
     ],
     "type": "Collaboration cover",
-    "videoId": null,
-    "url": null,
+    "videoId": "lVCzSALZrHY",
+    "url": "https://www.youtube.com/watch?v=lVCzSALZrHY",
     "publishedAt": "2023-05-29",
-    "status": "needs_review"
+    "status": "verified",
+    "sourceNote": "Video URL supplied by the user."
   },
   {
     "id": "P066",
