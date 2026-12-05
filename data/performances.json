@@ -418,5 +418,180 @@
     "url": "https://www.youtube.com/watch?v=8J4_8Hg1mpQ",
     "publishedAt": "2021-11-03",
     "status": "verified"
+  },
+  {
+    "id": "P032",
+    "songId": "S007",
+    "title": "Artificial",
+    "performers": [
+      "Iku Hoshifuri",
+      "CircusP"
+    ],
+    "type": "Original song",
+    "videoId": "Hn0sj-jAScY",
+    "url": "https://www.youtube.com/watch?v=Hn0sj-jAScY",
+    "publishedAt": "2022-09-18",
+    "status": "verified"
+  },
+  {
+    "id": "P033",
+    "songId": "S019",
+    "title": "Next Color Planet",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "4kE7vesfhR4",
+    "url": "https://www.youtube.com/watch?v=4kE7vesfhR4",
+    "publishedAt": "2026-10-12",
+    "status": "verified"
+  },
+  {
+    "id": "P034",
+    "songId": "S027",
+    "title": "Where Shall We Go?",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "etKIeK7DMwI",
+    "url": "https://www.youtube.com/watch?v=etKIeK7DMwI",
+    "publishedAt": "2025-04-20",
+    "status": "verified"
+  },
+  {
+    "id": "P035",
+    "songId": "S047",
+    "title": "4BLOOD",
+    "performers": [
+      "Iku Hoshifuri",
+      "Oumiya Emma",
+      "Mako Sameshima",
+      "Nana Asteria"
+    ],
+    "type": "Short cover",
+    "videoId": "YY6A4E1LuQA",
+    "url": "https://www.youtube.com/watch?v=YY6A4E1LuQA",
+    "publishedAt": "2023-10-08",
+    "status": "verified"
+  },
+  {
+    "id": "P036",
+    "songId": "S048",
+    "title": "Ready Steady",
+    "performers": [
+      "Iku Hoshifuri",
+      "Shiki Miyoshino",
+      "Nia Suzune"
+    ],
+    "type": "Short cover",
+    "videoId": "4ZsLKz7Hxwk",
+    "url": "https://www.youtube.com/watch?v=4ZsLKz7Hxwk",
+    "publishedAt": "2023-10-22",
+    "status": "verified"
+  },
+  {
+    "id": "P037",
+    "songId": "S049",
+    "title": "Setsuna Plus",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori"
+    ],
+    "type": "Short cover",
+    "videoId": "SxHViR6hn8k",
+    "url": "https://www.youtube.com/watch?v=SxHViR6hn8k",
+    "publishedAt": "2023-10-23",
+    "status": "verified"
+  },
+  {
+    "id": "P038",
+    "songId": "S050",
+    "title": "Newly Edgy Idol",
+    "performers": [
+      "Iku Hoshifuri",
+      "Natooji",
+      "Uten Hiyori",
+      "Amau Meiko"
+    ],
+    "type": "Short cover",
+    "videoId": "CJYV0vPMkBY",
+    "url": "https://www.youtube.com/watch?v=CJYV0vPMkBY",
+    "publishedAt": "2023-10-29",
+    "status": "verified"
+  },
+  {
+    "id": "P039",
+    "songId": "S051",
+    "title": "Mixed Nuts",
+    "performers": [
+      "Iku Hoshifuri",
+      "Ami Amami",
+      "Kou Tsubame"
+    ],
+    "type": "Short cover",
+    "videoId": "U0CJjjGVr68",
+    "url": "https://www.youtube.com/watch?v=U0CJjjGVr68",
+    "publishedAt": "2023-10-28",
+    "status": "verified"
+  },
+  {
+    "id": "P040",
+    "songId": "S052",
+    "title": "Timing",
+    "performers": [
+      "Iku Hoshifuri",
+      "Non Anon",
+      "Akane Jun"
+    ],
+    "type": "Short cover",
+    "videoId": "U1rm8M8m5vs",
+    "url": "https://www.youtube.com/watch?v=U1rm8M8m5vs",
+    "publishedAt": "2023-10-16",
+    "status": "verified"
+  },
+  {
+    "id": "P041",
+    "songId": "S053",
+    "title": "Mitsugetsu Un Deux Trois",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Short cover",
+    "videoId": "J8WhOzEx3Hs",
+    "url": "https://www.youtube.com/watch?v=J8WhOzEx3Hs",
+    "publishedAt": "2023-10-15",
+    "status": "verified"
+  },
+  {
+    "id": "P042",
+    "songId": "S054",
+    "title": "BEAUTIFUL PRAYER",
+    "performers": [
+      "Iku Hoshifuri",
+      "Rita Kamishiro",
+      "Ying"
+    ],
+    "type": "Short cover",
+    "videoId": "voD0Cdecp7s",
+    "url": "https://www.youtube.com/watch?v=voD0Cdecp7s",
+    "publishedAt": "2023-10-09",
+    "status": "verified"
+  },
+  {
+    "id": "P043",
+    "songId": "S055",
+    "title": "Love the World",
+    "performers": [
+      "Iku Hoshifuri",
+      "Pina Pengin",
+      "Sara Nagare"
+    ],
+    "type": "Short cover",
+    "videoId": "kczQ9ndBPJ4",
+    "url": "https://www.youtube.com/watch?v=kczQ9ndBPJ4",
+    "publishedAt": "2023-10-14",
+    "status": "verified"
   }
 ]
