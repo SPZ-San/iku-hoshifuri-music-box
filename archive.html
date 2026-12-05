@@ -577,7 +577,10 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
           ? related.map(performance => {
               const people = (performance.performers || []).join(", ");
               const label = [performance.type, people].filter(Boolean).map(escapeHTML).join(" — ");
-              return label || escapeHTML(performance.title || performance.id);
+              const credits = (performance.credits || []).map(credit =>
+                escapeHTML(credit.role) + ": " + escapeHTML((credit.people || []).join(", "))
+              );
+              return [label || escapeHTML(performance.title || performance.id), ...credits].join("<br>");
             }).join("<br>")
           : (entry.performers && entry.performers.length
             ? entry.performers.map(escapeHTML).join(", ")
