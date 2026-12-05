@@ -133,14 +133,16 @@
   {
     "id": "P011",
     "songId": "S044",
-    "title": "Snow no Hana",
+    "title": "Yuki no Hana (雪の華)",
     "performers": [
-      "Iku"
+      "Iku",
+      "Yuki"
     ],
-    "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Cover collaboration",
+    "videoId": "q0XXwJtmvlg",
+    "url": "https://www.youtube.com/watch?v=q0XXwJtmvlg",
+    "status": "verified",
+    "publishedAt": "2022-01-29"
   },
   {
     "id": "P012",
@@ -148,11 +150,25 @@
     "title": "Indoor系ならトラックメーカー",
     "performers": [
       "Iku",
-      "Unconfirmed collaborator"
+      "Meno Ibuki"
     ],
-    "type": "Duet / collaboration",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Cover collaboration",
+    "videoId": "kvM3cG4HGkI",
+    "url": "https://www.youtube.com/watch?v=kvM3cG4HGkI",
+    "status": "verified",
+    "publishedAt": "2022-01-22"
+  },
+  {
+    "id": "P013",
+    "songId": "S046",
+    "title": "Iku Iku ni shite yanyo",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Parody cover",
+    "videoId": "4uIgBiSJb2c",
+    "url": "https://www.youtube.com/watch?v=4uIgBiSJb2c",
+    "publishedAt": "2021-10-15",
+    "status": "verified"
   }
 ]
