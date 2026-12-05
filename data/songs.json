@@ -245,7 +245,9 @@
     "videoIds": [
       "pNMd98cjQGQ"
     ],
-    "status": "verified"
+    "status": "verified",
+    "originalArtist": "ASIAN KUNG-FU GENERATION",
+    "publishedAt": "2024-12-11"
   },
   {
     "id": "S027",
@@ -309,7 +311,9 @@
     "videoIds": [
       "stq-FaJU5fw"
     ],
-    "status": "verified"
+    "status": "verified",
+    "originalArtist": "Tatsuro Yamashita",
+    "publishedAt": "2023-08-18"
   },
   {
     "id": "S034",
@@ -319,7 +323,9 @@
     "videoIds": [
       "9UQ4H2Yka8g"
     ],
-    "status": "verified"
+    "status": "verified",
+    "originalArtist": "Perfume",
+    "publishedAt": "2022-02-13"
   },
   {
     "id": "S035",
@@ -329,7 +335,9 @@
     "videoIds": [
       "tyj7Aa_FnHQ"
     ],
-    "status": "verified"
+    "status": "verified",
+    "originalArtist": "Perfume",
+    "publishedAt": "2023-08-26"
   },
   {
     "id": "S036",
