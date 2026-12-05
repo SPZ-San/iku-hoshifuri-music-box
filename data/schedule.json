@@ -46,28 +46,28 @@
     "talentName": "Non Anon",
     "groupId": "everafter",
     "groupName": "EVERAFTER",
+    "talentStatus": "independent",
     "title": "Time for me to cry... but lightly!【Crymelight】",
     "startAt": "2026-12-06T06:00:00Z",
     "url": "https://www.youtube.com/watch?v=f5h6RFQCzas",
     "thumbnail": "https://i.ytimg.com/vi/f5h6RFQCzas/hqdefault.jpg?v=6b0fea33",
     "description": "",
-    "talentStatus": "independent",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "non-anon",
     "talentName": "Non Anon",
     "groupId": "everafter",
     "groupName": "EVERAFTER",
+    "talentStatus": "independent",
     "title": "【Perler Bead Art】Hot Frosty【FROSTIVAL FOLKTALE RELAY】",
     "startAt": "2026-12-06T22:30:00Z",
     "url": "https://www.youtube.com/watch?v=7m84PX0p6EI",
     "thumbnail": "https://i.ytimg.com/vi/7m84PX0p6EI/hqdefault.jpg?v=6b0d770d",
     "description": "",
-    "talentStatus": "independent",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "rita-kamishiro",
@@ -102,14 +102,14 @@
     "talentName": "Non Anon",
     "groupId": "everafter",
     "groupName": "EVERAFTER",
+    "talentStatus": "independent",
     "title": "Let's turn these cards into Pixel Art/Perler Bead Patterns!!!【Pixel Art】",
     "startAt": "2026-12-07T06:00:00Z",
     "url": "https://www.youtube.com/watch?v=buW4-8oELdA",
     "thumbnail": "https://i.ytimg.com/vi/buW4-8oELdA/hqdefault.jpg?v=6b0feb0e",
     "description": "",
-    "talentStatus": "independent",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "mako-sameshima",
@@ -144,28 +144,28 @@
     "talentName": "Non Anon",
     "groupId": "everafter",
     "groupName": "EVERAFTER",
+    "talentStatus": "independent",
     "title": "〖 FREE TALK 〗Just using this for Twitter space and junk",
     "startAt": "2027-06-12T09:25:00Z",
     "url": "https://www.youtube.com/watch?v=Pd8LErV0CgE",
     "thumbnail": "https://i.ytimg.com/vi/Pd8LErV0CgE/hqdefault.jpg?v=628a01e7",
     "description": "",
-    "talentStatus": "independent",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "non-anon",
     "talentName": "Non Anon",
     "groupId": "everafter",
     "groupName": "EVERAFTER",
+    "talentStatus": "independent",
     "title": "〖Schedule 11/30 - 12/06 (PST)〗 [NON ANON | EverAfter]",
     "startAt": "2027-06-13T06:55:00Z",
     "url": "https://www.youtube.com/watch?v=3kZd-kkPFTU",
     "thumbnail": "https://i.ytimg.com/vi/3kZd-kkPFTU/hqdefault.jpg?v=6b0fe7ea",
     "description": "",
-    "talentStatus": "independent",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "naki-kamizuki",
