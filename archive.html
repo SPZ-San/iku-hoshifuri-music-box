@@ -58,6 +58,28 @@ h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,60px);font-weight:normal;m
 footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1px solid var(--line);background:#17132666}
 @media(max-width:700px){.song-grid{grid-template-columns:1fr}}
 @media(max-width:600px){header{flex-direction:column;gap:15px;padding:16px 5%}nav{gap:22px}nav a{font-size:12px}.container{width:90%;padding-top:40px}.section-heading{align-items:flex-start;flex-direction:column}.player-panel{padding:17px}.filters{gap:8px}.filter{padding:9px 13px}}
+
+/* Persistent music player */
+body{padding-bottom:118px}
+.music-player{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(180px,1.2fr) minmax(130px,.8fr);align-items:center;gap:18px;padding:13px max(4%,calc((100% - 1120px)/2));border-top:1px solid #f18bc877;background:linear-gradient(105deg,#171326f5,#321747f5 60%,#54204df5);backdrop-filter:blur(18px);box-shadow:0 -12px 35px #09051288}
+.player-track{display:flex;align-items:center;gap:12px;min-width:0}
+.player-art{width:48px;height:48px;flex:0 0 48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#d9c2f3,#8b35bd 58%,#f18bc8);color:#fff;font-size:25px;box-shadow:0 0 20px #f18bc833}
+.player-track-copy{min-width:0}
+.player-track-copy strong{display:block;color:#fff;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-track-copy span{display:block;color:#d7c4e7;font-size:11px;margin-top:4px}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.player-controls button,.player-volume button{border:0;background:transparent;color:#f8eafa;cursor:pointer;font-size:19px;padding:7px;border-radius:50%;transition:.2s}
+.player-controls button:hover,.player-volume button:hover{color:var(--pink);background:#f18bc822}
+.player-controls .play-toggle{width:39px;height:39px;background:linear-gradient(135deg,#8b35bd,#bd4f9c);color:white;font-size:17px}
+.player-controls .play-toggle:hover{background:linear-gradient(135deg,#a44bd0,#d35ba9);color:white}
+.player-controls button:disabled{opacity:.35;cursor:not-allowed}
+.player-volume{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#e8d8f0}
+.player-volume input{width:100px;accent-color:var(--pink);cursor:pointer}
+.player-status{font-size:10px;color:#c9bad9;margin-top:4px}
+.player-video{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.play-in-player{display:inline-block;margin-top:12px;margin-right:7px;padding:7px 12px;border:1px solid #f18bc899;border-radius:18px;color:#fff0fa;background:#bd4f9c33;cursor:pointer;font-size:11px}
+.play-in-player:hover{background:#bd4f9c66;border-color:var(--pink-soft)}
+@media(max-width:650px){body{padding-bottom:142px}.music-player{grid-template-columns:1fr auto;gap:8px 12px;padding:10px 4%}.player-track{grid-column:1;grid-row:1}.player-controls{grid-column:2;grid-row:1;gap:4px}.player-volume{grid-column:1 / -1;grid-row:2;justify-content:center}.player-volume input{width:130px}.player-art{width:40px;height:40px;flex-basis:40px}}
 </style>
 </head>
 <body>
@@ -108,6 +130,27 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
     </section>
   </main>
 
+  <section class="music-player" aria-label="Music player">
+    <div class="player-track">
+      <div class="player-art" aria-hidden="true">✦</div>
+      <div class="player-track-copy">
+        <strong id="nowPlayingTitle">Choose a song to begin</strong>
+        <span id="nowPlayingArtist">Iku Hoshifuri · Music Box</span>
+        <div class="player-status" id="playerStatus">Ready to play</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="previousTrack" type="button" aria-label="Previous track" title="Previous">|◀</button>
+      <button class="play-toggle" id="togglePlayback" type="button" aria-label="Play or pause" title="Play / Pause">▶</button>
+      <button id="nextTrack" type="button" aria-label="Next track" title="Next">▶|</button>
+    </div>
+    <div class="player-volume">
+      <span aria-hidden="true">♫</span>
+      <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
+    </div>
+    <div class="player-video" id="youtubePlayer"></div>
+  </section>
+
   <footer>
     A fan-made archive dedicated to Iku Hoshifuri.<br><br>
     Made with love under the same starry sky ✦
@@ -122,6 +165,10 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
     const emptyState = document.getElementById("emptyState");
     let entries = [];
     let activeCategory = "all";
+    let playQueue = [];
+    let currentTrackIndex = -1;
+    let ytPlayer = null;
+    let playerReady = false;
 
     function escapeHTML(value) {
       return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -166,9 +213,11 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
         ])];
         const videoLinks = videoIds.length
           ? '<div class="video-links">' + videoIds.map((videoId, index) =>
+              '<button class="play-in-player" type="button" data-video-id="' + escapeHTML(videoId) +
+              '" data-title="' + escapeHTML(entry.title) + '" data-index="' + index + '">Play here' +
+              (videoIds.length > 1 ? ' ' + (index + 1) : '') + ' ▶</button>' +
               '<a class="video-link" href="https://www.youtube.com/watch?v=' +
-              encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">Watch video' +
-              (videoIds.length > 1 ? ' ' + (index + 1) : '') + ' ↗</a>'
+              encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a>'
             ).join("") + '</div>'
           : "";
         const verified = entry.status === "verified" && videoIds.length > 0;
@@ -196,6 +245,9 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
       }).join("");
 
       resultCount.textContent = filtered.length + " of " + entries.length + " entries";
+      songGrid.querySelectorAll(".play-in-player").forEach(button => {
+        button.addEventListener("click", () => playVideo(button.dataset.videoId, button.dataset.title));
+      });
       emptyState.style.display = filtered.length ? "none" : "block";
       songGrid.style.display = filtered.length ? "grid" : "none";
     }
@@ -222,6 +274,11 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
           ...songs.map(song => ({ ...song, performances: performanceMap[song.id] || [] })),
           ...miscellaneous.map(item => ({ ...item, category: "misc" }))
         ];
+        playQueue = entries.flatMap(entry => {
+          if (entry.status !== "verified") return [];
+          const ids = [...new Set([...(entry.videoIds || []), ...(entry.performances || []).map(p => p.videoId).filter(Boolean)])];
+          return ids.map(videoId => ({ videoId, title: entry.title }));
+        });
         render();
       } catch (error) {
         resultCount.textContent = "Catalog unavailable";
@@ -250,6 +307,83 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
       frame.classList.add("visible");
       document.getElementById("loadPlaylistButton").textContent = "Playlist Loaded";
     });
+
+
+    function updatePlayerStatus(message) {
+      document.getElementById("playerStatus").textContent = message;
+    }
+
+    function playVideo(videoId, title) {
+      const queueIndex = playQueue.findIndex(track => track.videoId === videoId);
+      if (queueIndex >= 0) currentTrackIndex = queueIndex;
+      document.getElementById("nowPlayingTitle").textContent = title || "Iku Hoshifuri";
+      document.getElementById("nowPlayingArtist").textContent = "Iku Hoshifuri · Music Box";
+      if (!playerReady) {
+        updatePlayerStatus("Loading YouTube player…");
+        window.pendingVideo = videoId;
+        return;
+      }
+      ytPlayer.loadVideoById(videoId);
+      ytPlayer.setVolume(Number(document.getElementById("volumeControl").value));
+      document.getElementById("togglePlayback").textContent = "Ⅱ";
+      updatePlayerStatus("Now playing");
+    }
+
+    function playQueueTrack(index) {
+      if (!playQueue.length) { updatePlayerStatus("No verified tracks available yet"); return; }
+      currentTrackIndex = (index + playQueue.length) % playQueue.length;
+      const track = playQueue[currentTrackIndex];
+      playVideo(track.videoId, track.title);
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+      ytPlayer = new YT.Player("youtubePlayer", {
+        height: "1", width: "1", videoId: "",
+        playerVars: { playsinline: 1, rel: 0 },
+        events: {
+          onReady: function() {
+            playerReady = true;
+            ytPlayer.setVolume(Number(document.getElementById("volumeControl").value));
+            if (window.pendingVideo) {
+              const id = window.pendingVideo;
+              window.pendingVideo = null;
+              playVideo(id, document.getElementById("nowPlayingTitle").textContent);
+            }
+          },
+          onStateChange: function(event) {
+            if (event.data === YT.PlayerState.ENDED) playQueueTrack(currentTrackIndex + 1);
+            if (event.data === YT.PlayerState.PLAYING) {
+              document.getElementById("togglePlayback").textContent = "Ⅱ";
+              updatePlayerStatus("Now playing");
+            }
+            if (event.data === YT.PlayerState.PAUSED) {
+              document.getElementById("togglePlayback").textContent = "▶";
+              updatePlayerStatus("Paused");
+            }
+          },
+          onError: function() { updatePlayerStatus("This video cannot be played here"); }
+        }
+      });
+    };
+
+    document.getElementById("togglePlayback").addEventListener("click", () => {
+      if (!playerReady || currentTrackIndex < 0) {
+        if (playQueue.length) playQueueTrack(0);
+        else updatePlayerStatus("Choose a verified song from the archive");
+        return;
+      }
+      const state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    });
+    document.getElementById("previousTrack").addEventListener("click", () => playQueueTrack(currentTrackIndex - 1));
+    document.getElementById("nextTrack").addEventListener("click", () => playQueueTrack(currentTrackIndex + 1));
+    document.getElementById("volumeControl").addEventListener("input", event => {
+      if (playerReady) ytPlayer.setVolume(Number(event.target.value));
+    });
+    const youtubeApi = document.createElement("script");
+    youtubeApi.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(youtubeApi);
 
     loadCatalog();
   </script>
