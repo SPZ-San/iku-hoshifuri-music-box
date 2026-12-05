@@ -42,6 +42,18 @@ h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,60px);font-weight:normal;m
 .count{color:#bba9d0;font-size:13px}
 .song-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .song-card{padding:18px;border:1px solid #c9b3e82c;border-radius:15px;background:linear-gradient(135deg,#ffffff0d,#8c55b512);min-width:0;transition:.2s}
+.song-card-layout{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:18px;align-items:start}
+.song-card-content{min-width:0}
+.song-thumbnail{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #f18bc866;border-radius:11px;background:linear-gradient(135deg,#241735,#54204d);box-shadow:0 5px 18px #09051255;cursor:pointer;padding:0}
+.song-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.song-thumbnail:hover img{transform:scale(1.045)}
+.song-thumbnail::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:23px;text-shadow:0 2px 10px #000;background:#09051230;pointer-events:none}
+.song-thumbnail-placeholder{display:grid;place-items:center;width:100%;aspect-ratio:16/9;border:1px dashed #c9b3e855;border-radius:11px;background:linear-gradient(135deg,#241735,#54204d);color:#d9c5e9;font-size:25px}
+.song-thumbnail-placeholder span{display:block;margin-top:5px;font:10px Arial,sans-serif;color:#bba9cc}
+.video-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:8px 13px;border:1px solid #f18bc899;border-radius:10px;color:#fff0fa;background:linear-gradient(135deg,#71345f88,#bd4f9c33);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.1px;transition:background .2s,border-color .2s,transform .2s}
+.video-link:hover{background:linear-gradient(135deg,#8f3d78,#bd4f9c88);border-color:var(--pink-soft);transform:translateY(-1px)}
+@media(max-width:520px){.song-card-layout{grid-template-columns:minmax(0,1fr) 112px;gap:11px}.song-thumbnail,.song-thumbnail-placeholder{border-radius:8px}.song-card{padding:14px}.song-card h3{font-size:17px}}
+@media(max-width:360px){.song-card-layout{grid-template-columns:minmax(0,1fr) 92px;gap:9px}}
 .song-card:hover{border-color:#f18bc899;transform:translateY(-2px);box-shadow:0 10px 28px #f18bc822}
 .song-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .song-card h3{font-family:Georgia,serif;font-size:19px;font-weight:normal;line-height:1.4;overflow-wrap:anywhere}
@@ -251,9 +263,19 @@ body{padding-bottom:118px}
               '" data-title="' + escapeHTML(entry.title) + '" data-index="' + index + '">Play here' +
               (videoIds.length > 1 ? ' ' + (index + 1) : '') + ' ▶</button>' +
               '<a class="video-link" href="https://www.youtube.com/watch?v=' +
-              encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a>'
+              encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' +
+              escapeHTML(entry.title) + ' on YouTube">Watch on YouTube ↗</a>'
             ).join("") + '</div>'
           : "";
+        const thumbnailHTML = videoIds.length
+          ? '<button class="song-thumbnail play-thumbnail" type="button" data-video-id="' +
+            escapeHTML(videoIds[0]) + '" data-title="' + escapeHTML(entry.title) +
+            '" aria-label="Play ' + escapeHTML(entry.title) + '">' +
+            '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(videoIds[0]) +
+            '/hqdefault.jpg" alt="' + escapeHTML(entry.title) +
+            ' video thumbnail" loading="lazy" referrerpolicy="no-referrer">' +
+            '</button>'
+          : '<div class="song-thumbnail-placeholder" aria-label="Thumbnail unavailable">✦<span>No preview</span></div>';
         const verified = entry.status === "verified" && videoIds.length > 0;
         const statusText = verified ? "Video verified" :
           (videoIds.length ? "Video needs review" : "Video link not recorded");
@@ -269,17 +291,18 @@ body{padding-bottom:118px}
             ? '<div class="performance-note"><strong>Performers:</strong> ' +
               entry.performers.map(escapeHTML).join(", ") + '</div>'
             : "");
-        return '<article class="song-card">' +
+        return '<article class="song-card"><div class="song-card-layout">' +
+          '<div class="song-card-content">' +
           '<div class="song-top"><h3>' + escapeHTML(entry.title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
           '<p class="song-meta">' + escapeHTML(categoryLabel(entry.category || "misc")) +
           (entry.type ? " · " + escapeHTML(entry.type) : "") + '</p>' +
           '<span class="status ' + (verified ? 'verified' : 'review') + '">' + statusText + '</span>' +
           videoLinks + performanceHTML +
-          '</article>';
+          '</div>' + thumbnailHTML + '</div></article>';
       }).join("");
 
       resultCount.textContent = filtered.length + " of " + entries.length + " entries";
-      songGrid.querySelectorAll(".play-in-player").forEach(button => {
+      songGrid.querySelectorAll(".play-in-player, .play-thumbnail").forEach(button => {
         button.addEventListener("click", () => playVideo(button.dataset.videoId, button.dataset.title));
       });
       emptyState.style.display = filtered.length ? "none" : "block";
