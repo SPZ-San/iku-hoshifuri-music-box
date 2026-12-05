@@ -356,8 +356,12 @@
     "title": "WAH WAH World",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "_06TX6zj27I"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-12-17",
+    "originalArtist": "Mitchie M and Giga-P"
   },
   {
     "id": "S037",
@@ -374,8 +378,12 @@
     "title": "Perfect Night",
     "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "BkYKdLGRPzg"
+    ],
+    "status": "needs_review",
+    "publishedAt": "2025-08-30",
+    "originalArtist": "LE SSERAFIM"
   },
   {
     "id": "S039",
