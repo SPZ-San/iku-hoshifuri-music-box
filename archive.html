@@ -457,6 +457,88 @@ main,.container{position:relative;z-index:1}
 .playback-modes button:hover{color:#fff;background:#f18bc822}
 .playback-modes button.active{color:#ffd5ed;border-color:#f18bc877;background:#f18bc822}
 @media(max-width:700px){.player-control-stack{grid-column:2;grid-row:1;gap:2px}.player-controls{gap:4px}.playback-modes{gap:2px}.playback-modes button{font-size:9px;padding:3px 5px}}
+
+/* Final layout polish: balanced player columns and clearer right-side actions */
+.music-player{
+  grid-template-columns:minmax(0,1fr) minmax(190px,auto) minmax(0,1fr);
+  gap:clamp(12px,2vw,26px);
+  min-height:96px;
+  padding:12px max(4%,calc((100% - 1180px)/2));
+}
+.player-track{max-width:100%;gap:13px}
+.player-control-stack{justify-self:center;gap:7px}
+.player-controls{gap:14px}
+.player-controls button:not(.play-toggle){
+  width:38px;height:38px;display:grid;place-items:center;
+  border:1px solid rgba(202,174,255,.22);
+  background:rgba(255,255,255,.045);font-size:15px;
+}
+.player-controls .play-toggle{width:44px;height:44px}
+.playback-modes{gap:8px}
+.playback-modes button{
+  min-height:30px;padding:5px 12px;border:1px solid rgba(202,174,255,.2);
+  border-radius:10px;background:rgba(255,255,255,.045);
+  color:#d9c8e9;font-size:11px;font-weight:650;letter-spacing:.02em;
+}
+.playback-modes button.active{
+  color:#ffe3f2;border-color:rgba(241,139,200,.72);
+  background:linear-gradient(120deg,rgba(117,67,174,.52),rgba(168,73,145,.42));
+  box-shadow:0 3px 12px rgba(181,83,167,.12);
+}
+.player-volume{
+  justify-self:end;gap:11px;padding:0;
+  min-width:0;
+}
+.player-volume>span{color:#e9c8e5;font-size:17px}
+.player-volume input{width:clamp(72px,8vw,112px);flex:0 1 112px}
+.player-video-toggle{
+  width:auto;flex:0 0 auto;min-height:38px;
+  padding:0 14px;border-radius:11px;
+  border:1px solid rgba(241,139,200,.5);
+  background:linear-gradient(120deg,rgba(112,64,163,.62),rgba(173,69,139,.4));
+  color:#fff5fc;font-size:11px;font-weight:700;
+}
+.player-video-toggle:hover{background:linear-gradient(120deg,#7545ae,#a84991)}
+@media(max-width:700px){
+  body{padding-bottom:158px}
+  .music-player{
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto;
+    gap:8px 12px;padding:10px 4%;
+    min-height:0;
+  }
+  .player-track{grid-column:1;grid-row:1;gap:9px}
+  .player-track-copy strong{font-size:12px}
+  .player-control-stack{grid-column:2;grid-row:1;gap:4px}
+  .player-controls{gap:5px}
+  .player-controls button:not(.play-toggle){width:32px;height:32px;font-size:13px}
+  .player-controls .play-toggle{width:36px;height:36px;font-size:15px}
+  .playback-modes{gap:5px}
+  .playback-modes button{min-height:26px;padding:3px 8px;font-size:10px}
+  .player-volume{
+    grid-column:1/-1;grid-row:2;justify-self:stretch;
+    justify-content:center;gap:10px;padding:1px 0 0;
+  }
+  .player-volume input{width:min(34vw,150px);flex:0 1 150px}
+  .player-video-toggle{min-height:32px;padding:0 11px;font-size:10px}
+  .player-video-shell{bottom:150px}
+}
+@media(max-width:420px){
+  body{padding-bottom:164px}
+  .music-player{gap:7px 8px;padding:9px 3%}
+  .player-art{width:34px;height:34px;flex-basis:34px;font-size:18px}
+  .player-track-copy strong{font-size:10px}
+  .player-track-copy span,.player-status{font-size:9px}
+  .player-controls{gap:2px}
+  .player-controls button:not(.play-toggle){width:29px;height:30px}
+  .player-controls .play-toggle{width:33px;height:33px}
+  .playback-modes{gap:3px}
+  .playback-modes button{padding:3px 6px;font-size:9px}
+  .player-volume{gap:7px}
+  .player-volume input{width:clamp(70px,27vw,112px);flex-basis:112px;min-width:70px}
+  .player-video-toggle{padding:0 9px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
