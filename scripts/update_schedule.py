@@ -119,11 +119,62 @@ def is_premiere_renderer(renderer):
     return "premiere" in " ".join(labels).casefold()
 
 
+
+def diagnose_sample_premiere(page, data):
+    # Inspect the exact sample video through the public Data API and locate
+    # its current card shape in ytInitialData without assuming legacy renderers.
+    try:
+        api_data = api_get("videos", {
+            "part": "snippet,liveStreamingDetails,contentDetails",
+            "id": SAMPLE_PREMIERE_ID
+        })
+        items = api_data.get("items", [])
+        if items:
+            video = items[0]
+            snippet = video.get("snippet", {})
+            details = video.get("liveStreamingDetails", {})
+            print("SAMPLE DATA API: " + json.dumps({
+                "id": video.get("id"),
+                "title": snippet.get("title"),
+                "channelId": snippet.get("channelId"),
+                "publishedAt": snippet.get("publishedAt"),
+                "liveBroadcastContent": snippet.get("liveBroadcastContent"),
+                "scheduledStartTime": details.get("scheduledStartTime"),
+                "actualStartTime": details.get("actualStartTime"),
+                "actualEndTime": details.get("actualEndTime"),
+                "duration": video.get("contentDetails", {}).get("duration")
+            }, ensure_ascii=False))
+        else:
+            print("SAMPLE DATA API: video ID returned no public item.")
+    except Exception as error:
+        print(f"SAMPLE DATA API diagnostic failed: {error}")
+
+    def locate(value, path="$"):
+        if isinstance(value, dict):
+            if SAMPLE_PREMIERE_ID in json.dumps(value, ensure_ascii=False):
+                yield path, value
+                return
+            for key, child in value.items():
+                yield from locate(child, path + "." + key)
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                yield from locate(child, f"{path}[{index}]")
+
+    matches = list(locate(data))
+    print(f"SAMPLE INITIAL-DATA matches: {len(matches)}")
+    for path, node in matches[:3]:
+        print("SAMPLE INITIAL-DATA node " + path + ": " +
+              json.dumps(node, ensure_ascii=False)[:7000])
+    position = page.find(SAMPLE_PREMIERE_ID)
+    if position >= 0:
+        print("SAMPLE HTML context: " + page[max(0, position - 900):position + 1800])
+
 def scan_channel_premieres(channel_id, talent, groups, now):
     page = fetch_channel_page(channel_id, talent["handle"])
     print(f"Videos page diagnostic for {talent['name']}: sample ID present={SAMPLE_PREMIERE_ID in page}; ytInitialData present={'ytInitialData' in page}; upcomingEventData occurrences={page.count('upcomingEventData')}; videoRenderer occurrences={page.count('videoRenderer')}; consent marker={'consent.youtube.com' in page}")
     data = extract_initial_data(page)
     print("Initial data top-level keys: " + ", ".join(data.keys()))
+    diagnose_sample_premiere(page, data)
     found = {}
     renderer_count = 0
     for renderer in walk_video_renderers(data):
