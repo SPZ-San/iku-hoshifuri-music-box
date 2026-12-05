@@ -355,7 +355,6 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
 .turntable-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}
 .turntable-heading-copy{display:flex;align-items:baseline;gap:12px;min-width:0;flex-wrap:wrap}
 .turntable-kicker{color:#f2b9dc;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.turntable-heading h2{font-family:Georgia,serif;font-size:clamp(19px,2.4vw,24px);font-weight:normal;color:#fbf8ff}
 .turntable-chip{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:6px 10px;border:1px solid rgba(202,174,255,.24);border-radius:30px;background:rgba(17,12,30,.36);color:#d9c8e9;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
 .turntable-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#9b83b5}
 .vinyl-deck{position:relative;width:100%;height:132px;overflow:hidden;border:1px solid rgba(217,194,243,.22);border-radius:15px;background:radial-gradient(ellipse at 24% 50%,rgba(150,105,205,.27),transparent 37%),radial-gradient(ellipse at 82% 10%,rgba(241,139,200,.12),transparent 42%),linear-gradient(105deg,#171126,#302044 58%,#21142f);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 25px rgba(5,3,14,.24)}
@@ -371,14 +370,21 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
 .tonearm::after{content:"";position:absolute;right:-2px;top:-5px;width:12px;height:16px;border-radius:3px 3px 5px 5px;background:linear-gradient(90deg,#f7eafa 0%,#bba7cc 38%,#735a87 75%,#e7c9ed 100%);border:1px solid #f7e7fb;box-shadow:0 1px 4px #090512aa;transform:rotate(-12deg)}
 .tonearm::before{content:"";position:absolute;right:2px;bottom:-8px;width:2px;height:9px;border-radius:2px;background:linear-gradient(#fff4ff,#f18bc8);box-shadow:0 0 4px #f18bc8;transform:rotate(12deg)}
 .vinyl-deck.is-playing .tonearm{transform:rotate(155deg)}
-.vinyl-caption{position:absolute;left:clamp(245px,43%,430px);right:22px;top:50%;transform:translateY(-50%);color:#cdbddd;font-size:9px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
-.vinyl-caption strong{display:block;color:#fff0fa;font-family:Georgia,serif;font-size:clamp(15px,2vw,19px);font-weight:normal;letter-spacing:.02em;text-transform:none;margin-bottom:4px}
-.vinyl-caption span{display:block;color:#bba8d0;font-size:8px;letter-spacing:.14em}
+.vinyl-caption{position:absolute;left:clamp(245px,39%,430px);right:clamp(170px,19%,230px);top:50%;transform:translateY(-50%);color:#cdbddd;line-height:1.5;min-width:0;z-index:2}
+.vinyl-caption strong{display:block;color:#fff4ff;font-family:Georgia,serif;font-size:clamp(20px,2.7vw,30px);font-weight:normal;letter-spacing:.005em;text-transform:none;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 14px #d8a8f355}
+.vinyl-caption span{display:block;color:#c9b6dd;font-size:clamp(10px,1vw,12px);letter-spacing:.09em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-visualizer{position:absolute;right:clamp(25px,4%,52px);top:50%;transform:translateY(-50%);height:72px;width:clamp(100px,13%,150px);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;z-index:2;border-left:1px solid rgba(220,190,245,.15)}
+.audio-visualizer span{display:block;width:5px;height:8px;flex:1;max-width:8px;border-radius:8px;background:linear-gradient(180deg,#f7c8eb 0%,#bb8ce1 48%,#7c83d8 100%);box-shadow:0 0 8px #c99be866;transform:scaleY(.18);transform-origin:center;opacity:.5}
+.vinyl-deck.is-playing .audio-visualizer span{opacity:1;animation:visualizer-dance .72s ease-in-out infinite alternate}
+.vinyl-deck.is-playing .audio-visualizer span:nth-child(2n){animation-duration:.48s}
+.vinyl-deck.is-playing .audio-visualizer span:nth-child(3n){animation-duration:.9s}
+.vinyl-deck.is-playing .audio-visualizer span:nth-child(4n){animation-duration:.62s}
+@keyframes visualizer-dance{0%{transform:scaleY(.18)}25%{transform:scaleY(.55)}55%{transform:scaleY(1)}100%{transform:scaleY(.32)}}
 .vinyl-state{position:absolute;right:clamp(38px,4vw,58px);bottom:clamp(29px,3vw,38px);display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid rgba(202,174,255,.2);border-radius:30px;background:rgba(16,11,28,.48);color:#d9c8e9;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
 .vinyl-state::before{content:"";width:6px;height:6px;border-radius:50%;background:#9b83b5}
 .vinyl-deck.is-playing~.vinyl-state::before{background:#f18bc8;box-shadow:0 0 8px #f18bc8}
-@media(max-width:700px){.turntable-panel{margin-top:18px}.vinyl-deck{height:132px}.vinyl-platter{left:24px;top:11px}.tonearm-pivot{left:122px;top:17px}.tonearm{left:129px;top:24px;width:86px}.vinyl-caption{left:245px;right:12px}.vinyl-state{right:30px;bottom:27px}}
-@media(max-width:430px){.turntable-panel{padding:15px}.turntable-heading{align-items:flex-start}.turntable-heading-copy{display:block}.turntable-heading h2{margin-top:3px}.turntable-chip{font-size:8px;padding:5px 7px}.vinyl-deck{height:142px}.vinyl-platter{left:12px;top:16px;width:104px;height:104px}.vinyl-record{width:94px;height:94px}.vinyl-record::before{inset:27px}.tonearm-pivot{left:105px;top:20px}.tonearm{left:112px;top:27px;width:80px}.vinyl-caption{left:205px;right:7px;top:45%;font-size:7px;letter-spacing:.08em}.vinyl-caption strong{font-size:13px}.vinyl-caption span{font-size:6px}.vinyl-state{right:12px;bottom:20px;font-size:7px;padding:4px 7px}}
+@media(max-width:700px){.turntable-panel{margin-top:18px}.vinyl-deck{height:132px}.vinyl-platter{left:24px;top:11px}.tonearm-pivot{left:122px;top:17px}.tonearm{left:129px;top:24px;width:86px}.vinyl-caption{left:220px;right:125px}.vinyl-caption strong{font-size:clamp(17px,3vw,23px)}.audio-visualizer{right:12px;width:96px;gap:3px;height:60px}.audio-visualizer span{width:4px}.vinyl-state{right:30px;bottom:27px}}
+@media(max-width:430px){.turntable-panel{padding:15px}.turntable-heading{align-items:flex-start}.turntable-heading-copy{display:block}.turntable-chip{font-size:8px;padding:5px 7px}.vinyl-deck{height:142px}.vinyl-platter{left:12px;top:16px;width:104px;height:104px}.vinyl-record{width:94px;height:94px}.vinyl-record::before{inset:27px}.tonearm-pivot{left:105px;top:20px}.tonearm{left:112px;top:27px;width:80px}.vinyl-caption{left:132px;right:72px;top:43%}.vinyl-caption strong{font-size:clamp(12px,3.5vw,16px);margin-bottom:3px}.vinyl-caption span{font-size:7px;letter-spacing:.04em}.audio-visualizer{right:5px;width:62px;height:48px;gap:2px;padding:0 4px}.audio-visualizer span{width:3px;max-width:5px}.vinyl-state{right:12px;bottom:20px;font-size:7px;padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){.vinyl-record{animation:none!important}.tonearm{transition:none}}
 
 </style>
@@ -413,14 +419,16 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
       <div class="turntable-heading">
         <div class="turntable-heading-copy">
           <span class="turntable-kicker">The listening room</span>
-          <h2>Cosmic Turntable</h2>
         </div>
         <span class="turntable-chip">Iku Music Box</span>
       </div>
       <div class="vinyl-deck" id="turntableDeck" aria-label="Animated vinyl record turntable">
         <div class="vinyl-platter"><div class="vinyl-record"></div></div>
         <div class="tonearm-pivot"></div><div class="tonearm"></div>
-        <div class="vinyl-caption"><strong>Now on the turntable</strong><span>A LITTLE UNIVERSE FILLED WITH MUSIC</span></div>
+        <div class="vinyl-caption"><strong id="turntableTrackTitle">Choose a song to begin</strong><span id="turntableTrackArtist">Iku Hoshifuri · Music Box</span></div>
+        <div class="audio-visualizer" id="audioVisualizer" role="img" aria-label="Audio visualizer, animated while music is playing">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
       </div>
       <div class="vinyl-state" id="turntableState" aria-live="polite">Waiting for a song</div>
     </section>
@@ -677,6 +685,8 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
       currentTrackIndex = queueIndex;
       document.getElementById("nowPlayingTitle").textContent = title || "Iku Hoshifuri";
       document.getElementById("nowPlayingArtist").textContent = "Iku Hoshifuri · Music Box";
+      document.getElementById("turntableTrackTitle").textContent = title || "Iku Hoshifuri";
+      document.getElementById("turntableTrackArtist").textContent = "Iku Hoshifuri · Music Box";
       setTurntablePlaying(false);
       if (!playerReady) {
         updatePlayerStatus("Loading YouTube player…");
