@@ -993,5 +993,18 @@
     "videoId": null,
     "url": null,
     "status": "needs_review"
+  },
+  {
+    "id": "P072",
+    "songId": "S079",
+    "title": "zerogram (ぜろぐらむ)",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "qaYIf07ZlrU",
+    "url": "https://www.youtube.com/watch?v=qaYIf07ZlrU",
+    "publishedAt": "2023-08-14",
+    "status": "verified"
   }
 ]
