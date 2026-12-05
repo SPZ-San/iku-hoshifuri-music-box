@@ -76,10 +76,10 @@ body{padding-bottom:118px}
 .player-volume{display:flex;align-items:center;justify-content:flex-end;gap:9px;color:#e8d8f0}
 .player-volume input{width:100px;accent-color:var(--pink);cursor:pointer}
 .player-status{font-size:10px;color:#c9bad9;margin-top:4px}
-.player-video{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.player-video{display:none;position:fixed;z-index:49;right:max(4%,calc((100% - 1120px)/2));bottom:104px;width:320px;height:200px;border:1px solid #f18bc899;border-radius:14px;overflow:hidden;background:#090512;box-shadow:0 12px 40px #090512aa}.player-video.active{display:block}.player-video iframe{width:100%;height:100%;border:0}
 .play-in-player{display:inline-block;margin-top:12px;margin-right:7px;padding:7px 12px;border:1px solid #f18bc899;border-radius:18px;color:#fff0fa;background:#bd4f9c33;cursor:pointer;font-size:11px}
 .play-in-player:hover{background:#bd4f9c66;border-color:var(--pink-soft)}
-@media(max-width:650px){body{padding-bottom:142px}.music-player{grid-template-columns:1fr auto;gap:8px 12px;padding:10px 4%}.player-track{grid-column:1;grid-row:1}.player-controls{grid-column:2;grid-row:1;gap:4px}.player-volume{grid-column:1 / -1;grid-row:2;justify-content:center}.player-volume input{width:130px}.player-art{width:40px;height:40px;flex-basis:40px}}
+@media(max-width:650px){.player-video{right:5%;bottom:145px;width:min(320px,90vw);height:200px}body{padding-bottom:142px}.music-player{grid-template-columns:1fr auto;gap:8px 12px;padding:10px 4%}.player-track{grid-column:1;grid-row:1}.player-controls{grid-column:2;grid-row:1;gap:4px}.player-volume{grid-column:1 / -1;grid-row:2;justify-content:center}.player-volume input{width:130px}.player-art{width:40px;height:40px;flex-basis:40px}}
 </style>
 </head>
 <body>
@@ -323,6 +323,7 @@ body{padding-bottom:118px}
         window.pendingVideo = videoId;
         return;
       }
+      document.getElementById("youtubePlayer").classList.add("active");
       ytPlayer.loadVideoById(videoId);
       ytPlayer.setVolume(Number(document.getElementById("volumeControl").value));
       document.getElementById("togglePlayback").textContent = "Ⅱ";
@@ -338,8 +339,8 @@ body{padding-bottom:118px}
 
     window.onYouTubeIframeAPIReady = function() {
       ytPlayer = new YT.Player("youtubePlayer", {
-        height: "1", width: "1", videoId: "",
-        playerVars: { playsinline: 1, rel: 0 },
+        height: "200", width: "320", videoId: "",
+        playerVars: { playsinline: 1, rel: 0, controls: 0 },
         events: {
           onReady: function() {
             playerReady = true;
