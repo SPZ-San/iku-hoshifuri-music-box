@@ -42,120 +42,160 @@
       "name": "Iku Hoshifuri",
       "groupId": "cosmia",
       "handle": "IkuHoshifuri",
-      "channelId": "UC2hWFlqMew61Jy6A8zu5HzQ"
+      "channelId": "UC2hWFlqMew61Jy6A8zu5HzQ",
+      "status": "independent"
     },
     {
       "id": "aoi-tokimori",
       "name": "Aoi Tokimori",
       "groupId": "cosmia",
       "handle": "AoiTokimori",
-      "channelId": "UCRWF6QSuklmwY3UJHyVTQ1w"
+      "channelId": "UCRWF6QSuklmwY3UJHyVTQ1w",
+      "status": "independent"
     },
     {
       "id": "meno-ibuki",
       "name": "Meno Ibuki",
       "groupId": "cosmia",
       "handle": "MenoIbuki",
-      "channelId": "UCZfQRuwSLty74QAj55BaKlA"
+      "channelId": "UCZfQRuwSLty74QAj55BaKlA",
+      "status": "independent"
     },
     {
       "id": "rita-kamishiro",
       "name": "Rita Kamishiro",
       "groupId": "equilibria",
       "handle": "RitaKamishiro",
-      "channelId": "UCBJFsaCvgBa1a9BnEaxu97Q"
+      "channelId": "UCBJFsaCvgBa1a9BnEaxu97Q",
+      "status": "independent"
     },
     {
       "id": "luto-araka",
       "name": "Luto Araka",
       "groupId": "equilibria",
       "handle": "LutoAraka",
-      "channelId": "UCnYhIk9aGEx_bIgheVjs53w"
+      "channelId": "UCnYhIk9aGEx_bIgheVjs53w",
+      "status": "independent"
     },
     {
       "id": "shiki-miyoshino",
       "name": "Shiki Miyoshino",
       "groupId": "requiem",
       "handle": "ShikiMiyoshino",
-      "channelId": "UCswvd6_YWmd6riRk-8oT-sA"
+      "channelId": "UCswvd6_YWmd6riRk-8oT-sA",
+      "status": "independent"
     },
     {
       "id": "nia-suzune",
       "name": "Nia Suzune",
       "groupId": "requiem",
       "handle": "NiaSuzune",
-      "channelId": "UCw1KNjVqfrJSfcFd6zlcSzA"
+      "channelId": "UCw1KNjVqfrJSfcFd6zlcSzA",
+      "status": "independent"
     },
     {
       "id": "pina-pengin",
       "name": "Pina Pengin",
       "groupId": "requiem",
       "handle": "PinaPengin",
-      "channelId": "UCpeRj9-GaLGNUoKdI5I7vZA"
+      "channelId": "UCpeRj9-GaLGNUoKdI5I7vZA",
+      "status": "independent"
     },
     {
       "id": "yura-rikudou",
       "name": "Yura Rikudou",
       "groupId": "requiem",
       "handle": "YuraRikudou",
-      "channelId": "UC0ZTVxCHkZanT5dnP2FZD4Q"
+      "channelId": "UC0ZTVxCHkZanT5dnP2FZD4Q",
+      "status": "independent"
     },
     {
       "id": "naki-kamizuki",
       "name": "Naki Kamizuki",
       "groupId": "everafter",
       "handle": "NakiKamizuki",
-      "channelId": "UCgM1sly6rnxqWe8GLbceEag"
+      "channelId": "UCgM1sly6rnxqWe8GLbceEag",
+      "status": "independent"
     },
     {
       "id": "sara-nagare",
       "name": "Sara Nagare",
       "groupId": "everafter",
-      "handle": "SaraNagare"
+      "handle": "SaraNagare",
+      "status": "independent"
     },
     {
       "id": "non-anon",
       "name": "Non Anon",
       "groupId": "everafter",
-      "handle": "NonAnon"
+      "handle": "NonAnon",
+      "status": "independent"
     },
     {
       "id": "ami-amami",
       "name": "Ami Amami",
       "groupId": "forecast",
-      "handle": "AmiAmami"
+      "handle": "AmiAmami",
+      "status": "independent"
     },
     {
       "id": "kou-tsubame",
       "name": "Kou Tsubame",
       "groupId": "forecast",
-      "handle": "KouTsubame"
+      "handle": "KouTsubame",
+      "status": "independent"
     },
     {
       "id": "jun-akane",
       "name": "Jun Akane",
       "groupId": "polaris",
       "handle": "AkaneJun",
-      "channelId": "UCuTNHY_b7EvqhRO7COboxsQ"
+      "channelId": "UCuTNHY_b7EvqhRO7COboxsQ",
+      "status": "independent"
     },
     {
       "id": "mako-sameshima",
       "name": "Mako Sameshima",
       "groupId": "cerulea",
-      "handle": "MakoSameshima"
+      "handle": "MakoSameshima",
+      "status": "independent"
     },
     {
       "id": "nana-asteria",
       "name": "Nana Asteria",
       "groupId": "cerulea",
-      "handle": "NanaAsteria"
+      "handle": "NanaAsteria",
+      "status": "independent"
     },
     {
       "id": "oumiya-emma",
       "name": "Oumiya Emma",
       "groupId": "cerulea",
       "handle": "oumiyaemma",
-      "channelId": "UCDdmoA79bfI8DHDnE_Yy2dg"
+      "channelId": "UCDdmoA79bfI8DHDnE_Yy2dg",
+      "status": "independent"
+    },
+    {
+      "id": "sumi-ushio",
+      "name": "Sumi Ushio",
+      "groupId": "everafter",
+      "handle": "SumiUshio",
+      "channelId": "UCKRGwowORbvAnoeZ-G06duQ",
+      "status": "graduated"
+    },
+    {
+      "id": "lana-shikami",
+      "name": "Lana Shikami",
+      "groupId": "forecast",
+      "handle": "LanaShikami",
+      "status": "graduated"
+    },
+    {
+      "id": "yuki-kitashiro",
+      "name": "Yuki Kitashiro",
+      "groupId": "polaris",
+      "handle": "YukiKitashiro",
+      "status": "graduated"
     }
   ]
 }
