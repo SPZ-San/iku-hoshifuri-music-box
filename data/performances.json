@@ -62,13 +62,14 @@
     "songId": "S026",
     "title": "Rewrite",
     "performers": [
-      "Iku",
-      "Rita"
+      "Rita Kamishiro",
+      "Iku Hoshifuri"
     ],
-    "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Collaboration cover",
+    "videoId": "pNMd98cjQGQ",
+    "url": "https://www.youtube.com/watch?v=pNMd98cjQGQ",
+    "status": "verified",
+    "publishedAt": "2024-12-11"
   },
   {
     "id": "P006",
@@ -88,41 +89,45 @@
     "songId": "S033",
     "title": "Ride On Time",
     "performers": [
-      "Iku",
-      "Shiki",
-      "Ami"
+      "Iku Hoshifuri",
+      "Shiki Miyoshino",
+      "Ami Amami"
     ],
-    "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Collaboration cover",
+    "videoId": "stq-FaJU5fw",
+    "url": "https://www.youtube.com/watch?v=stq-FaJU5fw",
+    "status": "verified",
+    "publishedAt": "2023-08-18"
   },
   {
     "id": "P008",
     "songId": "S035",
     "title": "Spring of Life",
     "performers": [
-      "Iku",
-      "Pina"
+      "Sara Nagare",
+      "Iku Hoshifuri",
+      "Pina Pengin"
     ],
-    "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Collaboration cover",
+    "videoId": "tyj7Aa_FnHQ",
+    "url": "https://www.youtube.com/watch?v=tyj7Aa_FnHQ",
+    "status": "verified",
+    "publishedAt": "2023-08-26"
   },
   {
     "id": "P009",
     "songId": "S034",
     "title": "Chocolate Disco",
     "performers": [
-      "Pina",
-      "Iku",
-      "Sara"
+      "Pina Pengin",
+      "Iku Hoshifuri",
+      "Sara Nagare"
     ],
-    "type": "Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Collaboration cover",
+    "videoId": "9UQ4H2Yka8g",
+    "url": "https://www.youtube.com/watch?v=9UQ4H2Yka8g",
+    "status": "verified",
+    "publishedAt": "2022-02-13"
   },
   {
     "id": "P010",
