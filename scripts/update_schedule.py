@@ -36,8 +36,9 @@ def api_get(resource, params):
             time.sleep(delay)
 
 
-def fetch_channel_page(channel_id):
-    url = f"https://www.youtube.com/channel/{channel_id}/videos?hl=en"
+def fetch_channel_page(channel_id, handle):
+    # Prefer the public handle URL, matching the exact Videos tab users open.
+    url = f"https://www.youtube.com/@{handle.lstrip('@')}/videos?hl=en"
     request = urllib.request.Request(url, headers={
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "en-US,en;q=0.9",
@@ -46,7 +47,9 @@ def fetch_channel_page(channel_id):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
-                return response.read().decode("utf-8", errors="replace")
+                page = response.read().decode("utf-8", errors="replace")
+                print(f"YouTube Videos page HTTP {response.status}; final URL: {response.geturl()}; HTML bytes: {len(page)}")
+                return page
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
@@ -117,7 +120,10 @@ def is_premiere_renderer(renderer):
 
 
 def scan_channel_premieres(channel_id, talent, groups, now):
-    data = extract_initial_data(fetch_channel_page(channel_id))
+    page = fetch_channel_page(channel_id, talent["handle"])
+    print(f"Videos page diagnostic for {talent['name']}: sample ID present={SAMPLE_PREMIERE_ID in page}; ytInitialData present={'ytInitialData' in page}; upcomingEventData occurrences={page.count('upcomingEventData')}; videoRenderer occurrences={page.count('videoRenderer')}; consent marker={'consent.youtube.com' in page}")
+    data = extract_initial_data(page)
+    print("Initial data top-level keys: " + ", ".join(data.keys()))
     found = {}
     renderer_count = 0
     for renderer in walk_video_renderers(data):
