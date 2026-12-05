@@ -3,7 +3,10 @@
     "id": "P001",
     "songId": "S001",
     "title": "Teleport",
-    "performers": ["Iku", "CircusP"],
+    "performers": [
+      "Iku",
+      "CircusP"
+    ],
     "type": "Full song",
     "videoId": null,
     "url": null,
@@ -13,7 +16,10 @@
     "id": "P002",
     "songId": "S025",
     "title": "Phantom of the Opera",
-    "performers": ["Iku", "Aoi"],
+    "performers": [
+      "Iku",
+      "Aoi"
+    ],
     "type": "Full cover",
     "videoId": null,
     "url": null,
@@ -23,7 +29,10 @@
     "id": "P003",
     "songId": "S024",
     "title": "MIRA",
-    "performers": ["Iku", "Several collaborators"],
+    "performers": [
+      "Iku",
+      "Several collaborators"
+    ],
     "type": "Cover",
     "videoId": null,
     "url": null,
@@ -33,7 +42,10 @@
     "id": "P004",
     "songId": "S030",
     "title": "Magnet",
-    "performers": ["Iku", "Aoi"],
+    "performers": [
+      "Iku",
+      "Aoi"
+    ],
     "type": "Cover",
     "videoId": null,
     "url": null,
@@ -43,7 +55,10 @@
     "id": "P005",
     "songId": "S026",
     "title": "Rewrite",
-    "performers": ["Iku", "Rita"],
+    "performers": [
+      "Iku",
+      "Rita"
+    ],
     "type": "Cover",
     "videoId": null,
     "url": null,
@@ -53,7 +68,9 @@
     "id": "P006",
     "songId": "S037",
     "title": "Mr. Music!",
-    "performers": ["PRIMA"],
+    "performers": [
+      "PRIMA"
+    ],
     "type": "Group cover",
     "videoId": null,
     "url": null,
@@ -63,7 +80,11 @@
     "id": "P007",
     "songId": "S033",
     "title": "Ride On Time",
-    "performers": ["Iku", "Shiki", "Ami"],
+    "performers": [
+      "Iku",
+      "Shiki",
+      "Ami"
+    ],
     "type": "Cover",
     "videoId": null,
     "url": null,
@@ -73,7 +94,10 @@
     "id": "P008",
     "songId": "S035",
     "title": "Spring of Life",
-    "performers": ["Iku", "Pina"],
+    "performers": [
+      "Iku",
+      "Pina"
+    ],
     "type": "Cover",
     "videoId": null,
     "url": null,
@@ -83,7 +107,11 @@
     "id": "P009",
     "songId": "S034",
     "title": "Chocolate Disco",
-    "performers": ["Pina", "Iku", "Sara"],
+    "performers": [
+      "Pina",
+      "Iku",
+      "Sara"
+    ],
     "type": "Cover",
     "videoId": null,
     "url": null,
@@ -93,8 +121,36 @@
     "id": "P010",
     "songId": "S031",
     "title": "Kapp'n Song",
-    "performers": ["Iku", "Pina"],
+    "performers": [
+      "Iku",
+      "Pina"
+    ],
     "type": "Cover",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review"
+  },
+  {
+    "id": "P011",
+    "songId": "S044",
+    "title": "Snow no Hana",
+    "performers": [
+      "Iku"
+    ],
+    "type": "Cover",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review"
+  },
+  {
+    "id": "P012",
+    "songId": "S045",
+    "title": "Indoor系ならトラックメーカー",
+    "performers": [
+      "Iku",
+      "Unconfirmed collaborator"
+    ],
+    "type": "Duet / collaboration",
     "videoId": null,
     "url": null,
     "status": "needs_review"
