@@ -789,10 +789,14 @@
     "title": "Bitterroot",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "UPknTtqRvBQ"
+    ],
+    "status": "verified",
     "publishedAt": "2025-04-18",
-    "originalArtist": "AIKA"
+    "originalArtist": "AIKA",
+    "youtubeUrl": "https://www.youtube.com/watch?v=UPknTtqRvBQ",
+    "sourceNote": "YouTube video URL supplied by the user."
   },
   {
     "id": "S072",
