@@ -59,7 +59,6 @@ footer{position:relative;z-index:1;text-align:center;padding:25px;color:#aa9bbd;
 <script>
 const content=document.getElementById("scheduleContent");
 const rangeLabel=document.getElementById("scheduleRange");
-const DAY_COUNT=14;
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function localDayKey(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
 function eventDate(e){if(e.startAt){const d=new Date(e.startAt);if(!Number.isNaN(d.getTime()))return d;}if(e.date){const parts=String(e.date).split("-").map(Number);const t=String(e.time||"23:59").split(":").map(Number);return new Date(parts[0],parts[1]-1,parts[2],t[0]||0,t[1]||0);}return new Date(NaN);}
@@ -67,12 +66,12 @@ function getVideoId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.
 function formatDate(date){return new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);}
 function formatTime(time){if(!time)return "Time to be announced";const m=String(time).match(/^(\d{1,2}):(\d{2})$/);if(!m)return escapeHTML(time);const d=new Date();d.setHours(Number(m[1]),Number(m[2]),0,0);return new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(d);}
 function render(events){
- const now=new Date();const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());const end=new Date(start);end.setDate(end.getDate()+DAY_COUNT);
- const upcoming=events.filter(e=>e.url&&eventDate(e)>now&&eventDate(e)<end&&(()=>{try{return /^https?:$/.test(new URL(e.url).protocol)}catch{return false}})()).sort((a,b)=>eventDate(a)-eventDate(b));
- rangeLabel.textContent="Next 14 days · "+upcoming.length+" upcoming "+(upcoming.length===1?"livestream":"livestreams");
+ const now=new Date();
+ const upcoming=events.filter(e=>e.url&&eventDate(e)>now&&(()=>{try{return /^https?:$/.test(new URL(e.url).protocol)}catch{return false}})()).sort((a,b)=>eventDate(a)-eventDate(b));
+ rangeLabel.textContent="All upcoming dates · "+upcoming.length+" upcoming "+(upcoming.length===1?"livestream":"livestreams");
  const grouped={};upcoming.forEach(e=>{const key=localDayKey(eventDate(e));(grouped[key]??=[]).push(e)});
  const sections=[];
- for(let offset=0;offset<DAY_COUNT;offset++){const day=new Date(start);day.setDate(start.getDate()+offset);const key=localDayKey(day);const dayEvents=grouped[key]||[];
+ for(const [key,dayEvents] of Object.entries(grouped)){const [year,month,date]=key.split("-").map(Number);const day=new Date(year,month-1,date);
   const cards=dayEvents.length?'<div class="events">'+dayEvents.map(e=>{
    const id=getVideoId(e.url);const image=e.thumbnail|| (id?"https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg":"");
    return '<article class="event"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><h3>'+escapeHTML(e.title||"Iku Hoshifuri Livestream")+'</h3><p class="event-meta">'+escapeHTML(e.startAt?new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(eventDate(e)):formatTime(e.time))+(e.timezone?" · "+escapeHTML(e.timezone):"")+'</p>'+(e.description?'<p class="event-description">'+escapeHTML(e.description)+'</p>':"")+'<a class="open-link" href="'+escapeHTML(e.url)+'" target="_blank" rel="noopener noreferrer">Open YouTube Waiting Room ↗</a></div></article>';
