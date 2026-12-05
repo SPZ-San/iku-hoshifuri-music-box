@@ -1,4 +1,4 @@
-name: Update YouTube Schedule
+name: Update PRISM Talent Schedules
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-schedule:
+  update-schedules:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Fetch upcoming Iku Hoshifuri livestreams
+      - name: Fetch upcoming livestreams from all configured talents
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/update_schedule.py
@@ -34,5 +34,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/schedule.json
-          git commit -m "chore: update upcoming YouTube schedule"
+          git commit -m "chore: update PRISM talent livestream schedules"
           git push
