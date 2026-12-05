@@ -182,45 +182,136 @@ def diagnose_sample_premiere(page, data):
     if position >= 0:
         print("SAMPLE HTML context: " + page[max(0, position - 900):position + 1800])
 
+def walk_lockup_models(value):
+    if isinstance(value, dict):
+        model = value.get("lockupViewModel")
+        if isinstance(model, dict):
+            yield model
+        for child in value.values():
+            yield from walk_lockup_models(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk_lockup_models(child)
+
+
+def walk_badge_text(value):
+    if isinstance(value, dict):
+        badge = value.get("thumbnailBadgeViewModel")
+        if isinstance(badge, dict) and isinstance(badge.get("text"), str):
+            yield badge["text"]
+        for child in value.values():
+            yield from walk_badge_text(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk_badge_text(child)
+
+
+def lockup_thumbnail(model):
+    sources = (
+        model.get("contentImage", {})
+        .get("thumbnailViewModel", {})
+        .get("image", {})
+        .get("sources", [])
+    )
+    return sources[-1].get("url", "") if sources else ""
+
+
 def scan_channel_premieres(channel_id, talent, groups, now):
     page = fetch_channel_page(channel_id, talent["handle"])
-    print(f"Videos page diagnostic for {talent['name']}: sample ID present={SAMPLE_PREMIERE_ID in page}; ytInitialData present={'ytInitialData' in page}; upcomingEventData occurrences={page.count('upcomingEventData')}; videoRenderer occurrences={page.count('videoRenderer')}; consent marker={'consent.youtube.com' in page}")
     data = extract_initial_data(page)
-    print("Initial data top-level keys: " + ", ".join(data.keys()))
-    diagnose_sample_premiere(page, data)
-    found = {}
-    renderer_count = 0
+    candidates = {}
+
+    # YouTube migrated channel Videos tabs to lockupViewModel in May 2026.
+    # A scheduled card on the Videos tab carries an Upcoming/Premiere thumbnail
+    # badge; the Data API supplies its authoritative scheduledStartTime.
+    lockup_count = 0
+    for model in walk_lockup_models(data):
+        if model.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
+            continue
+        video_id = model.get("contentId", "")
+        if not isinstance(video_id, str) or len(video_id) != 11:
+            continue
+        lockup_count += 1
+        badge_text = " ".join(walk_badge_text(model)).casefold()
+        if "upcoming" not in badge_text and "premiere" not in badge_text:
+            continue
+        metadata = model.get("metadata", {}).get("lockupMetadataViewModel", {})
+        title = metadata.get("title", {}).get("content", "")
+        candidates[video_id] = {
+            "title": title,
+            "thumbnail": lockup_thumbnail(model)
+        }
+
+    # Retain compatibility with legacy YouTube renderer cards.
     for renderer in walk_video_renderers(data):
-        renderer_count += 1
         video_id = renderer.get("videoId")
+        if not video_id or not is_premiere_renderer(renderer):
+            continue
         upcoming = renderer.get("upcomingEventData") or {}
         start_epoch = upcoming.get("startTime")
-        if not video_id or not start_epoch or not is_premiere_renderer(renderer):
-            continue
         try:
             start = datetime.fromtimestamp(int(start_epoch), tz=timezone.utc)
         except (TypeError, ValueError, OverflowError):
             continue
-        if start <= now:
+        if start > now:
+            thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
+            candidates[video_id] = {
+                "title": renderer_text(renderer.get("title", {})),
+                "thumbnail": thumbnails[-1].get("url", "") if thumbnails else "",
+                "start": start
+            }
+
+    found = {}
+    candidate_ids = list(candidates)
+    for offset in range(0, len(candidate_ids), 50):
+        batch = candidate_ids[offset:offset + 50]
+        if not batch:
             continue
-        title = renderer_text(renderer.get("title", {}))
-        thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
-        thumbnail = thumbnails[-1].get("url", "") if thumbnails else ""
-        found[video_id] = {
-            "talentId": talent["id"],
-            "talentName": talent["name"],
-            "groupId": talent["groupId"],
-            "groupName": groups.get(talent["groupId"], talent["groupId"]),
-            "talentStatus": talent.get("status", "independent"),
-            "title": title or f'{talent["name"]} Premiere',
-            "startAt": start.isoformat().replace("+00:00", "Z"),
-            "url": f"https://www.youtube.com/watch?v={video_id}",
-            "thumbnail": thumbnail,
-            "description": "",
-            "eventType": "premiere",
-            "isLiveRoom": False
-        }
-    print(f"Scanned {talent['name']} Videos tab: {renderer_count} video cards, {len(found)} upcoming Premiere(s).")
+        details = api_get("videos", {
+            "part": "snippet,liveStreamingDetails",
+            "id": ",".join(batch)
+        })
+        for video in details.get("items", []):
+            video_id = video.get("id")
+            snippet = video.get("snippet", {})
+            scheduled = video.get("liveStreamingDetails", {}).get("scheduledStartTime")
+            if not scheduled or snippet.get("liveBroadcastContent") != "upcoming":
+                continue
+            try:
+                start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
+            except (TypeError, ValueError):
+                continue
+            if start <= now:
+                continue
+            card = candidates.get(video_id, {})
+            title = card.get("title") or snippet.get("title") or f'{talent["name"]} Premiere'
+            thumbnail = card.get("thumbnail", "")
+            if not thumbnail:
+                thumbs = snippet.get("thumbnails", {})
+                thumbnail = (thumbs.get("high") or thumbs.get("medium") or thumbs.get("default") or {}).get("url", "")
+            found[video_id] = {
+                "talentId": talent["id"],
+                "talentName": talent["name"],
+                "groupId": talent["groupId"],
+                "groupName": groups.get(talent["groupId"], talent["groupId"]),
+                "talentStatus": talent.get("status", "independent"),
+                "title": title,
+                "startAt": start.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+                "url": f"https://www.youtube.com/watch?v={video_id}",
+                "thumbnail": thumbnail,
+                "description": "",
+                "eventType": "premiere",
+                "isLiveRoom": False
+            }
+
+    print(
+        f'Scanned {talent["name"]} Videos tab: {lockup_count} lockup cards, '
+        f'{len(candidates)} upcoming-badge candidate(s), {len(found)} verified future Premiere(s).'
+    )
+    if SAMPLE_PREMIERE_ID in found:
+        print("SAMPLE CHECK PASSED: " + json.dumps(found[SAMPLE_PREMIERE_ID], ensure_ascii=False))
+    elif talent["id"] == "mako-sameshima":
+        print(f"SAMPLE CHECK: {SAMPLE_PREMIERE_ID} not found among verified future Premiere cards.")
     return found
 
 
