@@ -825,5 +825,36 @@
     "url": "https://www.youtube.com/watch?v=9-eoUDHHttw",
     "publishedAt": "2023-12-23",
     "status": "verified"
+  },
+  {
+    "id": "P060",
+    "songId": "S036",
+    "title": "WAH WAH World",
+    "performers": [
+      "Iku Hoshifuri",
+      "Oumiya Emma"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "_06TX6zj27I",
+    "url": "https://www.youtube.com/watch?v=_06TX6zj27I",
+    "publishedAt": "2023-12-17",
+    "status": "verified"
+  },
+  {
+    "id": "P061",
+    "songId": "S038",
+    "title": "Perfect Night",
+    "performers": [
+      "Shiki Miyoshino",
+      "Iku Hoshifuri",
+      "Lua Asuka",
+      "Nene Amano",
+      "Reina Sun"
+    ],
+    "type": "Group cover",
+    "videoId": "BkYKdLGRPzg",
+    "url": "https://www.youtube.com/watch?v=BkYKdLGRPzg",
+    "publishedAt": "2025-08-30",
+    "status": "needs_review"
   }
 ]
