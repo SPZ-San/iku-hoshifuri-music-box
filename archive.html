@@ -127,6 +127,37 @@ body{padding-bottom:118px}
   line-height:1;
   vertical-align:middle;
 }
+
+/* Consistent spacing and thumbnail alignment across catalog cards */
+.song-card{
+  box-sizing:border-box;
+  min-height:236px;
+  padding:20px;
+  display:flex;
+  align-items:center;
+}
+.song-card-layout{
+  width:100%;
+  min-height:194px;
+  align-items:center;
+}
+.song-thumbnail,
+.song-thumbnail-placeholder{
+  box-sizing:border-box;
+  margin:10px 4px 10px 0;
+  width:calc(100% - 4px);
+  align-self:center;
+}
+@media(max-width:520px){
+  .song-card{min-height:190px;padding:14px}
+  .song-card-layout{min-height:160px}
+  .song-thumbnail,.song-thumbnail-placeholder{margin:8px 3px 8px 0;width:calc(100% - 3px)}
+}
+@media(max-width:360px){
+  .song-card{min-height:176px;padding:12px}
+  .song-card-layout{min-height:146px}
+}
+
 </style>
 </head>
 <body>
