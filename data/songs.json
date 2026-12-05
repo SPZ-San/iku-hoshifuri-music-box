@@ -23,7 +23,9 @@
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
-    "status": "needs_review"
+    "status": "needs_review",
+    "publishedAt": "2023-10-30",
+    "originalArtist": "Lost"
   },
   {
     "id": "S004",
@@ -133,7 +135,8 @@
     "category": "cover",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
-    "status": "needs_review"
+    "status": "needs_review",
+    "originalArtist": "Yasuha"
   },
   {
     "id": "S015",
@@ -141,7 +144,20 @@
     "category": "cover",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
-    "status": "needs_review"
+    "status": "needs_review",
+    "originalArtist": "Sugar Brave",
+    "publishedAt": "2024-03-08",
+    "performers": [
+      "Kaya Nishikino",
+      "Ran Tsukiha",
+      "Yuno Hanaki",
+      "Isla Coleman",
+      "Iku Hoshifuri",
+      "Ami Amami",
+      "Raki Kazuki",
+      "Miuna Usako",
+      "Kou Mariya"
+    ]
   },
   {
     "id": "S016",
@@ -283,7 +299,13 @@
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
-    "status": "needs_review"
+    "status": "needs_review",
+    "originalArtist": "Jason Mraz and Colbie Caillat",
+    "publishedAt": "2022-11-27",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori"
+    ]
   },
   {
     "id": "S030",
@@ -771,5 +793,55 @@
     "status": "needs_review",
     "publishedAt": "2025-04-18",
     "originalArtist": "AIKA"
+  },
+  {
+    "id": "S072",
+    "title": "Boku wa Izonshou (僕は依存症)",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review",
+    "publishedAt": "2023-10-14",
+    "originalArtist": "MikitoP & Eshikara"
+  },
+  {
+    "id": "S073",
+    "title": "High School Musical - We're All In This Together",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review",
+    "publishedAt": "2023-05-29",
+    "originalArtist": "High School Musical cast"
+  },
+  {
+    "id": "S074",
+    "title": "Comedy (喜劇)",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review",
+    "publishedAt": "2023-03-23",
+    "originalArtist": "Gen Hoshino"
+  },
+  {
+    "id": "S075",
+    "title": "Kaiketsu Mystery (解決ミステリー)",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review",
+    "publishedAt": "2025-02-09",
+    "originalArtist": "IDOLiSH7"
+  },
+  {
+    "id": "S076",
+    "title": "Wareta Ringo (割れたリンゴ)",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review",
+    "publishedAt": "2022-08-20",
+    "originalArtist": "Risa Taneda"
   }
 ]
