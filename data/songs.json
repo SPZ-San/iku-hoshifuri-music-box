@@ -227,7 +227,8 @@
     "category": "cover",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [
-      "yCTTd6TeujQ"
+      "yCTTd6TeujQ",
+      "ifypIfsiNnQ"
     ],
     "status": "verified"
   },
@@ -843,8 +844,10 @@
     "title": "Kaiketsu Mystery (解決ミステリー)",
     "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "PEe7ycl83Pc"
+    ],
+    "status": "verified",
     "publishedAt": "2025-02-09",
     "originalArtist": "IDOLiSH7"
   },
@@ -853,8 +856,10 @@
     "title": "Wareta Ringo (割れたリンゴ)",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "2DFE7q1KOGo"
+    ],
+    "status": "verified",
     "publishedAt": "2022-08-20",
     "originalArtist": "Risa Taneda"
   },
@@ -863,8 +868,10 @@
     "title": "Tanabata-sama (たなばたさま)",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "bj9-qj7GASs"
+    ],
+    "status": "verified",
     "publishedAt": "2022-07-07",
     "originalArtist": "Japanese folk song"
   },
