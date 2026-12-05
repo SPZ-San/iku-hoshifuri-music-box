@@ -382,7 +382,10 @@ body{padding-bottom:118px}
             if (window.pendingVideo) {
               const id = window.pendingVideo;
               window.pendingVideo = null;
-              playVideo(id, document.getElementById("nowPlayingTitle").textContent);
+              document.getElementById("youtubePlayer").classList.add("active");
+              ytPlayer.cueVideoById(id);
+              document.getElementById("togglePlayback").textContent = "▶";
+              updatePlayerStatus("Ready — press Play");
             }
           },
           onStateChange: function(event) {
@@ -422,7 +425,9 @@ body{padding-bottom:118px}
       if (state === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
       else ytPlayer.playVideo();
     });
-    document.getElementById("previousTrack").addEventListener("click", () => playQueueTrack(currentTrackIndex - 1));
+    document.getElementById("previousTrack").addEventListener("click", () => {
+      playQueueTrack(currentTrackIndex < 0 ? 0 : currentTrackIndex - 1);
+    });
     document.getElementById("nextTrack").addEventListener("click", () => playQueueTrack(currentTrackIndex + 1));
     document.getElementById("volumeControl").addEventListener("input", event => {
       if (playerReady) ytPlayer.setVolume(Number(event.target.value));
