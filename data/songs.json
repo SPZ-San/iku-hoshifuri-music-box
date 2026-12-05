@@ -1,9 +1,7 @@
-
 [
   {
     "id": "S001",
     "title": "Teleport",
-    "artist": "CircusP feat. Hoshifuri Iku",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
@@ -11,8 +9,7 @@
   },
   {
     "id": "S002",
-    "title": "Mad Scientist",
-    "artist": "Hoshifuri Iku",
+    "title": "I'll tell you fall asleep",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
@@ -20,8 +17,7 @@
   },
   {
     "id": "S003",
-    "title": "blue green",
-    "artist": "Hoshifuri Iku",
+    "title": "PRISM no youni (2.0 version)",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
@@ -29,8 +25,7 @@
   },
   {
     "id": "S004",
-    "title": "Artificial",
-    "artist": "Hoshifuri Iku",
+    "title": "Mad Scientist",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
@@ -38,8 +33,7 @@
   },
   {
     "id": "S005",
-    "title": "Happy to Call You Mine (The Ikumin Song)",
-    "artist": "Hoshifuri Iku",
+    "title": "blue green",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
@@ -47,8 +41,7 @@
   },
   {
     "id": "S006",
-    "title": "Your Princess",
-    "artist": "Hoshifuri Iku",
+    "title": "PRISM no Youni",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
@@ -56,8 +49,7 @@
   },
   {
     "id": "S007",
-    "title": "Cloudscapes",
-    "artist": "Hoshifuri Iku",
+    "title": "Artificial",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
@@ -65,9 +57,288 @@
   },
   {
     "id": "S008",
-    "title": "Isshoni (Remix)",
-    "artist": "KODOMOi Music feat. Hoshifuri Iku",
+    "title": "Happy to Call You Mine (The Ikumin Song)",
     "category": "original",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S009",
+    "title": "Your Princess",
+    "category": "original",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S010",
+    "title": "Cloudscapes",
+    "category": "original",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S011",
+    "title": "Isshoni (Remix)",
+    "category": "original_remix",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S012",
+    "title": "One Room All That Jazz",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S013",
+    "title": "Dr. Stone ED – Suki ni Shinayo",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S014",
+    "title": "Fly-Day China Town",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S015",
+    "title": "Kimi ga Iru",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S016",
+    "title": "Scientist",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S017",
+    "title": "SUN",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S018",
+    "title": "It's the Most Wonderful Time of the Year",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S019",
+    "title": "Next Color Planet",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S020",
+    "title": "Good Morning [New] World!",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S021",
+    "title": "Sunday Morning",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S022",
+    "title": "Say It",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S023",
+    "title": "Muddy Cloud",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S024",
+    "title": "MIRA",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S025",
+    "title": "Phantom of the Opera",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S026",
+    "title": "Rewrite",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S027",
+    "title": "Where Shall We Go?",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S028",
+    "title": "Love me do!!",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S029",
+    "title": "Lucky",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S030",
+    "title": "Magnet",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S031",
+    "title": "Kapp'n Song",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S032",
+    "title": "KANPAI FUNK",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S033",
+    "title": "Ride On Time",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S034",
+    "title": "Chocolate Disco",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S035",
+    "title": "Spring of Life",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S036",
+    "title": "WAH WAH World",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S037",
+    "title": "Mr. Music!",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S038",
+    "title": "Perfect Night",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S039",
+    "title": "Idol",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S040",
+    "title": "Nippon Egao Hyakkei",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S041",
+    "title": "Dear",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S042",
+    "title": "Snow Halation",
+    "category": "group_collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review"
+  },
+  {
+    "id": "S043",
+    "title": "BAD End Night",
+    "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
     "videoIds": [],
     "status": "needs_review"
