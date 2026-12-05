@@ -878,7 +878,7 @@
     "performers": [
       "Iku Hoshifuri"
     ],
-    "type": "Featured vocal / original track",
+    "type": "Featured vocal on AIKA original track",
     "videoId": null,
     "url": null,
     "publishedAt": "2025-04-18",
@@ -887,7 +887,7 @@
   {
     "id": "P064",
     "songId": "S072",
-    "title": "Boku wa Izonshou (僕は依存症)",
+    "title": "僕は依存症 (I am Addicted) / by MikitoP & Eshikara〖Iku Hoshifuri & Non Anon Cover〗",
     "performers": [
       "Iku Hoshifuri",
       "Non Anon"
@@ -901,7 +901,7 @@
   {
     "id": "P065",
     "songId": "S073",
-    "title": "High School Musical - We're All In This Together",
+    "title": "High School Musical - We're All In This Together〖Iku Hoshifuri x Non Anon Cover〗",
     "performers": [
       "Iku Hoshifuri",
       "Non Anon"
@@ -919,7 +919,7 @@
     "performers": [
       "Iku Hoshifuri",
       "Aoi Tokimori",
-      "Meno Ibuki"
+      "Ibuki Meno"
     ],
     "type": "Group cover",
     "videoId": null,
@@ -933,10 +933,9 @@
     "title": "Kaiketsu Mystery (解決ミステリー)",
     "performers": [
       "Iku Hoshifuri",
-      "Aoi Tokimori",
-      "Meno Ibuki"
+      "Ibuki Meno"
     ],
-    "type": "Group cover",
+    "type": "Collaboration cover",
     "videoId": null,
     "url": null,
     "publishedAt": "2025-02-09",
@@ -1036,7 +1035,7 @@
     "type": "Group cover",
     "videoId": "3I-E7LcHaSw",
     "url": "https://www.youtube.com/watch?v=3I-E7LcHaSw",
-    "publishedAt": "2021-05-27",
+    "publishedAt": "2021-05-28",
     "status": "verified"
   },
   {
