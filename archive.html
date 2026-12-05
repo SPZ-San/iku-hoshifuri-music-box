@@ -185,7 +185,10 @@
               return label || escapeHTML(performance.title || performance.id);
             }).join("<br>") +
             '</div>'
-          : "";
+          : (entry.performers && entry.performers.length
+            ? '<div class="performance-note"><strong>Performers:</strong> ' +
+              entry.performers.map(escapeHTML).join(", ") + '</div>'
+            : "");
         return '<article class="song-card">' +
           '<div class="song-top"><h3>' + escapeHTML(entry.title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
           '<p class="song-meta">' + escapeHTML(categoryLabel(entry.category || "misc")) +
