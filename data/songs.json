@@ -862,5 +862,17 @@
     "videoIds": [],
     "status": "needs_review",
     "originalArtist": "Yorushika"
+  },
+  {
+    "id": "S079",
+    "title": "zerogram (ぜろぐらむ)",
+    "category": "cover",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [
+      "qaYIf07ZlrU"
+    ],
+    "status": "verified",
+    "publishedAt": "2023-08-14",
+    "originalArtist": "MikitoP"
   }
 ]
