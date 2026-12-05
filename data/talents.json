@@ -1,0 +1,161 @@
+{
+  "groups": [
+    {
+      "id": "cosmia",
+      "name": "COSMIA",
+      "generation": "Generation 1"
+    },
+    {
+      "id": "equilibria",
+      "name": "EQUILIBRIA",
+      "generation": "Generation 2"
+    },
+    {
+      "id": "requiem",
+      "name": "REQUIEM",
+      "generation": "Generation 3"
+    },
+    {
+      "id": "everafter",
+      "name": "EverAfter",
+      "generation": "Generation 4"
+    },
+    {
+      "id": "forecast",
+      "name": "PRISM Forecast",
+      "generation": "Generation 5"
+    },
+    {
+      "id": "polaris",
+      "name": "PRISM Polaris",
+      "generation": "Generation 6"
+    },
+    {
+      "id": "cerulea",
+      "name": "PRISM Cerulea",
+      "generation": "Generation 7"
+    }
+  ],
+  "talents": [
+    {
+      "id": "iku-hoshifuri",
+      "name": "Iku Hoshifuri",
+      "groupId": "cosmia",
+      "handle": "IkuHoshifuri",
+      "channelId": "UC2hWFlqMew61Jy6A8zu5HzQ"
+    },
+    {
+      "id": "aoi-tokimori",
+      "name": "Aoi Tokimori",
+      "groupId": "cosmia",
+      "handle": "AoiTokimori",
+      "channelId": "UCRWF6QSuklmwY3UJHyVTQ1w"
+    },
+    {
+      "id": "meno-ibuki",
+      "name": "Meno Ibuki",
+      "groupId": "cosmia",
+      "handle": "MenoIbuki",
+      "channelId": "UCZfQRuwSLty74QAj55BaKlA"
+    },
+    {
+      "id": "rita-kamishiro",
+      "name": "Rita Kamishiro",
+      "groupId": "equilibria",
+      "handle": "RitaKamishiro",
+      "channelId": "UCBJFsaCvgBa1a9BnEaxu97Q"
+    },
+    {
+      "id": "luto-araka",
+      "name": "Luto Araka",
+      "groupId": "equilibria",
+      "handle": "LutoAraka",
+      "channelId": "UCnYhIk9aGEx_bIgheVjs53w"
+    },
+    {
+      "id": "shiki-miyoshino",
+      "name": "Shiki Miyoshino",
+      "groupId": "requiem",
+      "handle": "ShikiMiyoshino",
+      "channelId": "UCswvd6_YWmd6riRk-8oT-sA"
+    },
+    {
+      "id": "nia-suzune",
+      "name": "Nia Suzune",
+      "groupId": "requiem",
+      "handle": "NiaSuzune",
+      "channelId": "UCw1KNjVqfrJSfcFd6zlcSzA"
+    },
+    {
+      "id": "pina-pengin",
+      "name": "Pina Pengin",
+      "groupId": "requiem",
+      "handle": "PinaPengin",
+      "channelId": "UCpeRj9-GaLGNUoKdI5I7vZA"
+    },
+    {
+      "id": "yura-rikudou",
+      "name": "Yura Rikudou",
+      "groupId": "requiem",
+      "handle": "YuraRikudou",
+      "channelId": "UC0ZTVxCHkZanT5dnP2FZD4Q"
+    },
+    {
+      "id": "naki-kamizuki",
+      "name": "Naki Kamizuki",
+      "groupId": "everafter",
+      "handle": "NakiKamizuki",
+      "channelId": "UCgM1sly6rnxqWe8GLbceEag"
+    },
+    {
+      "id": "sara-nagare",
+      "name": "Sara Nagare",
+      "groupId": "everafter",
+      "handle": "SaraNagare"
+    },
+    {
+      "id": "non-anon",
+      "name": "Non Anon",
+      "groupId": "everafter",
+      "handle": "NonAnon"
+    },
+    {
+      "id": "ami-amami",
+      "name": "Ami Amami",
+      "groupId": "forecast",
+      "handle": "AmiAmami"
+    },
+    {
+      "id": "kou-tsubame",
+      "name": "Kou Tsubame",
+      "groupId": "forecast",
+      "handle": "KouTsubame"
+    },
+    {
+      "id": "jun-akane",
+      "name": "Jun Akane",
+      "groupId": "polaris",
+      "handle": "AkaneJun",
+      "channelId": "UCuTNHY_b7EvqhRO7COboxsQ"
+    },
+    {
+      "id": "mako-sameshima",
+      "name": "Mako Sameshima",
+      "groupId": "cerulea",
+      "handle": "MakoSameshima"
+    },
+    {
+      "id": "nana-asteria",
+      "name": "Nana Asteria",
+      "groupId": "cerulea",
+      "handle": "NanaAsteria"
+    },
+    {
+      "id": "oumiya-emma",
+      "name": "Oumiya Emma",
+      "groupId": "cerulea",
+      "handle": "oumiyaemma",
+      "channelId": "UCDdmoA79bfI8DHDnE_Yy2dg"
+    }
+  ]
+}
