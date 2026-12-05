@@ -100,10 +100,55 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15);colo
 }
 @media(prefers-reduced-motion:reduce){.archive-button{transition:none}}
 
+
+/* Cosmic atmosphere: lightweight animated depth layer */
+body{isolation:isolate}
+.cosmic-atmosphere{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  opacity:.9;contain:strict;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%,rgba(255,255,255,.9) 98%,transparent 100%),
+    radial-gradient(1px 1px at 68% 14%,rgba(246,197,226,.9) 98%,transparent 100%),
+    radial-gradient(2px 2px at 86% 72%,rgba(217,194,243,.8) 98%,transparent 100%),
+    radial-gradient(1px 1px at 38% 88%,rgba(255,255,255,.8) 98%,transparent 100%);
+  background-size:310px 280px,390px 340px,460px 420px,350px 390px;
+  animation:cosmic-stars-drift 95s linear infinite;
+}
+.cosmic-atmosphere::before,.cosmic-atmosphere::after{
+  content:"";position:absolute;display:block;pointer-events:none;border-radius:50%;
+  transform-style:preserve-3d;will-change:transform;
+}
+.cosmic-atmosphere::before{
+  width:min(62vw,720px);aspect-ratio:1;right:-22vw;top:8%;
+  border:1px solid rgba(193,158,245,.13);
+  box-shadow:0 0 0 28px rgba(193,158,245,.018),0 0 0 74px rgba(193,158,245,.014),inset 0 0 80px rgba(158,104,211,.08);
+  background:radial-gradient(circle at 35% 32%,rgba(223,188,255,.11),rgba(116,66,163,.035) 42%,transparent 68%);
+  animation:cosmic-orbit-drift 42s ease-in-out infinite alternate;
+}
+.cosmic-atmosphere::after{
+  width:min(34vw,390px);aspect-ratio:1;left:-13vw;bottom:-8%;
+  border:1px solid rgba(241,139,200,.13);
+  box-shadow:0 0 0 18px rgba(241,139,200,.018),0 0 52px rgba(177,111,221,.1),inset -18px -18px 55px rgba(241,139,200,.08);
+  background:radial-gradient(circle at 32% 28%,rgba(255,225,250,.17),rgba(153,91,189,.12) 35%,rgba(50,27,79,.04) 68%,transparent 72%);
+  animation:cosmic-planet-float 28s ease-in-out infinite alternate;
+}
+header,main,footer,.container{position:relative;z-index:1}
+@keyframes cosmic-stars-drift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:310px 280px,-390px 340px,460px -420px,-350px 390px}}
+@keyframes cosmic-orbit-drift{from{transform:translate3d(0,-12px,0) rotate(-8deg) scale(.98)}to{transform:translate3d(-24px,20px,0) rotate(9deg) scale(1.035)}}
+@keyframes cosmic-planet-float{from{transform:translate3d(0,12px,0) rotate(-12deg) scale(.96)}to{transform:translate3d(24px,-18px,0) rotate(13deg) scale(1.04)}}
+@media(max-width:700px){
+  .cosmic-atmosphere::before{width:92vw;right:-48vw;top:16%;opacity:.7}
+  .cosmic-atmosphere::after{width:58vw;left:-31vw;bottom:2%;opacity:.65}
+}
+@media(prefers-reduced-motion:reduce){
+  .cosmic-atmosphere,.cosmic-atmosphere::before,.cosmic-atmosphere::after{animation:none!important}
+}
+
 </style>
 </head>
 
 <body>
+  <div class="cosmic-atmosphere" aria-hidden="true"></div>
   <header>
     <a class="logo" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="img"><path d="M50 4 L62 35 L96 50 L62 65 L50 96 L38 65 L4 50 L38 35 Z" fill="#dcecff" stroke="#829bc9" stroke-width="5" stroke-linejoin="round"/><path d="M50 17 L58 41 L83 50 L58 59 L50 83 L42 59 L17 50 L42 41 Z" fill="#f8f5ff" stroke="#9db5dc" stroke-width="3"/><path d="M34 40 L45 43 L45 55 L34 58 Z" fill="#67d9ed"/><path d="M55 43 L67 40 L67 58 L55 55 Z" fill="#7ce6bd"/><path d="M50 54 L60 65 L50 77 L40 65 Z" fill="#f18bc8" stroke="#fff0ff" stroke-width="2"/></svg></span><span class="brand-copy">IKU MUSIC BOX</span></a>
 
