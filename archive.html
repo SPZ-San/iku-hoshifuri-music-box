@@ -45,7 +45,7 @@
     .song-id { color:#9189ad; font-size:11px; white-space:nowrap; }
     .song-meta { color:#bcb5d2; font-size:12px; margin-top:9px; line-height:1.6; }
     .status { display:inline-block; margin-top:13px; padding:5px 9px; border:1px solid #ffffff20; border-radius:20px; color:#c9c0df; font-size:10px; }
-    .performance-note { margin-top:11px; padding-top:10px; border-top:1px solid #ffffff16; color:#d7ccef; font-size:12px; line-height:1.6; }
+    .performance-note { margin-top:11px; padding-top:10px; border-top:1px solid #ffffff16; color:#d7ccef; font-size:12px; line-height:1.6; }\n    .video-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }\n    .video-link { display:inline-block; padding:7px 11px; border:1px solid #bba8ed66; border-radius:18px; color:#eee7ff; background:#a58bd522; text-decoration:none; font-size:11px; }\n    .video-link:hover { background:#a58bd555; border-color:#d2c2ff; }\n    .status.verified { border-color:#77c9a866; color:#a9e6c8; }\n    .status.review { border-color:#e4bd7880; color:#f0d29a; }
     .empty-state { display:none; text-align:center; padding:55px 20px; border:1px solid #ffffff18; border-radius:16px; background:#ffffff08; color:#aaa4c4; line-height:1.7; }
     footer { text-align:center; padding:25px; color:#8985a8; font-size:12px; border-top:1px solid #ffffff18; }
     @media(max-width:700px) { .song-grid { grid-template-columns:1fr; } }
@@ -77,7 +77,7 @@
 
     <section class="player-panel" aria-label="YouTube playlist player">
       <h2>Listen to the Collection</h2>
-      <p>Play the curated Covers &amp; Originals YouTube playlist here. Individual song playback will be enabled as each video is matched to its catalog entry.</p>
+      <p>Play the curated Covers &amp; Originals YouTube playlist here, or open verified individual videos from their catalog cards below.</p>
       <button class="primary-button" id="loadPlaylistButton" type="button">Load YouTube Playlist ✦</button>
       <div class="player-frame" id="playerFrame">
         <iframe id="youtubePlaylist" title="Iku Hoshifuri Covers and Originals playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -151,22 +151,42 @@
     function render() {
       const query = searchInput.value.trim().toLowerCase();
       const filtered = entries.filter(entry => {
-        const searchable = [entry.title, entry.id, categoryLabel(entry.category), entry.type].join(" ").toLowerCase();
+        const searchable = [entry.title, entry.id, categoryLabel(entry.category), entry.type,
+          ...(entry.performers || [])].join(" ").toLowerCase();
         return matchesCategory(entry) && searchable.includes(query);
       });
 
       songGrid.innerHTML = filtered.map(entry => {
         const related = entry.performances || [];
+        const videoIds = [...new Set([
+          ...(entry.videoIds || []),
+          ...related.map(performance => performance.videoId).filter(Boolean)
+        ])];
+        const videoLinks = videoIds.length
+          ? '<div class="video-links">' + videoIds.map((videoId, index) =>
+              '<a class="video-link" href="https://www.youtube.com/watch?v=' +
+              encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">Watch video' +
+              (videoIds.length > 1 ? ' ' + (index + 1) : '') + ' ↗</a>'
+            ).join("") + '</div>'
+          : "";
+        const verified = entry.status === "verified" && videoIds.length > 0;
+        const statusText = verified ? "Video verified" :
+          (videoIds.length ? "Video needs review" : "Video link not recorded");
         const performanceHTML = related.length
-          ? '<div class="performance-note"><strong>Performance record:</strong> ' +
-            related.map(p => escapeHTML(p.type) + " — " + escapeHTML((p.performers || []).join(", "))).join("<br>") +
-            '<br>Individual video link pending verification.</div>'
+          ? '<div class="performance-note"><strong>Performance:</strong> ' +
+            related.map(performance => {
+              const people = (performance.performers || []).join(", ");
+              const label = [performance.type, people].filter(Boolean).map(escapeHTML).join(" — ");
+              return label || escapeHTML(performance.title || performance.id);
+            }).join("<br>") +
+            '</div>'
           : "";
         return '<article class="song-card">' +
           '<div class="song-top"><h3>' + escapeHTML(entry.title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
           '<p class="song-meta">' + escapeHTML(categoryLabel(entry.category || "misc")) +
           (entry.type ? " · " + escapeHTML(entry.type) : "") + '</p>' +
-          '<span class="status">Video link pending</span>' + performanceHTML +
+          '<span class="status ' + (verified ? 'verified' : 'review') + '">' + statusText + '</span>' +
+          videoLinks + performanceHTML +
           '</article>';
       }).join("");
 
