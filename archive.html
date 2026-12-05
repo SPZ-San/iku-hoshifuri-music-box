@@ -623,7 +623,10 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
         entries = [
           ...songs.map(song => ({ ...song, performances: performanceMap[song.id] || [] })),
           ...miscellaneous.map(item => ({ ...item, category: "misc" }))
-        ];
+        ].sort((a, b) => (a.title || "").localeCompare(b.title || "", "en", {
+          sensitivity: "base",
+          numeric: true
+        }));
         const queuedVideoIds = new Set();
         playQueue = entries.flatMap(entry => {
           if (entry.status !== "verified") return [];
