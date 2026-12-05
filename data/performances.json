@@ -727,5 +727,103 @@
     "url": "https://www.youtube.com/watch?v=Ye1phMQXPpQ",
     "publishedAt": "2023-04-01",
     "status": "verified"
+  },
+  {
+    "id": "P054",
+    "songId": "S042",
+    "title": "Snow Halation",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Meno Ibuki",
+      "Rita Kamishiro",
+      "Luto Araka",
+      "Shiki Miyoshino",
+      "Nia Suzune",
+      "Pina Pengin",
+      "Yura Rikudou"
+    ],
+    "type": "Group cover",
+    "videoId": "O632JhrCwVg",
+    "url": "https://www.youtube.com/watch?v=O632JhrCwVg",
+    "publishedAt": "2021-12-18",
+    "status": "verified"
+  },
+  {
+    "id": "P055",
+    "songId": "S043",
+    "title": "BAD∞END∞NIGHT",
+    "performers": [
+      "Rita Kamishiro",
+      "Luto Araka",
+      "Nia Suzune",
+      "Shiki Miyoshino",
+      "Pina Pengin",
+      "Yura Rikudou",
+      "Iku Hoshifuri",
+      "Meno Ibuki",
+      "Aoi Tokimori"
+    ],
+    "type": "Group cover",
+    "videoId": "jtXnLpTTdJU",
+    "url": "https://www.youtube.com/watch?v=jtXnLpTTdJU",
+    "publishedAt": "2021-10-23",
+    "status": "verified"
+  },
+  {
+    "id": "P056",
+    "songId": "S066",
+    "title": "Be the light",
+    "performers": [
+      "PRISM Project Generations 1–4"
+    ],
+    "type": "Original anthem",
+    "videoId": "G1w9aEfTAbo",
+    "url": "https://www.youtube.com/watch?v=G1w9aEfTAbo",
+    "publishedAt": "2023-07-04",
+    "status": "verified"
+  },
+  {
+    "id": "P057",
+    "songId": "S067",
+    "title": "Re-raise",
+    "performers": [
+      "Rita Kamishiro",
+      "Iku Hoshifuri"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "MAZRlybkmIw",
+    "url": "https://www.youtube.com/watch?v=MAZRlybkmIw",
+    "publishedAt": "2022-02-13",
+    "status": "verified"
+  },
+  {
+    "id": "P058",
+    "songId": "S068",
+    "title": "flos",
+    "performers": [
+      "Miori Celesta",
+      "Iku Hoshifuri"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "btHPntXtBt0",
+    "url": "https://www.youtube.com/watch?v=btHPntXtBt0",
+    "publishedAt": "2022-03-18",
+    "status": "verified"
+  },
+  {
+    "id": "P059",
+    "songId": "S069",
+    "title": "Have Yourself a Merry Lo-fi Christmas",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Meno Ibuki"
+    ],
+    "type": "Group cover",
+    "videoId": "9-eoUDHHttw",
+    "url": "https://www.youtube.com/watch?v=9-eoUDHHttw",
+    "publishedAt": "2023-12-23",
+    "status": "verified"
   }
 ]
