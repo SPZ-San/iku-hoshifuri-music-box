@@ -348,30 +348,37 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
 }
 
 
-/* Dedicated cosmic vinyl turntable */
-.turntable-panel{position:relative;overflow:hidden}
-.turntable-panel h2{font-family:Georgia,serif;font-size:25px;font-weight:normal}
-.turntable-panel>p{color:#c9bad9;font-size:13px;line-height:1.7;margin:9px 0 16px}
-.vinyl-deck{position:relative;width:100%;height:135px;overflow:hidden;border:1px solid rgba(217,194,243,.22);border-radius:14px;background:radial-gradient(ellipse at 30% 48%,rgba(150,105,205,.25),transparent 48%),linear-gradient(135deg,#171126,#302044 58%,#21142f);box-shadow:inset 0 1px 0 #ffffff0d,0 12px 28px #05030e40}
-.vinyl-deck::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.65;background:radial-gradient(1px 1px at 16% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 76% 68%,#eacafa 98%,transparent),radial-gradient(1px 1px at 54% 15%,#fff 98%,transparent)}
-.vinyl-platter{position:absolute;left:calc(50% - 145px);top:12px;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#4b3b60 0 66%,#17121f 67% 72%,#6d5b80 73% 75%,#17121f 76%);box-shadow:0 5px 18px #080510aa,0 0 0 5px #bda4d51c}
+/* Dedicated cosmic vinyl turntable — refined panel */
+.turntable-panel{display:block;padding:clamp(18px,2.5vw,26px);margin-top:22px}
+.turntable-panel::before{width:220px;height:220px;right:8%;opacity:.7}
+.turntable-panel::after{width:150px;height:150px;right:11%;opacity:.7}
+.turntable-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}
+.turntable-heading-copy{display:flex;align-items:baseline;gap:12px;min-width:0;flex-wrap:wrap}
+.turntable-kicker{color:#f2b9dc;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.turntable-heading h2{font-family:Georgia,serif;font-size:clamp(19px,2.4vw,24px);font-weight:normal;color:#fbf8ff}
+.turntable-chip{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:6px 10px;border:1px solid rgba(202,174,255,.24);border-radius:30px;background:rgba(17,12,30,.36);color:#d9c8e9;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.turntable-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#9b83b5}
+.vinyl-deck{position:relative;width:100%;height:132px;overflow:hidden;border:1px solid rgba(217,194,243,.22);border-radius:15px;background:radial-gradient(ellipse at 24% 50%,rgba(150,105,205,.27),transparent 37%),radial-gradient(ellipse at 82% 10%,rgba(241,139,200,.12),transparent 42%),linear-gradient(105deg,#171126,#302044 58%,#21142f);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 25px rgba(5,3,14,.24)}
+.vinyl-deck::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.62;background:radial-gradient(1px 1px at 12% 20%,#fff 98%,transparent),radial-gradient(1px 1px at 37% 78%,#eacafa 98%,transparent),radial-gradient(1px 1px at 82% 26%,#fff 98%,transparent),linear-gradient(90deg,transparent 0 48%,rgba(217,194,243,.05) 70%,transparent)}
+.vinyl-platter{position:absolute;left:clamp(22px,8%,90px);top:11px;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#4b3b60 0 66%,#17121f 67% 72%,#6d5b80 73% 75%,#17121f 76%);box-shadow:0 5px 18px #080510aa,0 0 0 5px #bda4d51c,0 0 28px rgba(183,139,232,.12)}
 .vinyl-record{position:relative;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at center,#e8d9f4 0 3px,#5a4770 3.5px 8px,#201b2a 8.5px 10px,transparent 10.5px),repeating-radial-gradient(circle at center,#292431 0 2px,#51465c 2.5px 3px,#211d29 3.5px 5px);border:1px solid #88749b;box-shadow:inset 0 0 18px #05030a,0 0 12px #05030a88}
 .vinyl-record::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8d9f0,#bb7fc4 35%,#633d78 72%,#21152e);border:2px solid #e2b5e7aa;box-shadow:0 0 10px #e9a9e755}
 .vinyl-record::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#f8eafa;transform:translate(-50%,-50%);z-index:2}
 .vinyl-deck.is-playing .vinyl-record{animation:vinyl-spin 2.4s linear infinite}
 @keyframes vinyl-spin{to{transform:rotate(360deg)}}
-.tonearm-pivot{position:absolute;left:calc(50% + 45px);top:19px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4e8fa,#987ba9 55%,#30213e 70%);border:1px solid #e5c9f0;box-shadow:0 0 9px #d9c2f355;z-index:3}
-.tonearm{position:absolute;left:calc(50% + 52px);top:25px;width:100px;height:5px;border-radius:8px;background:linear-gradient(90deg,#e7d9ee,#a99ab8 55%,#f6d8f0);transform-origin:4px 50%;transform:rotate(120deg);transition:transform .55s cubic-bezier(.2,.75,.25,1);box-shadow:0 1px 4px #090512aa;z-index:4}
+.tonearm-pivot{position:absolute;left:calc(clamp(22px,8%,90px) + 98px);top:17px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4e8fa,#987ba9 55%,#30213e 70%);border:1px solid #e5c9f0;box-shadow:0 0 9px #d9c2f355;z-index:3}
+.tonearm{position:absolute;left:calc(clamp(22px,8%,90px) + 105px);top:24px;width:91px;height:5px;border-radius:8px;background:linear-gradient(90deg,#e7d9ee,#a99ab8 55%,#f6d8f0);transform-origin:4px 50%;transform:rotate(120deg);transition:transform .55s cubic-bezier(.2,.75,.25,1);box-shadow:0 1px 4px #090512aa;z-index:4}
 .tonearm::after{content:"";position:absolute;right:-2px;top:-4px;width:11px;height:14px;border-radius:2px 2px 4px 4px;background:linear-gradient(90deg,#d7c5e2,#735a87);border:1px solid #f1d9f2;transform:rotate(-12deg)}
 .tonearm::before{content:"";position:absolute;right:1px;bottom:-7px;width:2px;height:8px;background:#f3c6e6;transform:rotate(12deg)}
 .vinyl-deck.is-playing .tonearm{transform:rotate(145deg)}
-.vinyl-caption{position:absolute;left:calc(50% + 82px);right:24px;bottom:22px;color:#d9c8e9;font-size:10px;letter-spacing:2px;text-transform:uppercase;line-height:1.8}
-.vinyl-caption strong{display:block;color:#f5d9f0;font-size:13px;letter-spacing:1.5px;margin-bottom:5px}
-.vinyl-state{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:#cdb9df;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.vinyl-state::before{content:"";width:7px;height:7px;border-radius:50%;background:#9b83b5}
-.vinyl-deck.is-playing+.vinyl-state::before{background:#f18bc8;box-shadow:0 0 8px #f18bc8}
-@media(max-width:700px){.vinyl-deck{height:135px}.vinyl-platter{left:calc(50% - 132px);top:12px;width:110px;height:110px}.vinyl-record{width:100px;height:100px}.vinyl-record::before{inset:30px}.tonearm-pivot{left:calc(50% + 40px);top:18px}.tonearm{left:calc(50% + 47px);top:24px;width:90px}.vinyl-caption{left:calc(50% + 72px);right:8px;bottom:18px;font-size:7px;letter-spacing:.7px}.vinyl-caption strong{font-size:10px}}
-@media(max-width:430px){.vinyl-deck{height:135px}.vinyl-platter{left:12px;top:12px;width:110px;height:110px}.vinyl-record{width:100px;height:100px}.vinyl-record::before{inset:30px}.tonearm-pivot{left:115px;top:18px}.tonearm{left:122px;top:24px;width:85px}.vinyl-caption{left:218px;right:6px;bottom:17px;font-size:6px;letter-spacing:.3px}.vinyl-caption strong{font-size:9px;letter-spacing:.3px}}
+.vinyl-caption{position:absolute;left:clamp(245px,43%,430px);right:22px;top:50%;transform:translateY(-50%);color:#cdbddd;font-size:9px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+.vinyl-caption strong{display:block;color:#fff0fa;font-family:Georgia,serif;font-size:clamp(15px,2vw,19px);font-weight:normal;letter-spacing:.02em;text-transform:none;margin-bottom:4px}
+.vinyl-caption span{display:block;color:#bba8d0;font-size:8px;letter-spacing:.14em}
+.vinyl-state{position:absolute;right:clamp(38px,4vw,58px);bottom:clamp(29px,3vw,38px);display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid rgba(202,174,255,.2);border-radius:30px;background:rgba(16,11,28,.48);color:#d9c8e9;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.vinyl-state::before{content:"";width:6px;height:6px;border-radius:50%;background:#9b83b5}
+.vinyl-deck.is-playing~.vinyl-state::before{background:#f18bc8;box-shadow:0 0 8px #f18bc8}
+@media(max-width:700px){.turntable-panel{margin-top:18px}.vinyl-deck{height:132px}.vinyl-platter{left:24px;top:11px}.tonearm-pivot{left:122px;top:17px}.tonearm{left:129px;top:24px;width:86px}.vinyl-caption{left:245px;right:12px}.vinyl-state{right:30px;bottom:27px}}
+@media(max-width:430px){.turntable-panel{padding:15px}.turntable-heading{align-items:flex-start}.turntable-heading-copy{display:block}.turntable-heading h2{margin-top:3px}.turntable-chip{font-size:8px;padding:5px 7px}.vinyl-deck{height:142px}.vinyl-platter{left:12px;top:16px;width:104px;height:104px}.vinyl-record{width:94px;height:94px}.vinyl-record::before{inset:27px}.tonearm-pivot{left:105px;top:20px}.tonearm{left:112px;top:27px;width:80px}.vinyl-caption{left:205px;right:7px;top:45%;font-size:7px;letter-spacing:.08em}.vinyl-caption strong{font-size:13px}.vinyl-caption span{font-size:6px}.vinyl-state{right:12px;bottom:20px;font-size:7px;padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){.vinyl-record{animation:none!important}.tonearm{transition:none}}
 
 </style>
@@ -403,10 +410,17 @@ footer{background:rgba(15,11,27,.56);border-top-color:rgba(202,174,255,.15)}
     </section>
 
     <section class="player-panel turntable-panel" aria-label="Dedicated vinyl turntable">
+      <div class="turntable-heading">
+        <div class="turntable-heading-copy">
+          <span class="turntable-kicker">The listening room</span>
+          <h2>Cosmic Turntable</h2>
+        </div>
+        <span class="turntable-chip">Iku Music Box</span>
+      </div>
       <div class="vinyl-deck" id="turntableDeck" aria-label="Animated vinyl record turntable">
         <div class="vinyl-platter"><div class="vinyl-record"></div></div>
         <div class="tonearm-pivot"></div><div class="tonearm"></div>
-        <div class="vinyl-caption"><strong>Now on the turntable</strong>IKU MUSIC BOX · COSMIC SIDE A</div>
+        <div class="vinyl-caption"><strong>Now on the turntable</strong><span>A LITTLE UNIVERSE FILLED WITH MUSIC</span></div>
       </div>
       <div class="vinyl-state" id="turntableState" aria-live="polite">Waiting for a song</div>
     </section>
