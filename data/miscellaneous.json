@@ -126,5 +126,29 @@
     "videoId": null,
     "url": null,
     "status": "needs_review"
+  },
+  {
+    "id": "M017",
+    "title": "Happy Tanabata!",
+    "type": "Short / collaboration clip — needs review",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review"
+  },
+  {
+    "id": "M018",
+    "title": "I AM IN",
+    "type": "Unknown music-related video — needs review",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review"
+  },
+  {
+    "id": "M019",
+    "title": "1st Album — Cloud 19",
+    "type": "Album announcement / promotional video — needs review",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review"
   }
 ]
