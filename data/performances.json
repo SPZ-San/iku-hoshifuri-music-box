@@ -593,5 +593,139 @@
     "url": "https://www.youtube.com/watch?v=kczQ9ndBPJ4",
     "publishedAt": "2023-10-14",
     "status": "verified"
+  },
+  {
+    "id": "P044",
+    "songId": "S056",
+    "title": "Climax Anthem (絶頂讃歌)",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "PpGLS4GNAv0",
+    "url": "https://www.youtube.com/watch?v=PpGLS4GNAv0",
+    "publishedAt": "2024-03-30",
+    "status": "verified"
+  },
+  {
+    "id": "P045",
+    "songId": "S057",
+    "title": "Spring Thief (春泥棒)",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "m7y124O5fgs",
+    "url": "https://www.youtube.com/watch?v=m7y124O5fgs",
+    "publishedAt": "2024-03-19",
+    "status": "verified"
+  },
+  {
+    "id": "P046",
+    "songId": "S058",
+    "title": "Coconuts",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "opvCuTqJynY",
+    "url": "https://www.youtube.com/watch?v=opvCuTqJynY",
+    "publishedAt": "2024-03-09",
+    "status": "verified"
+  },
+  {
+    "id": "P047",
+    "songId": "S059",
+    "title": "The Chipmunk Song (Christmas Don't Be Late)",
+    "performers": [
+      "Cosmia"
+    ],
+    "type": "Group cover",
+    "videoId": "daYfMBJOP9U",
+    "url": "https://www.youtube.com/watch?v=daYfMBJOP9U",
+    "publishedAt": "2024-12-22",
+    "status": "verified"
+  },
+  {
+    "id": "P048",
+    "songId": "S060",
+    "title": "Turing Love",
+    "performers": [
+      "Iku Hoshifuri",
+      "Kakapo Research"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "a4BUtu7JK5Y",
+    "url": "https://www.youtube.com/watch?v=a4BUtu7JK5Y",
+    "publishedAt": "2024-01-26",
+    "status": "verified"
+  },
+  {
+    "id": "P049",
+    "songId": "S061",
+    "title": "Universe",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "EXM8xM52UkI",
+    "url": "https://www.youtube.com/watch?v=EXM8xM52UkI",
+    "publishedAt": "2022-10-01",
+    "status": "verified"
+  },
+  {
+    "id": "P050",
+    "songId": "S062",
+    "title": "MEPHISTO",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Short cover",
+    "videoId": "VU_M61rCZN0",
+    "url": "https://www.youtube.com/watch?v=VU_M61rCZN0",
+    "publishedAt": "2023-06-18",
+    "status": "verified"
+  },
+  {
+    "id": "P051",
+    "songId": "S063",
+    "title": "Ai♡Scream!",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Meno Ibuki"
+    ],
+    "type": "Group cover",
+    "videoId": "yyre86x1i1k",
+    "url": "https://www.youtube.com/watch?v=yyre86x1i1k",
+    "publishedAt": "2026-02-14",
+    "status": "verified"
+  },
+  {
+    "id": "P052",
+    "songId": "S064",
+    "title": "Yona Yona Dance",
+    "performers": [
+      "Iku Hoshifuri",
+      "Pina Pengin"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "xVScnqQOZ4Y",
+    "url": "https://www.youtube.com/watch?v=xVScnqQOZ4Y",
+    "publishedAt": "2022-03-07",
+    "status": "verified"
+  },
+  {
+    "id": "P053",
+    "songId": "S065",
+    "title": "My Heart Will Go On",
+    "performers": [
+      "PRISM Project"
+    ],
+    "type": "Group cover",
+    "videoId": "Ye1phMQXPpQ",
+    "url": "https://www.youtube.com/watch?v=Ye1phMQXPpQ",
+    "publishedAt": "2023-04-01",
+    "status": "verified"
   }
 ]
