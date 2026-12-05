@@ -1,6 +1,13 @@
 name: Update PRISM Talent Schedules
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/talents.json'
+      - 'scripts/update_schedule.py'
+      - '.github/workflows/update-schedule.yml'
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
