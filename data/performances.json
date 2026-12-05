@@ -883,5 +883,77 @@
     "url": null,
     "publishedAt": "2025-04-18",
     "status": "needs_review"
+  },
+  {
+    "id": "P064",
+    "songId": "S072",
+    "title": "Boku wa Izonshou (僕は依存症)",
+    "performers": [
+      "Iku Hoshifuri",
+      "Non Anon"
+    ],
+    "type": "Collaboration cover",
+    "videoId": null,
+    "url": null,
+    "publishedAt": "2023-10-14",
+    "status": "needs_review"
+  },
+  {
+    "id": "P065",
+    "songId": "S073",
+    "title": "High School Musical - We're All In This Together",
+    "performers": [
+      "Iku Hoshifuri",
+      "Non Anon"
+    ],
+    "type": "Collaboration cover",
+    "videoId": null,
+    "url": null,
+    "publishedAt": "2023-05-29",
+    "status": "needs_review"
+  },
+  {
+    "id": "P066",
+    "songId": "S074",
+    "title": "Comedy (喜劇)",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Meno Ibuki"
+    ],
+    "type": "Group cover",
+    "videoId": null,
+    "url": null,
+    "publishedAt": "2023-03-23",
+    "status": "needs_review"
+  },
+  {
+    "id": "P067",
+    "songId": "S075",
+    "title": "Kaiketsu Mystery (解決ミステリー)",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Meno Ibuki"
+    ],
+    "type": "Group cover",
+    "videoId": null,
+    "url": null,
+    "publishedAt": "2025-02-09",
+    "status": "needs_review"
+  },
+  {
+    "id": "P068",
+    "songId": "S076",
+    "title": "Wareta Ringo (割れたリンゴ)",
+    "performers": [
+      "Iku Hoshifuri",
+      "Shiki Miyoshino"
+    ],
+    "type": "Collaboration cover",
+    "videoId": null,
+    "url": null,
+    "publishedAt": "2022-08-20",
+    "status": "needs_review"
   }
 ]
