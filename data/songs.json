@@ -843,5 +843,15 @@
     "status": "needs_review",
     "publishedAt": "2022-08-20",
     "originalArtist": "Risa Taneda"
+  },
+  {
+    "id": "S077",
+    "title": "Tanabata-sama (たなばたさま)",
+    "category": "collaboration",
+    "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
+    "videoIds": [],
+    "status": "needs_review",
+    "publishedAt": "2022-07-07",
+    "originalArtist": "Japanese folk song"
   }
 ]
