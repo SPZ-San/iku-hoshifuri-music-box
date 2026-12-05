@@ -79,6 +79,22 @@ body{padding-bottom:118px}
 .player-video{display:none;position:fixed;z-index:49;right:max(4%,calc((100% - 1120px)/2));bottom:104px;width:320px;height:200px;border:1px solid #f18bc899;border-radius:14px;overflow:hidden;background:#090512;box-shadow:0 12px 40px #090512aa}.player-video.active{display:block}.player-video iframe{width:100%;height:100%;border:0}
 .play-in-player{display:inline-block;margin-top:12px;margin-right:7px;padding:7px 12px;border:1px solid #f18bc899;border-radius:18px;color:#fff0fa;background:#bd4f9c33;cursor:pointer;font-size:11px}
 .play-in-player:hover{background:#bd4f9c66;border-color:var(--pink-soft)}
+@media(max-width:700px){
+  body{padding-bottom:142px}
+  .music-player{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:10px 4%}
+  .player-track{grid-column:1;grid-row:1}
+  .player-controls{grid-column:2;grid-row:1;gap:5px}
+  .player-volume{grid-column:1 / -1;grid-row:2;justify-content:center}
+  .player-volume input{width:min(180px,55vw)}
+  .player-art{width:40px;height:40px;flex-basis:40px;font-size:21px}
+  .player-video{right:4%;left:4%;bottom:132px;width:92%;height:auto;aspect-ratio:16/9}
+}
+@media(max-width:380px){
+  .player-track-copy strong{font-size:11px}
+  .player-track-copy span{font-size:10px}
+  .player-controls button{font-size:16px;padding:6px}
+  .player-controls .play-toggle{width:35px;height:35px}
+}
 @media(max-width:650px){.player-video{right:5%;bottom:145px;width:min(320px,90vw);height:200px}body{padding-bottom:142px}.music-player{grid-template-columns:1fr auto;gap:8px 12px;padding:10px 4%}.player-track{grid-column:1;grid-row:1}.player-controls{grid-column:2;grid-row:1;gap:4px}.player-volume{grid-column:1 / -1;grid-row:2;justify-content:center}.player-volume input{width:130px}.player-art{width:40px;height:40px;flex-basis:40px}}
 </style>
 </head>
@@ -314,8 +330,12 @@ body{padding-bottom:118px}
     }
 
     function playVideo(videoId, title) {
-      const queueIndex = playQueue.findIndex(track => track.videoId === videoId);
-      if (queueIndex >= 0) currentTrackIndex = queueIndex;
+      let queueIndex = playQueue.findIndex(track => track.videoId === videoId);
+      if (queueIndex < 0) {
+        playQueue.push({ videoId, title: title || "Iku Hoshifuri" });
+        queueIndex = playQueue.length - 1;
+      }
+      currentTrackIndex = queueIndex;
       document.getElementById("nowPlayingTitle").textContent = title || "Iku Hoshifuri";
       document.getElementById("nowPlayingArtist").textContent = "Iku Hoshifuri · Music Box";
       if (!playerReady) {
