@@ -803,10 +803,14 @@
     "title": "Boku wa Izonshou (僕は依存症)",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "A5_2pq3mXRI"
+    ],
+    "status": "verified",
     "publishedAt": "2023-10-14",
-    "originalArtist": "MikitoP & Eshikara"
+    "originalArtist": "MikitoP & Eshikara",
+    "youtubeUrl": "https://www.youtube.com/watch?v=A5_2pq3mXRI",
+    "sourceNote": "Video URL supplied by the user; linked to the full duet cover by Iku Hoshifuri and Non Anon."
   },
   {
     "id": "S073",
