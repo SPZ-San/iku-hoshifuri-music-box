@@ -54,7 +54,7 @@ def main():
                 video_id = item.get("id", {}).get("videoId")
                 if video_id:
                     video_owners[video_id] = talent
-            print(f'Checked {talent["name"]}: {len(search_data.get("items", []))} upcoming result(s).')
+            print(f'Checked {talent["name"]} ({talent.get("status", "independent")}): {len(search_data.get("items", []))} YouTube upcoming live result(s).')
         except Exception as error:
             failures.append(f'{talent["name"]}: {error}')
             print(f'WARNING: Could not check {talent["name"]}: {error}')
@@ -68,15 +68,20 @@ def main():
             "id": ",".join(batch)
         })
         for video in detail_data.get("items", []):
+            snippet = video.get("snippet", {})
             details = video.get("liveStreamingDetails", {})
             scheduled = details.get("scheduledStartTime")
-            if not scheduled:
+            # Keep only videos that YouTube still identifies as upcoming live broadcasts.
+            if snippet.get("liveBroadcastContent") != "upcoming" or not scheduled:
+                continue
+            title = snippet.get("title", "")
+            if "[not a stream]" in title.lower():
+                print(f'Skipped non-stream item: {title}')
                 continue
             start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
             if start <= now:
                 continue
             talent = video_owners[video["id"]]
-            snippet = video.get("snippet", {})
             thumbnails = snippet.get("thumbnails", {})
             thumbnail = (thumbnails.get("high") or thumbnails.get("medium") or thumbnails.get("default") or {}).get("url", "")
             events.append({
@@ -84,17 +89,19 @@ def main():
                 "talentName": talent["name"],
                 "groupId": talent["groupId"],
                 "groupName": groups.get(talent["groupId"], talent["groupId"]),
-                "title": snippet.get("title") or f'{talent["name"]} Livestream',
+                "talentStatus": talent.get("status", "independent"),
+                "title": title or f'{talent["name"]} Livestream',
                 "startAt": start.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "url": f'https://www.youtube.com/watch?v={video["id"]}',
                 "thumbnail": thumbnail,
-                "description": ""
+                "description": "",
+                "isLiveRoom": True
             })
 
     events.sort(key=lambda event: event["startAt"])
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated schedule with {len(events)} upcoming livestream(s) from {len(talents) - len(failures)}/{len(talents)} talent channels.")
+    print(f"Verified {len(events)} real upcoming YouTube live room(s) across {len(talents) - len(failures)}/{len(talents)} talent channels.")
     if failures:
         print("Channel warnings:")
         for failure in failures:
