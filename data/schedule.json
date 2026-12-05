@@ -10,8 +10,8 @@
     "url": "https://www.youtube.com/watch?v=iVuiYwmZd-c",
     "thumbnail": "https://i.ytimg.com/vi/iVuiYwmZd-c/hqdefault.jpg?v=6b0e47da",
     "description": "",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "rita-kamishiro",
@@ -24,8 +24,8 @@
     "url": "https://www.youtube.com/watch?v=dR4h5DPKonA",
     "thumbnail": "https://i.ytimg.com/vi/dR4h5DPKonA/hqdefault.jpg?v=6b0f7ec2",
     "description": "",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "luto-araka",
@@ -80,8 +80,8 @@
     "url": "https://www.youtube.com/watch?v=RW9-LyvltVE",
     "thumbnail": "https://i.ytimg.com/vi/RW9-LyvltVE/hqdefault.jpg?v=6b0f7f2a",
     "description": "",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "luto-araka",
@@ -186,14 +186,14 @@
     "talentName": "Nia Suzune",
     "groupId": "requiem",
     "groupName": "REQUIEM",
+    "talentStatus": "independent",
     "title": "【Schedule】Weekly Updates! - All Times in CT",
     "startAt": "2028-01-01T06:00:00Z",
     "url": "https://www.youtube.com/watch?v=F923eBk2A1I",
     "thumbnail": "https://i.ytimg.com/vi/F923eBk2A1I/hqdefault.jpg?v=6ad5af40",
     "description": "",
-    "talentStatus": "independent",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "iku-hoshifuri",
@@ -206,8 +206,8 @@
     "url": "https://www.youtube.com/watch?v=IcWVL4944V8",
     "thumbnail": "https://i.ytimg.com/vi/IcWVL4944V8/hqdefault.jpg?v=6afd53e8",
     "description": "",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "aoi-tokimori",
@@ -220,8 +220,8 @@
     "url": "https://www.youtube.com/watch?v=uvqEP6gBA7k",
     "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hqdefault.jpg?v=67ad5dd7",
     "description": "",
-    "isLiveRoom": true,
-    "eventType": "livestream"
+    "eventType": "livestream",
+    "isLiveRoom": true
   },
   {
     "talentId": "oumiya-emma",
