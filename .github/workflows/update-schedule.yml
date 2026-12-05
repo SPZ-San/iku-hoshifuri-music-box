@@ -1,4 +1,5 @@
 name: Update PRISM Talent Schedules
+# Keep this workflow eligible for a fresh parser diagnostic run.
 
 on:
   push:
