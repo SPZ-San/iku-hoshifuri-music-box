@@ -981,5 +981,17 @@
     "url": null,
     "publishedAt": "2022-07-07",
     "status": "needs_review"
+  },
+  {
+    "id": "P071",
+    "songId": "S078",
+    "title": "[Cover] 思想犯 (Thought Crime) – Yorushika [Iku Hoshifuri]",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Cover",
+    "videoId": null,
+    "url": null,
+    "status": "needs_review"
   }
 ]
