@@ -14,18 +14,24 @@
     "title": "I'll tell you fall asleep",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "sszuhOE1o6o"
+    ],
+    "status": "verified",
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S003",
     "title": "PRISM no youni (2.0 version)",
     "category": "original",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "uv-3PJDGnNQ"
+    ],
+    "status": "verified",
     "publishedAt": "2023-10-30",
-    "originalArtist": "Lost"
+    "originalArtist": "Lost",
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S004",
@@ -134,17 +140,22 @@
     "title": "Fly-Day China Town",
     "category": "cover",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
-    "originalArtist": "Yasuha"
+    "videoIds": [
+      "bIJj0e9srzo"
+    ],
+    "status": "verified",
+    "originalArtist": "Yasuha",
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S015",
     "title": "Kimi ga Iru",
     "category": "cover",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "cOr5YlZn_Iw"
+    ],
+    "status": "verified",
     "originalArtist": "Sugar Brave",
     "publishedAt": "2024-03-08",
     "performers": [
@@ -157,7 +168,8 @@
       "Raki Kazuki",
       "Miuna Usako",
       "Kou Mariya"
-    ]
+    ],
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S016",
@@ -291,22 +303,28 @@
     "title": "Love me do!!",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "I_h5YGS2NqA"
+    ],
+    "status": "verified",
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S029",
     "title": "Lucky",
     "category": "collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review",
+    "videoIds": [
+      "-Q0Y8duv8UE"
+    ],
+    "status": "verified",
     "originalArtist": "Jason Mraz and Colbie Caillat",
     "publishedAt": "2022-11-27",
     "performers": [
       "Iku Hoshifuri",
       "Aoi Tokimori"
-    ]
+    ],
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S030",
@@ -413,16 +431,23 @@
     "title": "Idol",
     "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "FLKXY_peSU0",
+      "z6FasqCg7D4"
+    ],
+    "status": "verified",
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S040",
     "title": "Nippon Egao Hyakkei",
     "category": "group_collaboration",
     "sourcePlaylistId": "PLGO2aMRaoUXRNG3UHjGqNWjkkh5H4bsof",
-    "videoIds": [],
-    "status": "needs_review"
+    "videoIds": [
+      "WucO30-FWww"
+    ],
+    "status": "verified",
+    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
   },
   {
     "id": "S041",
