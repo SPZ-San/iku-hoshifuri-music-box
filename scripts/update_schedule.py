@@ -160,11 +160,24 @@ def diagnose_sample_premiere(page, data):
             for index, child in enumerate(value):
                 yield from locate(child, f"{path}[{index}]")
 
-    matches = list(locate(data))
-    print(f"SAMPLE INITIAL-DATA matches: {len(matches)}")
-    for path, node in matches[:3]:
-        print("SAMPLE INITIAL-DATA node " + path + ": " +
-              json.dumps(node, ensure_ascii=False)[:7000])
+    def walk_lockups(value):
+        if isinstance(value, dict):
+            model = value.get("lockupViewModel")
+            if isinstance(model, dict):
+                yield model
+            for child in value.values():
+                yield from walk_lockups(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from walk_lockups(child)
+
+    lockups = list(walk_lockups(data))
+    print(f"LOCKUP VIEW MODELS: {len(lockups)}")
+    for model in lockups:
+        raw = json.dumps(model, ensure_ascii=False)
+        if SAMPLE_PREMIERE_ID in raw:
+            print("SAMPLE LOCKUP MODEL: " + raw[:14000])
+            break
     position = page.find(SAMPLE_PREMIERE_ID)
     if position >= 0:
         print("SAMPLE HTML context: " + page[max(0, position - 900):position + 1800])
