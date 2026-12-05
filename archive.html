@@ -365,6 +365,9 @@ body{padding-bottom:118px}
         return;
       }
       document.getElementById("miniPlayerShell").classList.add("active");
+      if (!document.getElementById("miniPlayerShell").classList.contains("hidden")) {
+        document.getElementById("showMiniPlayer").textContent = "Hide video";
+      }
       ytPlayer.loadVideoById(videoId);
       ytPlayer.setVolume(Number(document.getElementById("volumeControl").value));
       document.getElementById("togglePlayback").textContent = "Ⅱ";
@@ -390,6 +393,9 @@ body{padding-bottom:118px}
               const id = window.pendingVideo;
               window.pendingVideo = null;
               document.getElementById("miniPlayerShell").classList.add("active");
+      if (!document.getElementById("miniPlayerShell").classList.contains("hidden")) {
+        document.getElementById("showMiniPlayer").textContent = "Hide video";
+      }
               ytPlayer.cueVideoById(id);
               document.getElementById("togglePlayback").textContent = "▶";
               updatePlayerStatus("Ready — press Play");
