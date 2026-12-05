@@ -2,6 +2,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,8 +17,20 @@ def api_get(resource, params):
     query["key"] = API_KEY
     url = BASE + resource + "?" + urllib.parse.urlencode(query)
     request = urllib.request.Request(url, headers={"Accept": "application/json"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+            retry_after = error.headers.get("Retry-After")
+            try:
+                delay = max(2, min(int(retry_after), 30)) if retry_after else 2 ** (attempt + 1)
+            except ValueError:
+                delay = 2 ** (attempt + 1)
+            print("Temporary YouTube API HTTP " + str(error.code) + "; retrying in " + str(delay) + "s.")
+            time.sleep(delay)
 
 
 def resolve_channel_id(talent):
@@ -38,6 +51,8 @@ def main():
     now = datetime.now(timezone.utc)
     video_owners = {}
     failures = []
+    failed_talent_ids = set()
+    previous_events = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else []
 
     for talent in talents:
         try:
@@ -57,6 +72,7 @@ def main():
             print(f'Checked {talent["name"]} ({talent.get("status", "independent")}): {len(search_data.get("items", []))} YouTube upcoming live result(s).')
         except Exception as error:
             failures.append(f'{talent["name"]}: {error}')
+            failed_talent_ids.add(talent["id"])
             print(f'WARNING: Could not check {talent["name"]}: {error}')
 
     events = []
@@ -97,6 +113,32 @@ def main():
                 "description": "",
                 "isLiveRoom": True
             })
+
+    # Keep last-known future rooms for channels that failed this run.
+    # Temporary API errors must not erase previously collected schedules.
+    known_urls = {event.get("url") for event in events}
+    talent_by_id = {talent["id"]: talent for talent in talents}
+    for old_event in previous_events:
+        talent_id = old_event.get("talentId")
+        if talent_id not in failed_talent_ids or old_event.get("url") in known_urls:
+            continue
+        try:
+            old_start = datetime.fromisoformat(old_event["startAt"].replace("Z", "+00:00"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if old_start <= now:
+            continue
+        talent = talent_by_id[talent_id]
+        old_event.update({
+            "talentName": talent["name"],
+            "groupId": talent["groupId"],
+            "groupName": groups.get(talent["groupId"], talent["groupId"]),
+            "talentStatus": talent.get("status", "independent"),
+            "isLiveRoom": True
+        })
+        events.append(old_event)
+        known_urls.add(old_event.get("url"))
+        print("Preserved last-known future room for " + talent["name"] + ": " + old_event.get("title", ""))
 
     events.sort(key=lambda event: event["startAt"])
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
