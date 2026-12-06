@@ -53,7 +53,7 @@ def fetch_channel_page(channel_id, handle, tab="videos"):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 page = response.read().decode("utf-8", errors="replace")
-                print(f"YouTube Videos page HTTP {response.status}; final URL: {response.geturl()}; HTML bytes: {len(page)}")
+                print(f"YouTube {tab.title()} page HTTP {response.status}; final URL: {response.geturl()}; HTML bytes: {len(page)}")
                 return page
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
@@ -581,7 +581,11 @@ def main():
     known_urls = {event.get("url") for event in events}
     for old_event in previous_events:
         talent_id = old_event.get("talentId")
-        if talent_id not in failed_talent_ids or old_event.get("url") in known_urls:
+        old_video_id = old_event.get("url", "").split("v=")[-1].split("&")[0]
+        # Only an API verification failure justifies temporary preservation.
+        # A channel-page failure must not resurrect a video that the API has
+        # positively identified as ended or unavailable.
+        if old_video_id not in failed_video_ids or old_event.get("url") in known_urls:
             continue
         last_verified_raw = old_event.get("lastVerifiedAt")
         if last_verified_raw:
