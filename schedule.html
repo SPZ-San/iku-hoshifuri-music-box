@@ -68,6 +68,60 @@ main,.container{position:relative;z-index:1}
 @media(max-width:700px){.constellation-figure{width:clamp(125px,39vw,190px)}}
 @media(prefers-reduced-motion:reduce){.constellation-layer{display:none!important}}
 
+
+/* CONSISTENT VISUAL POLISH — shared refinements across all pages */
+header{
+  border-bottom-color:rgba(217,194,243,.22);
+  box-shadow:0 8px 30px rgba(5,3,14,.18);
+}
+nav{align-items:center;gap:clamp(15px,2.4vw,28px)}
+nav a{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
+  padding:8px 0;
+  line-height:1.35;
+  transition:color .2s ease,opacity .2s ease;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  right:50%;
+  bottom:2px;
+  height:1px;
+  border-radius:2px;
+  background:linear-gradient(90deg,#cfe3fa,#f6c5e2);
+  box-shadow:0 0 9px rgba(241,139,200,.35);
+  transition:left .22s ease,right .22s ease;
+}
+nav a:hover::after,nav a.active::after{left:0;right:0}
+.logo,nav a,button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid #f6c5e2;
+  outline-offset:4px;
+}
+::selection{background:rgba(177,112,207,.42);color:#fff}
+@media(hover:hover){
+  .song-card,.event,.panel,.outfit-card{
+    transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+  }
+  .song-card:hover,.event:hover,.panel:hover,.outfit-card:hover{
+    border-color:rgba(217,194,243,.38);
+    box-shadow:0 16px 42px rgba(7,4,18,.24);
+    transform:translateY(-2px);
+  }
+}
+@media(max-width:600px){
+  header{gap:14px}
+  nav{gap:clamp(14px,5vw,22px)}
+  nav a{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  nav a,nav a::after,.song-card,.event,.panel,.outfit-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>
