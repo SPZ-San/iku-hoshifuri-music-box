@@ -754,6 +754,44 @@ nav a:hover,nav a.active{color:var(--pink-soft)}
   }
 }
 
+
+/* Playback modes sit beside the transport controls */
+.player-control-stack{display:block;min-width:0}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,12px);flex-wrap:nowrap}
+.player-controls .playback-mode-button{
+  width:auto;min-width:0;height:34px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 10px;border:1px solid rgba(255,193,228,.3);border-radius:10px;
+  background:rgba(237,139,201,.1);color:#ffe4f4;font-size:11px;font-weight:700;white-space:nowrap;
+}
+.player-controls .playback-mode-button:hover,.player-controls .playback-mode-button.active{
+  border-color:rgba(255,193,228,.86);background:linear-gradient(110deg,rgba(237,139,201,.38),rgba(152,97,207,.42));
+  box-shadow:0 3px 14px rgba(237,139,201,.22);color:#fff;
+}
+.player-controls .playback-mode-button.active{box-shadow:0 0 0 1px rgba(255,193,228,.12),0 3px 14px rgba(237,139,201,.25)}
+@media(max-width:700px){
+  .player-control-stack{grid-column:2;grid-row:1}
+  .player-controls{gap:4px}
+  .player-controls .playback-mode-button{height:29px;padding:0 6px;font-size:9px;border-radius:8px}
+}
+@media(max-width:420px){
+  .player-controls{gap:2px}
+  .player-controls .playback-mode-button{height:27px;padding:0 4px;font-size:8px}
+}
+
+
+/* HEADER — clearer purple and pink identity */
+header{
+  background:linear-gradient(100deg,rgba(35,20,58,.97) 0%,rgba(69,34,82,.96) 48%,rgba(42,25,70,.97) 100%);
+  border-bottom:1px solid rgba(255,193,228,.48);
+  box-shadow:0 7px 28px rgba(7,3,18,.32),0 1px 0 rgba(237,139,201,.18);
+}
+.logo{color:#fff0fa}
+.brand-mark{filter:drop-shadow(0 0 8px rgba(255,193,228,.82)) drop-shadow(0 0 20px rgba(237,139,201,.48))}
+.brand-copy small{color:#ffc1e4}
+nav a{color:#eadcf5}
+nav a:hover,nav a.active{color:#ffc1e4;text-shadow:0 0 13px rgba(237,139,201,.3)}
+nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100%);box-shadow:0 0 12px rgba(237,139,201,.48)}
+
 </style>
 </head>
 <body>
@@ -843,14 +881,12 @@ nav a:hover,nav a.active{color:var(--pink-soft)}
       </div>
     </div>
     <div class="player-control-stack">
-      <div class="player-controls">
+      <div class="player-controls" aria-label="Playback controls">
         <button id="previousTrack" type="button" aria-label="Previous track" title="Previous">|◀</button>
+        <button class="playback-mode-button" id="shuffleMode" type="button" aria-pressed="false" title="Shuffle off">⤨ Mix</button>
         <button class="play-toggle" id="togglePlayback" type="button" aria-label="Play or pause" title="Play / Pause">▶</button>
+        <button class="playback-mode-button" id="repeatMode" type="button" aria-pressed="false" title="Repeat off">↻ Repeat: Off</button>
         <button id="nextTrack" type="button" aria-label="Next track" title="Next">▶|</button>
-      </div>
-      <div class="playback-modes" aria-label="Playback modes">
-        <button id="shuffleMode" type="button" aria-pressed="false" title="Shuffle off">⤨ Mix</button>
-        <button id="repeatMode" type="button" aria-pressed="false" title="Repeat off">↻ Repeat: Off</button>
       </div>
     </div>
     <div class="player-volume">
