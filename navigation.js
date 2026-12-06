@@ -8,7 +8,7 @@
   const resolvePagePath = pathname => {
     const clean = pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
     const name = clean.split("/").pop();
-    return allowedPages.has(name) ? name : null;
+    return allowedPages.has(name) ? name : (pathname.endsWith("/") ? "index.html" : null);
   };
   const normalizePath = pathname => resolvePagePath(pathname) || "index.html";
   const currentPath = () => normalizePath(window.location.pathname);
