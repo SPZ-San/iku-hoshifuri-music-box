@@ -34,6 +34,18 @@
       "id": "cerulea",
       "name": "CERULEA",
       "generation": "Generation 7"
+    },
+    {
+      "id": "nyori-sisters",
+      "name": "NYORI SISTERS",
+      "generation": "Special Group",
+      "section": "special"
+    },
+    {
+      "id": "soul-fleur",
+      "name": "Soul Fleur",
+      "generation": "Special Talent",
+      "section": "special"
     }
   ],
   "talents": [
@@ -196,6 +208,34 @@
       "groupId": "polaris",
       "handle": "YukiKitashiro",
       "status": "graduated"
+    },
+    {
+      "id": "uten-hiyori",
+      "name": "Uten Hiyori",
+      "groupId": "nyori-sisters",
+      "handle": "UtenHiyori",
+      "status": "independent"
+    },
+    {
+      "id": "tsukinami-nato",
+      "name": "Tsukinami Nato",
+      "groupId": "nyori-sisters",
+      "handle": "natooji",
+      "status": "independent"
+    },
+    {
+      "id": "amau-meiko",
+      "name": "Amau Meiko",
+      "groupId": "nyori-sisters",
+      "handle": "AmauMeiko",
+      "status": "independent"
+    },
+    {
+      "id": "soul-fleur",
+      "name": "Soul Fleur",
+      "groupId": "soul-fleur",
+      "handle": "v_soulfleur",
+      "status": "independent"
     }
   ]
 }
