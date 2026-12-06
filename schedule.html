@@ -355,7 +355,7 @@ window.setInterval(async()=>{
   const latest=await response.json();
   if(Array.isArray(latest)){events=latest;renderSchedule();}
  }catch(error){/* Keep the last successfully loaded schedule visible. */}
-},30000);
+},15000);
 </script>
 
 
