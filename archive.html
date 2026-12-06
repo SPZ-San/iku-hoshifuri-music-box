@@ -1152,6 +1152,15 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
         queueIndex = playQueue.length - 1;
       }
       currentTrackIndex = queueIndex;
+      try {
+        const key = "ikuMusicBox.recentlyPlayed.v1";
+        const previous = JSON.parse(localStorage.getItem(key) || "[]");
+        const next = [{ videoId, title: title || "Iku Hoshifuri", playedAt: Date.now() },
+          ...previous.filter(item => item && item.videoId !== videoId)].slice(0, 5);
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch (error) {
+        console.warn("Could not save listening history.", error);
+      }
       document.getElementById("nowPlayingTitle").textContent = title || "Iku Hoshifuri";
       document.getElementById("nowPlayingArtist").textContent = "Iku Hoshifuri · Music Box";
       document.getElementById("turntableTrackTitle").textContent = title || "Iku Hoshifuri";
