@@ -1,6 +1,7 @@
 import json
 import os
 import time
+from datetime import timedelta
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -38,9 +39,11 @@ def api_get(resource, params):
             time.sleep(delay)
 
 
-def fetch_channel_page(channel_id, handle):
-    # Prefer the public handle URL, matching the exact Videos tab users open.
-    url = f"https://www.youtube.com/@{handle.lstrip('@')}/videos?hl=en"
+def fetch_channel_page(channel_id, handle, tab="videos"):
+    # Fetch either public channel tab with retries for transient failures.
+    if tab not in ("videos", "streams"):
+        raise ValueError(f"Unsupported YouTube tab: {tab}")
+    url = f"https://www.youtube.com/@{handle.lstrip('@')}/{tab}?hl=en"
     request = urllib.request.Request(url, headers={
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "en-US,en;q=0.9",
@@ -55,7 +58,15 @@ def fetch_channel_page(channel_id, handle):
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
-            time.sleep(2 ** (attempt + 1))
+            delay = min(20, 2 ** (attempt + 1))
+            print(f"Temporary YouTube {tab} page HTTP {error.code}; retrying in {delay}s.")
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 2:
+                raise
+            delay = 2 ** (attempt + 1)
+            print(f"Temporary YouTube {tab} page network error: {error}; retrying in {delay}s.")
+            time.sleep(delay)
 
 
 def extract_initial_data(page):
@@ -405,19 +416,7 @@ def main():
         page_failures = []
         for source_kind in ("videos", "streams"):
             try:
-                if source_kind == "videos":
-                    page = fetch_channel_page("", talent["handle"])
-                else:
-                    # The channel's Live tab is exposed at /streams rather than /videos.
-                    url = f"https://www.youtube.com/@{talent['handle'].lstrip('@')}/streams?hl=en"
-                    request = urllib.request.Request(url, headers={
-                        "Accept": "text/html,application/xhtml+xml",
-                        "Accept-Language": "en-US,en;q=0.9",
-                        "User-Agent": USER_AGENT
-                    })
-                    with urllib.request.urlopen(request, timeout=30) as response:
-                        page = response.read().decode("utf-8", errors="replace")
-                        print(f"YouTube Streams page HTTP {response.status}; channel: {talent['name']}; HTML bytes: {len(page)}")
+                page = fetch_channel_page("", talent["handle"], source_kind)
                 found = collect_page_candidates(page, talent, groups, now, source_kind)
                 for video_id, card in found.items():
                     # Keep a Streams-tab LIVE signal when the same video also appears in Videos.
