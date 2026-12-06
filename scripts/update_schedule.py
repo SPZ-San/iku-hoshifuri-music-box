@@ -256,8 +256,7 @@ def scan_channel_premieres(channel_id, talent, groups, now):
             continue
         lockup_count += 1
         badge_text = " ".join(walk_badge_text(model)).casefold()
-        is_live_badge = source_kind == "streams" and "live" in badge_text
-        if "upcoming" not in badge_text and "premiere" not in badge_text and not is_live_badge:
+        if "upcoming" not in badge_text and "premiere" not in badge_text:
             continue
         metadata = model.get("metadata", {}).get("lockupMetadataViewModel", {})
         title = metadata.get("title", {}).get("content", "")
