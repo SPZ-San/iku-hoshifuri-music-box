@@ -904,6 +904,24 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
 }
 @media(prefers-reduced-motion:reduce){.archive-orbit-ring{transform:none}}
 
+
+/* Mini-player toggle — refined icon button */
+.player-video-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:auto;flex:0 0 auto;min-height:38px;padding:0 14px;
+  border:1px solid rgba(255,193,228,.68);border-radius:12px;
+  background:linear-gradient(125deg,rgba(116,72,180,.78),rgba(205,91,166,.62));
+  color:#fff7fd;font-size:11px;font-weight:700;letter-spacing:.15px;
+  box-shadow:0 5px 16px rgba(12,5,25,.2),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;
+}
+.video-toggle-icon{display:block;width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.video-toggle-icon .video-toggle-play{fill:currentColor;stroke:none}
+.player-video-toggle:hover{transform:translateY(-1px);border-color:#ffd6ec;background:linear-gradient(125deg,rgba(137,82,197,.92),rgba(220,108,178,.82));box-shadow:0 8px 22px rgba(190,89,171,.3),inset 0 1px 0 rgba(255,255,255,.2)}
+.player-video-toggle:active{transform:translateY(0) scale(.98)}
+@media(max-width:700px){.player-video-toggle{min-height:36px;padding:0 12px;gap:7px;font-size:10px}.video-toggle-icon{width:15px;height:15px;flex-basis:15px}}
+@media(prefers-reduced-motion:reduce){.player-video-toggle{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1016,7 +1034,7 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     <div class="player-volume">
       <span aria-hidden="true">♫</span>
       <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
-      <button class="player-video-toggle" id="showMiniPlayer" type="button" aria-controls="miniPlayerShell" aria-expanded="false">Show video ↑</button>
+      <button class="player-video-toggle" id="showMiniPlayer" type="button" aria-controls="miniPlayerShell" aria-expanded="false"><svg class="video-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="3"></rect><path d="m16 10 5-3v10l-5-3z"></path><path d="m8.5 10 4 2-4 2z" class="video-toggle-play"></path></svg><span class="video-toggle-label">Show video</span></button>
     </div>
 
   </section>
@@ -1410,7 +1428,7 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     function setMiniPlayerVisible(visible) {
       miniPlayerShell.classList.toggle("active", visible);
       miniPlayerShell.classList.toggle("hidden", !visible);
-      document.getElementById("showMiniPlayer").textContent = visible ? "Hide video ↓" : "Show video ↑";
+      document.querySelector("#showMiniPlayer .video-toggle-label").textContent = visible ? "Hide video" : "Show video";
       document.getElementById("showMiniPlayer").setAttribute("aria-expanded", String(visible));
     }
     document.getElementById("hideMiniPlayer").addEventListener("click", event => {
