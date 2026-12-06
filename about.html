@@ -155,6 +155,13 @@ nav a:hover::after,nav a.active::after{left:0;right:0}
   nav a,nav a::after,.song-card,.event,.panel,.outfit-card{transition:none!important}
 }
 
+
+/* About — project identity markers */
+.about-pillars{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:-34px auto 62px}
+.about-pillars span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(217,194,243,.22);border-radius:999px;background:rgba(255,255,255,.04);color:#e9dff2;font-size:11px}
+.about-pillars i{color:#f6c5e2;font-style:normal;text-shadow:0 0 10px rgba(241,139,200,.45)}
+@media(max-width:600px){.about-pillars{gap:8px;margin:-24px auto 48px}.about-pillars span{font-size:10px;padding:8px 11px}}
+
 </style>
 </head>
 <body>
@@ -171,6 +178,12 @@ nav a:hover::after,nav a.active::after{left:0;right:0}
 <h1>About the Music Box</h1>
 <p class="lead">A fan-made space dedicated to the music, memories, and creative journey of Iku Hoshifuri. This is a personal project made to keep the songs and moments we love close at hand.</p>
 </section>
+
+<div class="about-pillars" aria-label="Project principles">
+  <span><i>✦</i> Fan-made</span>
+  <span><i>♫</i> Music archive</span>
+  <span><i>♡</i> Made with appreciation</span>
+</div>
 
 <section class="section">
 <div class="section-heading"><p class="eyebrow">The Project</p><h2>About This Project</h2></div>
