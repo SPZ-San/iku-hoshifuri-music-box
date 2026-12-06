@@ -1,33 +1,5 @@
 [
   {
-    "talentId": "rita-kamishiro",
-    "talentName": "Rita Kamishiro",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "FIRST WE XENO, THEN WE BLADE!! | Xenoblade Chronicles 3 Switch 2 Edition",
-    "startAt": "2026-12-05T16:00:00Z",
-    "url": "https://www.youtube.com/watch?v=iVuiYwmZd-c",
-    "thumbnail": "https://i.ytimg.com/vi/iVuiYwmZd-c/hqdefault.jpg?v=6b0e47da",
-    "description": "",
-    "eventType": "livestream",
-    "isLiveRoom": true
-  },
-  {
-    "talentId": "rita-kamishiro",
-    "talentName": "Rita Kamishiro",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "Her story is FALLING APART!! Is she our MAD HATTER?! | FIRST PLAY: Trails in the Sky SC",
-    "startAt": "2026-12-05T23:00:00Z",
-    "url": "https://www.youtube.com/watch?v=dR4h5DPKonA",
-    "thumbnail": "https://i.ytimg.com/vi/dR4h5DPKonA/hqdefault.jpg?v=6b0f7ec2",
-    "description": "",
-    "eventType": "livestream",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "luto-araka",
     "talentName": "Luto Araka",
     "groupId": "equilibria",
@@ -110,6 +82,20 @@
     "description": "",
     "eventType": "livestream",
     "isLiveRoom": true
+  },
+  {
+    "talentId": "mako-sameshima",
+    "talentName": "Mako Sameshima",
+    "groupId": "cerulea",
+    "groupName": "CERULEA",
+    "talentStatus": "independent",
+    "title": "【Cover】好きですが好きですか？【Mako Sameshima and @rakunpoko 】",
+    "startAt": "2026-12-11T23:00:00Z",
+    "url": "https://www.youtube.com/watch?v=AwsDGI6oNVQ",
+    "thumbnail": "https://i.ytimg.com/vi/AwsDGI6oNVQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDmNre07LLJILtJCFawB1Oqd6j7RA",
+    "description": "",
+    "eventType": "premiere",
+    "isLiveRoom": false
   },
   {
     "talentId": "mako-sameshima",
