@@ -328,80 +328,163 @@ def resolve_channel_id(talent):
     return items[0]["id"]
 
 
+def collect_page_candidates(page, talent, groups, now, source_kind):
+    data = extract_initial_data(page)
+    candidates = {}
+
+    for model in walk_lockup_models(data):
+        if model.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
+            continue
+        video_id = model.get("contentId", "")
+        if not isinstance(video_id, str) or len(video_id) != 11:
+            continue
+        badge_text = " ".join(walk_badge_text(model)).casefold()
+        if "upcoming" not in badge_text and "premiere" not in badge_text:
+            continue
+        metadata = model.get("metadata", {}).get("lockupMetadataViewModel", {})
+        title = metadata.get("title", {}).get("content", "")
+        candidates[video_id] = {
+            "title": title,
+            "thumbnail": lockup_thumbnail(model),
+            "source": source_kind,
+            "badge": badge_text
+        }
+
+    for renderer in walk_video_renderers(data):
+        video_id = renderer.get("videoId")
+        if not video_id:
+            continue
+        upcoming = renderer.get("upcomingEventData") or {}
+        start_epoch = upcoming.get("startTime")
+        label = " ".join([
+            renderer_text(upcoming.get("upcomingEventText", {})),
+            *[
+                overlay.get("thumbnailOverlayTimeStatusRenderer", {}).get("text", {}).get("simpleText", "")
+                for overlay in renderer.get("thumbnailOverlays", []) or []
+            ]
+        ]).casefold()
+        if not start_epoch and "upcoming" not in label and not is_premiere_renderer(renderer):
+            continue
+        try:
+            start = datetime.fromtimestamp(int(start_epoch), tz=timezone.utc) if start_epoch else None
+        except (TypeError, ValueError, OverflowError):
+            start = None
+        if start and start <= now:
+            continue
+        thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
+        candidates[video_id] = {
+            "title": renderer_text(renderer.get("title", {})),
+            "thumbnail": thumbnails[-1].get("url", "") if thumbnails else "",
+            "source": source_kind,
+            "badge": label,
+            "start": start
+        }
+
+    return candidates
+
+
 def main():
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     groups = {group["id"]: group["name"] for group in config["groups"]}
     talents = config["talents"]
     now = datetime.now(timezone.utc)
-    live_video_owners = {}
-    premiere_events = {}
-    failures = []
+    candidates = {}
     failed_talent_ids = set()
     previous_events = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else []
 
+    # Avoid search.list entirely: it has a separate, small daily request bucket.
+    # Read each channel's public Videos and Streams tabs, then verify all candidate
+    # video IDs in batched videos.list requests (up to 50 IDs per request).
     for talent in talents:
-        try:
-            channel_id = resolve_channel_id(talent)
-            search_data = api_get("search", {
-                "part": "snippet", "channelId": channel_id, "type": "video",
-                "eventType": "upcoming", "maxResults": 50, "order": "date"
-            })
-            for item in search_data.get("items", []):
-                video_id = item.get("id", {}).get("videoId")
-                if video_id:
-                    live_video_owners[video_id] = talent
-            print(f'Checked {talent["name"]}: {len(search_data.get("items", []))} upcoming live result(s).')
-        except Exception as error:
-            failures.append(f'{talent["name"]} livestream lookup: {error}')
-            failed_talent_ids.add(talent["id"])
-            print(f'WARNING: Could not check livestreams for {talent["name"]}: {error}')
+        channel_candidates = {}
+        page_failures = []
+        for source_kind in ("videos", "streams"):
+            try:
+                page = fetch_channel_page("", {**talent, "handle": talent["handle"]})
+                if source_kind == "streams":
+                    # The channel's Live tab is exposed at /streams rather than /videos.
+                    url = f"https://www.youtube.com/@{talent['handle'].lstrip('@')}/streams?hl=en"
+                    request = urllib.request.Request(url, headers={
+                        "Accept": "text/html,application/xhtml+xml",
+                        "Accept-Language": "en-US,en;q=0.9",
+                        "User-Agent": USER_AGENT
+                    })
+                    with urllib.request.urlopen(request, timeout=30) as response:
+                        page = response.read().decode("utf-8", errors="replace")
+                        print(f"YouTube Streams page HTTP {response.status}; channel: {talent['name']}; HTML bytes: {len(page)}")
+                found = collect_page_candidates(page, talent, groups, now, source_kind)
+                for video_id, card in found.items():
+                    # Prefer a Premiere classification if the same ID appears in both tabs.
+                    if video_id not in channel_candidates or source_kind == "videos":
+                        channel_candidates[video_id] = {**card, "talent": talent}
+                print(f"Scanned {talent['name']} {source_kind} tab: {len(found)} upcoming candidate(s).")
+            except Exception as error:
+                page_failures.append(f"{source_kind}: {error}")
+                print(f"WARNING: Could not scan {talent['name']} {source_kind} tab: {error}")
 
-        # Pilot the Premiere detector on Mako first. Expand to all talents only
-        # after the sample Premiere has been verified in the Actions log.
-        if talent["id"] != "mako-sameshima":
+        if page_failures:
+            failed_talent_ids.add(talent["id"])
+            print(f"WARNING: Partial channel scan for {talent['name']}: " + "; ".join(page_failures))
+        candidates.update(channel_candidates)
+
+    verified_events = {}
+    candidate_ids = list(candidates)
+    for offset in range(0, len(candidate_ids), 50):
+        batch = candidate_ids[offset:offset + 50]
+        if not batch:
             continue
         try:
-            channel_id = resolve_channel_id(talent)
-            premiere_events.update(scan_channel_premieres(channel_id, talent, groups, now))
+            details = api_get("videos", {
+                "part": "snippet,liveStreamingDetails",
+                "id": ",".join(batch)
+            })
         except Exception as error:
-            failures.append(f'{talent["name"]} Premiere scan: {error}')
-            failed_talent_ids.add(talent["id"])
-            print(f'WARNING: Could not scan Videos tab for {talent["name"]}: {error}')
+            print(f"WARNING: Could not verify candidate batch ({len(batch)} videos): {error}")
+            for video_id in batch:
+                failed_talent_ids.add(candidates[video_id]["talent"]["id"])
+            continue
 
-    events = list(premiere_events.values())
-    video_ids = list(live_video_owners)
-    for offset in range(0, len(video_ids), 50):
-        batch = video_ids[offset:offset + 50]
-        detail_data = api_get("videos", {
-            "part": "snippet,liveStreamingDetails", "id": ",".join(batch)
-        })
-        for video in detail_data.get("items", []):
+        for video in details.get("items", []):
+            video_id = video.get("id")
             snippet = video.get("snippet", {})
             scheduled = video.get("liveStreamingDetails", {}).get("scheduledStartTime")
             if snippet.get("liveBroadcastContent") != "upcoming" or not scheduled:
                 continue
-            title = snippet.get("title", "")
-            if "[not a stream]" in title.lower():
-                print(f'Skipped non-stream item: {title}')
+            try:
+                start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
+            except (TypeError, ValueError):
                 continue
-            start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
             if start <= now:
                 continue
-            talent = live_video_owners[video["id"]]
-            thumbnails = snippet.get("thumbnails", {})
-            thumbnail = (thumbnails.get("high") or thumbnails.get("medium") or thumbnails.get("default") or {}).get("url", "")
-            events.append({
-                "talentId": talent["id"], "talentName": talent["name"],
+
+            card = candidates.get(video_id, {})
+            talent = card.get("talent")
+            if not talent:
+                continue
+            source_kind = card.get("source", "streams")
+            is_premiere = source_kind == "videos" or "premiere" in card.get("badge", "")
+            event_type = "premiere" if is_premiere else "livestream"
+            title = card.get("title") or snippet.get("title") or f'{talent["name"]} {event_type.title()}'
+            thumbnail = card.get("thumbnail", "")
+            if not thumbnail:
+                thumbs = snippet.get("thumbnails", {})
+                thumbnail = (thumbs.get("high") or thumbs.get("medium") or thumbs.get("default") or {}).get("url", "")
+            verified_events[video_id] = {
+                "talentId": talent["id"],
+                "talentName": talent["name"],
                 "groupId": talent["groupId"],
                 "groupName": groups.get(talent["groupId"], talent["groupId"]),
                 "talentStatus": talent.get("status", "independent"),
-                "title": title or f'{talent["name"]} Livestream',
+                "title": title,
                 "startAt": start.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
-                "url": f'https://www.youtube.com/watch?v={video["id"]}',
-                "thumbnail": thumbnail, "description": "",
-                "eventType": "livestream", "isLiveRoom": True
-            })
+                "url": f"https://www.youtube.com/watch?v={video_id}",
+                "thumbnail": thumbnail,
+                "description": "",
+                "eventType": event_type,
+                "isLiveRoom": event_type == "livestream"
+            }
 
+    events = list(verified_events.values())
     known_urls = {event.get("url") for event in events}
     talent_by_id = {talent["id"]: talent for talent in talents}
     for old_event in previous_events:
@@ -414,13 +497,17 @@ def main():
             continue
         if old_start <= now:
             continue
-        talent = talent_by_id[talent_id]
+        talent = talent_by_id.get(talent_id)
+        if not talent:
+            continue
         event_type = old_event.get("eventType", "livestream")
         old_event.update({
-            "talentName": talent["name"], "groupId": talent["groupId"],
+            "talentName": talent["name"],
+            "groupId": talent["groupId"],
             "groupName": groups.get(talent["groupId"], talent["groupId"]),
             "talentStatus": talent.get("status", "independent"),
-            "eventType": event_type, "isLiveRoom": event_type == "livestream"
+            "eventType": event_type,
+            "isLiveRoom": event_type == "livestream"
         })
         events.append(old_event)
         known_urls.add(old_event.get("url"))
@@ -430,20 +517,15 @@ def main():
     if sample:
         print("SAMPLE CHECK PASSED: AwsDGI6oNVQ detected as " + sample.get("eventType", "unknown") + " at " + sample["startAt"])
     else:
-        print("SAMPLE CHECK: AwsDGI6oNVQ was not found as a future Premiere in the Mako Videos page scan.")
+        print("SAMPLE CHECK: AwsDGI6oNVQ was not found among verified future events.")
 
     events.sort(key=lambda event: event["startAt"])
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     premiere_count = sum(event.get("eventType") == "premiere" for event in events)
     live_count = sum(event.get("eventType", "livestream") == "livestream" for event in events)
-    print(f"Saved {len(events)} upcoming events: {live_count} livestream(s), {premiere_count} Premiere(s), across {len(talents) - len(failed_talent_ids)}/{len(talents)} fully checked talent channels.")
-    if failures:
-        print("Channel warnings:")
-        for failure in failures:
-            print(" - " + failure)
-        if len(failed_talent_ids) == len(talents):
-            print("WARNING: YouTube Data API was unavailable for every channel. Keeping the last-known future events and any independently verified Premiere results; this is a non-fatal refresh skip.")
+    checked_count = len(talents) - len(failed_talent_ids)
+    print(f"Saved {len(events)} upcoming events: {live_count} livestream(s), {premiere_count} Premiere(s), across {checked_count}/{len(talents)} channels without page/API errors.")
 
 
 if __name__ == "__main__":
