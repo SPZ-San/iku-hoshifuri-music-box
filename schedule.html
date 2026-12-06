@@ -88,7 +88,7 @@ main,.container{position:relative;z-index:1}
 <p class="section-label">02 · Select a talent</p>
 <div id="talentList" class="talent-list"></div>
 </section>
-<div class="schedule-toolbar"><span id="scheduleRange">Loading schedule…</span><span class="timezone">Times shown in your local timezone</span></div>
+<div class="schedule-toolbar"><span id="scheduleRange">Loading schedule…</span><span class="timezone">Your local time · Japan Standard Time (JST)</span></div>
 <div id="scheduleContent" class="loading" aria-live="polite">Loading talent and schedule data…</div>
 </main>
 <footer>A fan-made schedule of upcoming livestreams and Premieres for PRIMA Project talents.</footer>
@@ -106,7 +106,7 @@ let selectedTalent="";
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function eventDate(event){const date=new Date(event.startAt);return Number.isNaN(date.getTime())?null:date;}
 function formatDate(date){return new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);}
-function formatTime(date){return new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(date);}
+function formatTime(date){const local=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(date);const jst=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Asia/Tokyo"}).format(date);const jstDate=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Tokyo"}).format(date);const localDate=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}).format(date);return "Local: "+local+" · JST: "+jst+(localDate!==jstDate?" (JST "+jstDate+")":"");}
 function getVideoId(url){try{const parsed=new URL(url);if(parsed.hostname.includes("youtu.be"))return parsed.pathname.split("/").filter(Boolean)[0]||"";return parsed.searchParams.get("v")||"";}catch{return "";}}
 function renderGroups(){
  const sections=[{label:"PRIMA Project",items:groups.filter(group=>group.section!=="special")},{label:"Special Groups",items:groups.filter(group=>group.section==="special")}].filter(section=>section.items.length);
