@@ -103,8 +103,8 @@
 
   async function navigate(path, options = {}) {
     const url = new URL(path, window.location.href);
-    const targetPath = normalizePath(url.pathname);
-    if (!allowedPages.has(targetPath)) return false;
+    const targetPath = resolvePagePath(url.pathname);
+    if (!targetPath) return false;
     if (targetPath === current.path) {
       if (url.hash) document.querySelector(url.hash)?.scrollIntoView({ behavior: "smooth" });
       return true;
@@ -166,7 +166,7 @@
     const link = event.target.closest("a[href]");
     if (!link || link.target === "_blank" || link.hasAttribute("download") || link.dataset.noSpa !== undefined) return;
     const url = new URL(link.href, window.location.href);
-    if (url.origin !== window.location.origin || !allowedPages.has(normalizePath(url.pathname))) return;
+    if (url.origin !== window.location.origin || !resolvePagePath(url.pathname)) return;
     event.preventDefault();
     navigate(url.href);
   });
