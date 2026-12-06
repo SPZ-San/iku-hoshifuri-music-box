@@ -437,8 +437,35 @@ def main():
             print(f"WARNING: Partial channel scan for {talent['name']}: " + "; ".join(page_failures))
         candidates.update(channel_candidates)
 
+    # Re-verify previously published rooms even when YouTube has moved them off its tabs.
+    talent_by_id = {talent["id"]: talent for talent in talents}
+    previous_by_video = {}
+    for old_event in previous_events:
+        video_id = old_event.get("url", "").split("v=")[-1].split("&")[0]
+        talent = talent_by_id.get(old_event.get("talentId"))
+        if len(video_id) != 11 or not talent:
+            continue
+        previous_by_video[video_id] = old_event
+        if video_id not in candidates:
+            previous_type = old_event.get("eventType", "livestream")
+            candidates[video_id] = {
+                "title": old_event.get("title", ""),
+                "thumbnail": old_event.get("thumbnail", ""),
+                "source": "videos" if previous_type == "premiere" else "streams",
+                "badge": "premiere" if previous_type == "premiere" else "",
+                "isLiveBadge": False,
+                "talent": talent,
+                "previous": old_event
+            }
+        else:
+            candidates[video_id]["previous"] = old_event
+            candidates[video_id]["title"] = candidates[video_id].get("title") or old_event.get("title", "")
+            candidates[video_id]["thumbnail"] = candidates[video_id].get("thumbnail") or old_event.get("thumbnail", "")
+
     verified_events = {}
     candidate_ids = list(candidates)
+    returned_video_ids = set()
+    failed_video_ids = set()
     for offset in range(0, len(candidate_ids), 50):
         batch = candidate_ids[offset:offset + 50]
         if not batch:
@@ -452,10 +479,12 @@ def main():
             print(f"WARNING: Could not verify candidate batch ({len(batch)} videos): {error}")
             for video_id in batch:
                 failed_talent_ids.add(candidates[video_id]["talent"]["id"])
+                failed_video_ids.add(video_id)
             continue
 
         for video in details.get("items", []):
             video_id = video.get("id")
+            returned_video_ids.add(video_id)
             snippet = video.get("snippet", {})
             live_details = video.get("liveStreamingDetails", {})
             broadcast_state = snippet.get("liveBroadcastContent")
@@ -493,17 +522,28 @@ def main():
                     start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
                 except (TypeError, ValueError):
                     continue
-                if start <= now:
+                # A late-starting waiting room stays visible as UPCOMING for up to 12 hours.
+                if start <= now and now - start > timedelta(hours=12):
+                    print(f"Expired stale waiting room: {snippet.get('title', video_id)}")
                     continue
             else:
-                continue
+                previous = candidates.get(video_id, {}).get("previous")
+                if not previous:
+                    continue
+                try:
+                    previous_start = datetime.fromisoformat(previous["startAt"].replace("Z", "+00:00"))
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if previous_start <= now and now - previous_start > timedelta(hours=12):
+                    continue
+                start = previous_start
 
             card = candidates.get(video_id, {})
             talent = card.get("talent")
             if not talent:
                 continue
-            source_kind = card.get("source", "streams")
-            is_premiere = source_kind == "videos" or "premiere" in card.get("badge", "")
+            previous = card.get("previous", {})
+            is_premiere = "premiere" in card.get("badge", "").casefold() or previous.get("eventType") == "premiere"
             event_type = "premiere" if is_premiere else "livestream"
             event_status = "live" if is_live and event_type == "livestream" else "upcoming"
             title = card.get("title") or snippet.get("title") or f'{talent["name"]} {event_type.title()}'
@@ -524,21 +564,23 @@ def main():
                 "description": "",
                 "eventType": event_type,
                 "eventStatus": event_status,
-                "isLiveRoom": event_type == "livestream"
+                "isLiveRoom": event_type == "livestream",
+                "lastVerifiedAt": now.isoformat().replace("+00:00", "Z")
             }
 
     events = list(verified_events.values())
     known_urls = {event.get("url") for event in events}
-    talent_by_id = {talent["id"]: talent for talent in talents}
     for old_event in previous_events:
         talent_id = old_event.get("talentId")
         if talent_id not in failed_talent_ids or old_event.get("url") in known_urls:
             continue
+        last_verified_raw = old_event.get("lastVerifiedAt", old_event.get("startAt"))
         try:
-            old_start = datetime.fromisoformat(old_event["startAt"].replace("Z", "+00:00"))
-        except (KeyError, TypeError, ValueError):
+            last_verified = datetime.fromisoformat(last_verified_raw.replace("Z", "+00:00"))
+        except (AttributeError, TypeError, ValueError):
             continue
-        if old_start <= now:
+        if now - last_verified > timedelta(hours=1):
+            print(f"Expired unverified stale event for {talent_id}: {old_event.get('title', '')}")
             continue
         talent = talent_by_id.get(talent_id)
         if not talent:
@@ -561,6 +603,10 @@ def main():
         print("SAMPLE CHECK PASSED: AwsDGI6oNVQ detected as " + sample.get("eventType", "unknown") + " at " + sample["startAt"])
     else:
         print("SAMPLE CHECK: AwsDGI6oNVQ was not found among verified future events.")
+
+    missing_previous = set(previous_by_video) - returned_video_ids - failed_video_ids
+    if missing_previous:
+        print(f"Removed {len(missing_previous)} previous event(s) no longer returned by YouTube Data API.")
 
     events.sort(key=lambda event: event["startAt"])
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
