@@ -15,14 +15,14 @@ async function triggerSchedule(env) {
 
   // Do not pile up duplicate dispatches while a scan is queued or running.
   const runsResponse = await fetch(
-    `${API}/actions/runs?status=queued,in_progress&per_page=1`,
+    `${API}/actions/workflows/${WORKFLOW}/runs?per_page=100`,
     { headers: HEADERS(env.GITHUB_TOKEN) }
   );
   if (!runsResponse.ok) {
     throw new Error(`Could not inspect GitHub Actions: ${runsResponse.status} ${await runsResponse.text()}`);
   }
   const runs = await runsResponse.json();
-  if ((runs.workflow_runs || []).length > 0) {
+  if ((runs.workflow_runs || []).some((run) => ["queued", "in_progress"].includes(run.status))) {
     console.log("Schedule workflow is already queued or running; skipping this tick.");
     return;
   }
