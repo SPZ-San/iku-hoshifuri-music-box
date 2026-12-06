@@ -12,8 +12,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "oumiya-emma",
@@ -28,8 +27,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "non-anon",
@@ -44,8 +42,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "rita-kamishiro",
@@ -60,8 +57,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "luto-araka",
@@ -76,8 +72,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "non-anon",
@@ -92,8 +87,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "mako-sameshima",
@@ -104,12 +98,11 @@
     "title": "【Cover】好きですが好きですか？【Mako Sameshima and @rakunpoko 】",
     "startAt": "2026-12-11T23:00:00Z",
     "url": "https://www.youtube.com/watch?v=AwsDGI6oNVQ",
-    "thumbnail": "https://i.ytimg.com/vi/AwsDGI6oNVQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDmNre07LLJILtJCFawB1Oqd6j7RA",
+    "thumbnail": "https://i.ytimg.com/vi/AwsDGI6oNVQ/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLChsDlCVmLnXV2G_GjXQjlAQRJPYQ",
     "description": "",
     "eventType": "premiere",
     "eventStatus": "upcoming",
-    "isLiveRoom": false,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": false
   },
   {
     "talentId": "mako-sameshima",
@@ -124,8 +117,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "amau-meiko",
@@ -140,8 +132,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "uten-hiyori",
@@ -156,8 +147,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "luto-araka",
@@ -172,8 +162,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "non-anon",
@@ -188,8 +177,7 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "naki-kamizuki",
@@ -200,12 +188,11 @@
     "title": "【Free Chat】",
     "startAt": "2027-12-24T17:35:00Z",
     "url": "https://www.youtube.com/watch?v=Q0Off4H2ikQ",
-    "thumbnail": "https://i.ytimg.com/vi/Q0Off4H2ikQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDIyod9PgOOwF8IbiWl5EqZE4sI8Q",
+    "thumbnail": "https://i.ytimg.com/vi/Q0Off4H2ikQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjU1IqQBhjg6gQg4KgB&rs=AOn4CLCPFNZumo745Gg5DaehadAA56kAYA&usqp=CBU",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "aoi-tokimori",
@@ -216,12 +203,11 @@
     "title": "【FREE CHAT SPACE】",
     "startAt": "2028-02-01T03:00:00Z",
     "url": "https://www.youtube.com/watch?v=uvqEP6gBA7k",
-    "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLD6yU4zcOBa4B0jgXvV24XV_U4Tyw",
+    "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD6HvZCo9K11qFhEDRa0iEL2n3New&usqp=CBQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   },
   {
     "talentId": "oumiya-emma",
@@ -236,7 +222,6 @@
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
-    "isLiveRoom": true,
-    "lastVerifiedAt": "2026-12-06T13:22:40.920883Z"
+    "isLiveRoom": true
   }
 ]
