@@ -4,9 +4,9 @@ This optional external scheduler triggers the existing GitHub Actions schedule w
 
 ## Why this is needed
 
-GitHub Actions scheduled workflows have a minimum five-minute cron interval and can be delayed. The Cloudflare Worker uses a one-minute Cron Trigger to request a workflow dispatch. The Worker first checks whether the schedule workflow is already queued or running, so it does not intentionally stack duplicate scans.
+GitHub Actions scheduled workflows have a minimum five-minute cron interval and can be delayed. The Cloudflare Worker uses a one-minute Cron Trigger to request a workflow dispatch. The Worker first checks whether the schedule workflow is queued, running, waiting, requested, or pending, so it does not intentionally stack duplicate scans.
 
-The Schedule page itself already refreshes `data/schedule.json` every 15 seconds. Once the workflow commits new data, an open Schedule page should pick it up on its next refresh.
+The Schedule page itself refreshes `data/schedule.json` every 15 seconds. Polling is single-flight (no overlapping requests) and unchanged data is not re-rendered. Once the workflow commits new data, an open Schedule page should pick it up on its next refresh.
 
 ## Setup
 
@@ -21,7 +21,7 @@ The Schedule page itself already refreshes `data/schedule.json` every 15 seconds
    ```
 7. Save and wait for Cloudflare to propagate the Cron Trigger. Cloudflare notes that trigger changes can take several minutes (up to 15 minutes) to propagate.
 
-The repository also includes `wrangler.toml` with the same one-minute cron configuration if you prefer deploying with Wrangler.
+The workflow job has a 15-minute timeout so an unusually slow or stuck scan cannot block future Worker dispatches indefinitely. The repository also includes `wrangler.toml` with the same one-minute cron configuration if you prefer deploying with Wrangler.
 
 ## Verify
 
@@ -34,7 +34,7 @@ The repository also includes `wrangler.toml` with the same one-minute cron confi
 
 The trigger requests a scan every minute when no scan is queued or running. Actual update time also depends on GitHub Actions startup, the duration of scanning all configured YouTube channels, YouTube availability/API responses, and Pages data refresh. This is not a hard real-time guarantee.
 
-If a scan takes longer than a minute, the Worker skips intervening ticks and triggers the next scan after the current one finishes. The existing five-minute GitHub cron remains as a fallback.
+If a scan takes longer than a minute, the Worker skips intervening ticks and triggers the next scan after the current one finishes. GitHub Actions also enforces a 15-minute job timeout as a final safeguard. The existing five-minute GitHub cron remains as a fallback.
 
 ## Security
 
