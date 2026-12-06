@@ -5,11 +5,12 @@
   window.__ikuMusicBoxNavigation = true;
 
   const allowedPages = new Set(["index.html", "archive.html", "schedule.html", "about.html"]);
-  const normalizePath = pathname => {
-    const clean = pathname.replace(/\\/+$/, "");
+  const resolvePagePath = pathname => {
+    const clean = pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
     const name = clean.split("/").pop();
-    return allowedPages.has(name) ? name : "index.html";
+    return allowedPages.has(name) ? name : null;
   };
+  const normalizePath = pathname => resolvePagePath(pathname) || "index.html";
   const currentPath = () => normalizePath(window.location.pathname);
   const getStyle = doc => doc.head.querySelector("style");
   const getFooter = doc => doc.body.querySelector("footer");
