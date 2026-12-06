@@ -127,10 +127,9 @@ def is_within_waiting_room_grace(start, now, grace=timedelta(hours=12)):
     return start > now or now - start <= grace
 
 
-def is_recently_verified(last_verified, now, max_age=timedelta(hours=1)):
-    """Bound how long stale data may be retained after YouTube API failures."""
-    age = now - last_verified
-    return timedelta(0) <= age <= max_age
+def should_preserve_after_api_failure(start, now):
+    """Only preserve future waiting rooms when the authoritative API is unavailable."""
+    return start > now
 
 
 def is_schedule_announcement(title):
@@ -623,8 +622,7 @@ def main():
                 "description": "",
                 "eventType": event_type,
                 "eventStatus": event_status,
-                "isLiveRoom": event_type == "livestream",
-                "lastVerifiedAt": now.isoformat().replace("+00:00", "Z")
+                "isLiveRoom": event_type == "livestream"
             }
 
     events = list(verified_events.values())
@@ -637,20 +635,15 @@ def main():
         # positively identified as ended or unavailable.
         if old_video_id not in failed_video_ids or old_event.get("url") in known_urls:
             continue
-        last_verified_raw = old_event.get("lastVerifiedAt")
-        if last_verified_raw:
-            try:
-                last_verified = datetime.fromisoformat(last_verified_raw.replace("Z", "+00:00"))
-            except (AttributeError, TypeError, ValueError):
-                continue
-        else:
-            # One-time migration for older schedule records without verification metadata.
-            last_verified = now
-        if not is_recently_verified(last_verified, now):
-            print(f"Expired unverified stale event for {talent_id}: {old_event.get('title', '')}")
+        try:
+            old_start = datetime.fromisoformat(old_event["startAt"].replace("Z", "+00:00"))
+        except (KeyError, TypeError, ValueError):
             continue
-        if not last_verified_raw:
-            old_event["lastVerifiedAt"] = now.isoformat().replace("+00:00", "Z")
+        # Never preserve a possibly-live or overdue room during an API outage:
+        # without a fresh actualEndTime check it could remain falsely LIVE.
+        if not should_preserve_after_api_failure(old_start, now):
+            print(f"Dropped unverified overdue event for {talent_id}: {old_event.get('title', '')}")
+            continue
         talent = talent_by_id.get(talent_id)
         if not talent:
             continue
