@@ -14,6 +14,14 @@ class LivestreamLifecycleTests(unittest.TestCase):
     def test_stream_is_not_live_before_actual_start(self):
         self.assertFalse(is_live_broadcast({}))
 
+    def test_streams_tab_live_badge_can_mark_stream_live_early(self):
+        self.assertTrue(is_live_broadcast({}, is_live_badge=True))
+
+    def test_live_badge_does_not_override_actual_end(self):
+        self.assertFalse(is_live_broadcast({
+            "actualEndTime": "2026-12-06T11:00:00Z"
+        }, is_live_badge=True))
+
     def test_actual_end_always_overrides_actual_start(self):
         self.assertFalse(is_live_broadcast({
             "actualStartTime": "2026-12-06T10:00:00Z",
