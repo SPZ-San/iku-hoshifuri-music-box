@@ -77,8 +77,10 @@
     if (document.querySelector(".music-player")) return;
     const player = parsedBody.querySelector(".music-player");
     const miniPlayer = parsedBody.querySelector("#miniPlayerShell");
+    const restoreButton = parsedBody.querySelector("#restorePlayerBar");
     if (player) document.body.appendChild(document.importNode(player, true));
     if (miniPlayer) document.body.appendChild(document.importNode(miniPlayer, true));
+    if (restoreButton) document.body.appendChild(document.importNode(restoreButton, true));
   }
 
   function runPageScripts(parsedBody) {
