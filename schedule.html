@@ -300,7 +300,8 @@ function renderSchedule(){
  const upcoming=events.filter(event=>{
   const date=eventDate(event);
   const isLive=event.eventStatus==="live"||event.isLiveNow===true;
-  return primaTalentIds.includes(event.talentId)&&event.url&&date&&((isLive)||(date>=weekStart&&date<weekEnd&&date>now));
+  const lateWaitingRoom=event.eventType==="livestream"&&event.eventStatus==="upcoming"&&date&&date<=now&&now-date<=12*60*60*1000;
+  return primaTalentIds.includes(event.talentId)&&event.url&&date&&((isLive)||(date>=weekStart&&date<weekEnd&&date>now)||lateWaitingRoom);
  }).sort((a,b)=>{
   const aLive=a.eventStatus==="live"||a.isLiveNow===true;
   const bLive=b.eventStatus==="live"||b.isLiveNow===true;
