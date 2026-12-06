@@ -792,6 +792,83 @@ nav a{color:#eadcf5}
 nav a:hover,nav a.active{color:#ffc1e4;text-shadow:0 0 13px rgba(237,139,201,.3)}
 nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100%);box-shadow:0 0 12px rgba(237,139,201,.48)}
 
+
+
+/* ARCHIVE LISTENING ROOM — compact, intentional first impression */
+.archive-hero{
+  min-height:250px;display:flex;align-items:center;justify-content:space-between;gap:28px;
+  margin:0 0 22px;padding:28px 34px;border:1px solid rgba(202,174,255,.2);border-radius:26px;
+  overflow:hidden;background:radial-gradient(ellipse at 82% 50%,rgba(157,101,204,.22),transparent 38%),linear-gradient(112deg,rgba(35,22,55,.88),rgba(54,31,76,.58) 58%,rgba(87,43,91,.38));
+  box-shadow:0 18px 45px rgba(5,3,14,.24),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.archive-hero::before{display:none}
+.archive-hero-copy{position:relative;z-index:2;max-width:650px}
+.archive-hero .eyebrow{margin-bottom:12px}
+.archive-hero h1{margin:0 0 10px;font-size:clamp(38px,5vw,58px)}
+.archive-hero p:last-child{max-width:560px;color:#d4c6e3;line-height:1.75;font-size:14px}
+.archive-hero-orbit{position:relative;flex:0 0 clamp(150px,22vw,245px);width:clamp(150px,22vw,245px);aspect-ratio:1;display:grid;place-items:center}
+.archive-orbit-ring{position:absolute;inset:12%;border:1px solid rgba(217,194,243,.3);border-radius:50%;transform:rotate(-25deg) scaleY(.62)}
+.archive-orbit-ring-two{inset:1%;border-color:rgba(241,139,200,.25);transform:rotate(48deg) scaleY(.68)}
+.archive-orbit-star{display:grid;place-items:center;width:76px;height:76px;border:1px solid rgba(255,220,244,.48);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8d9f0,#a66bc5 55%,#4c316b);color:#fff;font-size:37px;text-shadow:0 0 18px #fff;box-shadow:0 0 35px rgba(241,139,200,.3),0 0 80px rgba(154,80,214,.25)}
+.archive-orbit-note{position:absolute;right:13%;top:17%;color:#f6c5e2;font-size:23px;text-shadow:0 0 18px rgba(241,139,200,.7)}
+.archive-ribbon{margin:0 0 22px}
+.listening-room-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:18px;align-items:stretch;margin-bottom:34px}
+.listening-room-grid .player-panel{margin:0;min-width:0;min-height:100%;}
+.listening-room-grid .turntable-panel{display:flex;flex-direction:column;justify-content:center;padding:22px}
+.turntable-heading{align-items:flex-start;margin-bottom:17px}
+.turntable-heading-copy{display:block}
+.turntable-title{margin-top:7px;font-family:Georgia,serif;font-size:clamp(19px,2vw,25px)!important;font-weight:normal!important;line-height:1.25;color:#fbf8ff}
+.turntable-chip{margin-top:2px}
+.vinyl-deck{height:150px;flex:0 0 auto}
+.vinyl-platter{left:clamp(18px,5%,58px);top:20px;width:108px;height:108px}
+.vinyl-record{width:98px;height:98px}
+.tonearm-pivot{left:calc(clamp(18px,5%,58px) + 96px);top:26px}
+.tonearm{left:calc(clamp(18px,5%,58px) + 103px);top:33px;width:82px}
+.vinyl-caption{left:clamp(185px,38%,270px);right:clamp(118px,27%,175px)}
+.vinyl-caption strong{font-size:clamp(15px,1.8vw,22px)}
+.turntable-artwork{right:12px;width:clamp(105px,23%,155px)}
+.vinyl-state{position:static;align-self:flex-end;margin-top:11px}
+.listening-room-grid .playlist-panel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:clamp(20px,2.5vw,30px)}
+.playlist-panel::before{right:-105px;opacity:.5}
+.playlist-panel::after{right:-65px;opacity:.5}
+.playlist-kicker{position:relative;z-index:1;color:#f2b9dc;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.playlist-panel h2{position:relative;z-index:1;font-size:clamp(22px,2.4vw,29px)}
+.playlist-panel p{position:relative;z-index:1;margin:0 0 7px;max-width:320px}
+.playlist-panel .primary-button{position:relative;z-index:1;grid-column:auto;grid-row:auto;justify-self:start;margin:0;white-space:nowrap}
+.playlist-panel .player-frame{width:100%;max-height:none;aspect-ratio:16/9;margin-top:8px}
+.playlist-panel .player-frame iframe{display:block}
+@media(max-width:900px){
+  .listening-room-grid{grid-template-columns:minmax(0,1fr)}
+  .listening-room-grid .turntable-panel{order:0}
+  .listening-room-grid .playlist-panel{order:1;min-height:210px}
+  .vinyl-deck{height:160px}
+}
+@media(max-width:600px){
+  .archive-hero{min-height:0;padding:25px 22px;gap:8px}
+  .archive-hero-orbit{flex-basis:105px;width:105px;margin-right:-22px;opacity:.8}
+  .archive-orbit-star{width:48px;height:48px;font-size:24px}
+  .archive-orbit-note{font-size:16px}
+  .archive-hero h1{font-size:clamp(34px,9vw,46px)}
+  .archive-hero p:last-child{font-size:12px;line-height:1.65}
+  .listening-room-grid{gap:13px;margin-bottom:28px}
+  .listening-room-grid .turntable-panel{padding:16px}
+  .turntable-heading{gap:8px}
+  .turntable-title{font-size:19px!important}
+  .turntable-chip{font-size:8px;padding:5px 7px}
+  .vinyl-deck{height:170px}
+  .vinyl-platter{left:12px;top:32px;width:104px;height:104px}
+  .vinyl-record{width:94px;height:94px}
+  .tonearm-pivot{left:105px;top:36px}
+  .tonearm{left:112px;top:43px;width:80px}
+  .vinyl-caption{left:132px;right:10px;top:18%;transform:none}
+  .vinyl-caption strong{font-size:clamp(12px,3.5vw,16px);margin-bottom:3px}
+  .vinyl-caption span{font-size:7px;letter-spacing:.04em}
+  .turntable-artwork{display:none}
+  .vinyl-state{align-self:flex-end;margin-top:8px}
+  .listening-room-grid .playlist-panel{padding:20px;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.archive-orbit-ring{transform:none}}
+
 </style>
 </head>
 <body>
@@ -809,10 +886,18 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
   </header>
 
   <main class="container">
-    <section class="intro">
-      <p class="eyebrow">A Musical Universe</p>
-      <h1>Music Archive</h1>
-      <p>Every song tells a story, and every melody holds a memory. From the earliest covers to the latest collaborations, this is a little universe dedicated to preserving the music, moments, and memories Iku Hoshifuri has shared with us along the way. Some songs may fade with time, but the feelings they leave behind will always remain. Welcome to a universe where every melody has a place, and every memory shines like a star.</p>
+    <section class="intro archive-hero">
+      <div class="archive-hero-copy">
+        <p class="eyebrow">A Musical Universe</p>
+        <h1>Music Archive</h1>
+        <p>A collection of songs, covers, and collaborations shared by Iku Hoshifuri. Find a melody, revisit a memory, and let the music play.</p>
+      </div>
+      <div class="archive-hero-orbit" aria-hidden="true">
+        <span class="archive-orbit-ring archive-orbit-ring-one"></span>
+        <span class="archive-orbit-ring archive-orbit-ring-two"></span>
+        <span class="archive-orbit-star">✦</span>
+        <span class="archive-orbit-note">♫</span>
+      </div>
     </section>
 
     <div class="archive-ribbon" aria-label="Music archive overview">
@@ -821,32 +906,36 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
       <span class="archive-ribbon-moon" aria-hidden="true">☾</span>
     </div>
 
-    <section class="player-panel" aria-label="YouTube playlist player">
-      <h2>Listen to the Collection</h2>
-      <p>Play the curated Covers &amp; Originals YouTube playlist here, or open verified individual videos from their catalog cards below.</p>
-      <button class="primary-button" id="loadPlaylistButton" type="button">Load YouTube Playlist ✦</button>
-      <div class="player-frame" id="playerFrame">
-        <iframe id="youtubePlaylist" title="Iku Hoshifuri Covers and Originals playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-    </section>
+    <section class="listening-room-grid" aria-label="Listening room">
+      <section class="player-panel turntable-panel" aria-label="Dedicated vinyl turntable">
+        <div class="turntable-heading">
+          <div class="turntable-heading-copy">
+            <span class="turntable-kicker">The listening room</span>
+            <h2 class="turntable-title">Now playing, under the stars</h2>
+          </div>
+          <span class="turntable-chip">Iku Music Box</span>
+        </div>
+        <div class="vinyl-deck" id="turntableDeck" aria-label="Animated vinyl record turntable">
+          <div class="vinyl-platter"><div class="vinyl-record"></div></div>
+          <div class="tonearm-pivot"></div><div class="tonearm"></div>
+          <div class="vinyl-caption"><strong id="turntableTrackTitle">Choose a song to begin</strong><span id="turntableTrackArtist">Iku Hoshifuri · Music Box</span></div>
+          <div class="turntable-artwork" aria-label="Currently playing song thumbnail">
+            <img id="turntableTrackThumbnail" alt="Choose a song to see its thumbnail" loading="lazy" referrerpolicy="no-referrer">
+            <span class="turntable-artwork-glow" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="vinyl-state" id="turntableState" aria-live="polite">Waiting for a song</div>
+      </section>
 
-    <section class="player-panel turntable-panel" aria-label="Dedicated vinyl turntable">
-      <div class="turntable-heading">
-        <div class="turntable-heading-copy">
-          <span class="turntable-kicker">The listening room</span>
+      <section class="player-panel playlist-panel" aria-label="YouTube playlist player">
+        <span class="playlist-kicker">Curated playlist</span>
+        <h2>Explore the collection</h2>
+        <p>Listen to Iku's Covers &amp; Originals playlist, or choose an individual track from the archive below.</p>
+        <button class="primary-button" id="loadPlaylistButton" type="button">Open YouTube Playlist <span aria-hidden="true">↗</span></button>
+        <div class="player-frame" id="playerFrame">
+          <iframe id="youtubePlaylist" title="Iku Hoshifuri Covers and Originals playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <span class="turntable-chip">Iku Music Box</span>
-      </div>
-      <div class="vinyl-deck" id="turntableDeck" aria-label="Animated vinyl record turntable">
-        <div class="vinyl-platter"><div class="vinyl-record"></div></div>
-        <div class="tonearm-pivot"></div><div class="tonearm"></div>
-        <div class="vinyl-caption"><strong id="turntableTrackTitle">Choose a song to begin</strong><span id="turntableTrackArtist">Iku Hoshifuri · Music Box</span></div>
-        <div class="turntable-artwork" aria-label="Currently playing song thumbnail">
-          <img id="turntableTrackThumbnail" alt="Choose a song to see its thumbnail" loading="lazy" referrerpolicy="no-referrer">
-          <span class="turntable-artwork-glow" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="vinyl-state" id="turntableState" aria-live="polite">Waiting for a song</div>
+      </section>
     </section>
 
     <section class="archive-tools">
