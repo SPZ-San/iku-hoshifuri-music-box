@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 os.environ.setdefault("YOUTUBE_API_KEY", "unit-test-placeholder")
 
-from scripts.update_schedule import is_live_broadcast, is_within_waiting_room_grace
+from scripts.update_schedule import is_live_broadcast, is_schedule_announcement, is_within_waiting_room_grace
 
 
 class LivestreamLifecycleTests(unittest.TestCase):
@@ -31,6 +31,18 @@ class LivestreamLifecycleTests(unittest.TestCase):
     def test_late_waiting_room_expires_after_twelve_hours(self):
         now = datetime(2026, 12, 6, 12, tzinfo=timezone.utc)
         self.assertFalse(is_within_waiting_room_grace(now - timedelta(hours=12, seconds=1), now))
+
+    def test_explicit_not_a_stream_title_is_excluded(self):
+        self.assertTrue(is_schedule_announcement("[NOT A STREAM] WEEKLY SCHEDULE"))
+
+    def test_english_schedule_announcement_is_excluded(self):
+        self.assertTrue(is_schedule_announcement("【Iku's Weekly Schedule】"))
+
+    def test_japanese_schedule_announcement_is_excluded(self):
+        self.assertTrue(is_schedule_announcement("【 スケジュール】今週の予定です！遊びに来てくださいね！"))
+
+    def test_free_chat_with_schedule_words_is_retained(self):
+        self.assertFalse(is_schedule_announcement("Free chat! Weekly Schedule"))
 
 
 if __name__ == "__main__":
