@@ -508,9 +508,9 @@ def main():
             # The Streams tab badge can lead the Data API state transition,
             # but it is only accepted as LIVE when YouTube confirms that the
             # broadcast actually started and has not ended.
-            is_live = bool(actual_start) and (
-                broadcast_state == "live" or bool(card.get("isLiveBadge"))
-            )
+            # actualStartTime is the authoritative signal that a broadcast began.
+            # actualEndTime was checked above and always takes precedence.
+            is_live = bool(actual_start) and not bool(actual_end)
             if is_live:
                 live_start = actual_start or scheduled
                 try:
@@ -574,11 +574,15 @@ def main():
         talent_id = old_event.get("talentId")
         if talent_id not in failed_talent_ids or old_event.get("url") in known_urls:
             continue
-        last_verified_raw = old_event.get("lastVerifiedAt", old_event.get("startAt"))
-        try:
-            last_verified = datetime.fromisoformat(last_verified_raw.replace("Z", "+00:00"))
-        except (AttributeError, TypeError, ValueError):
-            continue
+        last_verified_raw = old_event.get("lastVerifiedAt")
+        if last_verified_raw:
+            try:
+                last_verified = datetime.fromisoformat(last_verified_raw.replace("Z", "+00:00"))
+            except (AttributeError, TypeError, ValueError):
+                continue
+        else:
+            # One-time migration for older schedule records without verification metadata.
+            last_verified = now
         if now - last_verified > timedelta(hours=1):
             print(f"Expired unverified stale event for {talent_id}: {old_event.get('title', '')}")
             continue
@@ -587,6 +591,7 @@ def main():
             continue
         event_type = old_event.get("eventType", "livestream")
         old_event.update({
+            "lastVerifiedAt": now.isoformat().replace("+00:00", "Z"),
             "talentName": talent["name"],
             "groupId": talent["groupId"],
             "groupName": groups.get(talent["groupId"], talent["groupId"]),
