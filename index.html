@@ -558,21 +558,21 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     </section>
 
     <section class="featured-song" id="featured-song" aria-labelledby="featured-title">
-      <a class="featured-art" href="https://www.youtube.com/watch?v=MGuQrJRa94Y" target="_blank" rel="noopener noreferrer" aria-label="Watch Teleport on YouTube">
-        <img src="https://i.ytimg.com/vi/MGuQrJRa94Y/hqdefault.jpg" alt="Teleport — Iku Hoshifuri YouTube thumbnail" loading="lazy">
+      <a class="featured-art" id="featuredArtLink" href="https://www.youtube.com/watch?v=MGuQrJRa94Y" target="_blank" rel="noopener noreferrer" aria-label="Watch Teleport on YouTube">
+        <img id="featuredThumbnail" src="https://i.ytimg.com/vi/MGuQrJRa94Y/hqdefault.jpg" alt="Teleport — Iku Hoshifuri YouTube thumbnail" loading="lazy">
       </a>
       <div class="featured-copy">
         <p class="featured-kicker">✦ A SONG TO BEGIN YOUR JOURNEY</p>
         <h2 id="featured-title">Teleport</h2>
-        <p>Step into Iku's musical universe with one of her original songs. Let the melody be your first stop in this little collection.</p>
-        <div class="featured-meta"><span>ORIGINAL SONG</span><span>IKU HOSHIFURI</span><span>FEATURED PICK</span></div>
+        <p>Discover a different original song from Iku every day. Let today's melody be your first stop in this little collection.</p>
+        <div class="featured-meta"><span>ORIGINAL SONG</span><span>IKU HOSHIFURI</span><span>DAILY FEATURED</span></div>
         <div class="featured-actions">
           <button class="featured-play" id="featuredPlayButton" type="button"><span aria-hidden="true">▶</span> Play Featured Song</button>
           <a class="featured-more" href="archive.html">Browse all music ↗</a>
         </div>
       </div>
-      <div class="featured-embed" id="featuredEmbed" aria-label="Teleport YouTube player">
-        <iframe id="featuredYoutube" title="Teleport by Iku Hoshifuri" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="featured-embed" id="featuredEmbed" aria-label="Featured original song YouTube player">
+        <iframe id="featuredYoutube" title="Featured original song by Iku Hoshifuri" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </section>
 
@@ -679,10 +679,43 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
   const button=document.getElementById("featuredPlayButton");
   const embed=document.getElementById("featuredEmbed");
   const frame=document.getElementById("featuredYoutube");
-  if(!button||!embed||!frame)return;
+  const title=document.getElementById("featured-title");
+  const artLink=document.getElementById("featuredArtLink");
+  const thumbnail=document.getElementById("featuredThumbnail");
+  if(!button||!embed||!frame||!title||!artLink||!thumbnail)return;
+
+  let featuredVideoId="MGuQrJRa94Y";
+  const setFeaturedSong=(song)=>{
+    if(!song||!Array.isArray(song.videoIds)||!song.videoIds.length)return;
+    featuredVideoId=song.videoIds[0];
+    title.textContent=song.title;
+    const videoUrl="https://www.youtube.com/watch?v="+encodeURIComponent(featuredVideoId);
+    artLink.href=videoUrl;
+    artLink.setAttribute("aria-label","Watch "+song.title+" on YouTube");
+    thumbnail.src="https://i.ytimg.com/vi/"+encodeURIComponent(featuredVideoId)+"/hqdefault.jpg";
+    thumbnail.alt=song.title+" — Iku Hoshifuri YouTube thumbnail";
+    frame.title=song.title+" by Iku Hoshifuri";
+    embed.setAttribute("aria-label",song.title+" YouTube player");
+    frame.removeAttribute("src");
+    embed.classList.remove("is-visible");
+    button.innerHTML='<span aria-hidden="true">▶</span> Play Featured Song';
+  };
+
+  // UTC date keeps the daily pick consistent for visitors around the world.
+  const utcDay=Math.floor(Date.now()/86400000);
+  fetch("data/songs.json")
+    .then(response=>{if(!response.ok)throw new Error("Could not load song archive");return response.json();})
+    .then(songs=>{
+      const originals=songs.filter(song=>song.category==="original"&&song.status==="verified"&&Array.isArray(song.videoIds)&&song.videoIds.length);
+      if(!originals.length)return;
+      const index=((utcDay%originals.length)+originals.length)%originals.length;
+      setFeaturedSong(originals[index]);
+    })
+    .catch(error=>console.warn("Daily featured song is using its fallback selection.",error));
+
   button.addEventListener("click",function(){
     if(!frame.src){
-      frame.src="https://www.youtube-nocookie.com/embed/MGuQrJRa94Y?autoplay=1&rel=0";
+      frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(featuredVideoId)+"?autoplay=1&rel=0";
     }
     embed.classList.add("is-visible");
     button.innerHTML='<span aria-hidden="true">♫</span> Now Playing';
