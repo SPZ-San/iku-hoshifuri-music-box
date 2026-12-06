@@ -74,6 +74,15 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
 @media(max-width:700px){.song-grid{grid-template-columns:1fr}}
 @media(max-width:600px){header{flex-direction:column;gap:15px;padding:16px 5%}nav{gap:22px}nav a{font-size:12px}.container{width:90%;padding-top:40px}.section-heading{align-items:flex-start;flex-direction:column}.player-panel{padding:17px}.filters{gap:8px}.filter{padding:9px 13px}}
 
+/* Hideable persistent player bar */
+body.player-bar-hidden{padding-bottom:0!important}
+body.player-bar-hidden .music-player{display:none!important}
+.player-bar-restore{display:none;position:fixed;z-index:70;right:18px;bottom:18px;border:1px solid #f18bc899;border-radius:22px;padding:10px 15px;background:linear-gradient(110deg,#321747f5,#54204df5);color:#fff0fa;box-shadow:0 8px 28px #09051299;backdrop-filter:blur(14px);font:600 12px inherit;cursor:pointer}
+body.player-bar-hidden .player-bar-restore{display:inline-flex;align-items:center;gap:8px}
+.player-bar-hide{border:1px solid #f18bc877;border-radius:14px;background:#ffffff0d;color:#f8eafa;padding:6px 10px;font-size:11px;cursor:pointer;white-space:nowrap}
+.player-bar-hide:hover{background:#f18bc822;border-color:var(--pink)}
+@media(max-width:700px){.player-bar-restore{right:12px;bottom:12px}}
+
 /* Persistent music player */
 body{padding-bottom:118px}
 .music-player{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(180px,1.2fr) minmax(130px,.8fr);align-items:center;gap:18px;padding:13px max(4%,calc((100% - 1120px)/2));border-top:1px solid #f18bc877;background:linear-gradient(105deg,#171326f5,#321747f5 60%,#54204df5);backdrop-filter:blur(18px);box-shadow:0 -12px 35px #09051288}
@@ -1074,7 +1083,7 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     </section>
   </main>
 
-  <section class="music-player" aria-label="Music player">
+  <section class="music-player" id="persistentMusicPlayer" aria-label="Music player">
     <div class="player-track">
       <div class="player-art" aria-hidden="true">✦</div>
       <div class="player-track-copy">
@@ -1101,9 +1110,11 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
       <span aria-hidden="true">♫</span>
       <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
       <button class="player-video-toggle" id="showMiniPlayer" type="button" aria-controls="miniPlayerShell" aria-expanded="false"><svg class="video-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="3"></rect><path d="m16 10 5-3v10l-5-3z"></path><path d="m8.5 10 4 2-4 2z" class="video-toggle-play"></path></svg><span class="video-toggle-label">Show video</span></button>
+      <button class="player-bar-hide" id="hidePlayerBar" type="button" aria-controls="persistentMusicPlayer" title="Hide music player">Hide bar</button>
     </div>
 
   </section>
+  <button class="player-bar-restore" id="restorePlayerBar" type="button" aria-controls="persistentMusicPlayer" title="Show music player">♫ Show player</button>
 
   <div class="player-video-shell" id="miniPlayerShell">
       <div class="player-video-toolbar" id="miniPlayerDragHandle">
@@ -1562,6 +1573,16 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     document.getElementById("volumeControl").addEventListener("input", event => {
       if (playerReady) ytPlayer.setVolume(Number(event.target.value));
     });
+
+    const hidePlayerBarButton = document.getElementById("hidePlayerBar");
+    const restorePlayerBarButton = document.getElementById("restorePlayerBar");
+    function setPlayerBarHidden(hidden) {
+      document.body.classList.toggle("player-bar-hidden", hidden);
+      if (hidePlayerBarButton) hidePlayerBarButton.setAttribute("aria-expanded", String(!hidden));
+      if (restorePlayerBarButton) restorePlayerBarButton.setAttribute("aria-hidden", String(!hidden));
+    }
+    hidePlayerBarButton?.addEventListener("click", () => setPlayerBarHidden(true));
+    restorePlayerBarButton?.addEventListener("click", () => setPlayerBarHidden(false));
 
     const miniPlayerShell = document.getElementById("miniPlayerShell");
     const turntableDeck = document.getElementById("turntableDeck");
