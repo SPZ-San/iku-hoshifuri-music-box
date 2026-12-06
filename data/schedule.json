@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "yura-rikudou",
-    "talentName": "Yura Rikudou",
-    "groupId": "requiem",
-    "groupName": "REQUIEM",
-    "talentStatus": "independent",
-    "title": "【GTA VI】More shopping~",
-    "startAt": "2026-12-06T14:01:39Z",
-    "url": "https://www.youtube.com/watch?v=bHQ_kP_SUJg",
-    "thumbnail": "https://i.ytimg.com/vi/bHQ_kP_SUJg/hq720.jpg?v=6b153843&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBI9uHrRA2WPUMTsvSeHrJpM6trtg",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "jun-akane",
     "talentName": "Jun Akane",
     "groupId": "polaris",
@@ -53,7 +38,7 @@
     "title": "Playing more Paralogues!! | FIRST PLAY: Fire Emblem Fortune's Weave",
     "startAt": "2026-12-06T23:00:00Z",
     "url": "https://www.youtube.com/watch?v=RW9-LyvltVE",
-    "thumbnail": "https://i.ytimg.com/vi/RW9-LyvltVE/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCU2n4bQtUb4yVk05NxUeJj5oLzGg",
+    "thumbnail": "https://i.ytimg.com/vi/RW9-LyvltVE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDFiyYQKlrtY44dHnQbRnKu7HqZBw",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
