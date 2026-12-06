@@ -37,6 +37,12 @@ def api_get(resource, params):
                 delay = 2 ** (attempt + 1)
             print("Temporary YouTube API HTTP " + str(error.code) + "; retrying in " + str(delay) + "s.")
             time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 3:
+                raise
+            delay = min(15, 2 ** (attempt + 1))
+            print(f"Temporary YouTube API network error: {error}; retrying in {delay}s.")
+            time.sleep(delay)
 
 
 def fetch_channel_page(channel_id, handle, tab="videos"):
