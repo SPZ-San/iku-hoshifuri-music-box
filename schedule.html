@@ -322,7 +322,7 @@ function renderSchedule(){
    const type=event.eventType==="premiere"?"premiere":"livestream";const isLive=event.eventStatus==="live"||event.isLiveNow===true;
    const label=isLive?"LIVE NOW":type==="premiere"?"PREMIERE":"LIVESTREAM";
    const action=isLive?"Watch Live Stream ↗":type==="premiere"?"Watch Premiere ↗":"Open YouTube Waiting Room ↗";
-   return '<article class="event'+(isLive?' is-live':'')+'"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div>'+(allPrima?'<p class="event-talent">'+escapeHTML(eventTalent?.name||"PRIMA Project")+'</p>':'')+'<span class="event-type '+(isLive?'live':type)+'">'+(isLive?'<i class="live-pulse"></i>':'')+label+'</span><h3>'+escapeHTML(event.title||talent.name+(type==="premiere"?" Premiere":" Livestream"))+'</h3><p class="event-meta">'+(isLive?'Streaming now · Started ':'')+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">'+action+'</a></div></article>';
+   return '<article class="event'+(isLive?' is-live':'')+'"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div>'+(allPrima?'<p class="event-talent">'+escapeHTML(eventTalent?.name||"PRIMA Project")+'</p>':'')+'<span class="event-type '+(isLive?'live':type)+'">'+(isLive?'<i class="live-pulse"></i>':'')+label+'</span><h3>'+escapeHTML(event.title||((allPrima?eventTalent?.name:talent.name)||"PRIMA Project")+(type==="premiere"?" Premiere":" Livestream"))+'</h3><p class="event-meta">'+(isLive?'Streaming now · Started ':'')+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">'+action+'</a></div></article>';
   }).join("");
   return '<section class="day-section"><h2 class="day-heading">'+escapeHTML(new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long"}).format(group.date))+'</h2><div class="events">'+cards+'</div></section>';
  }).join("");
@@ -336,7 +336,7 @@ async function loadSchedule(){
   if(!Array.isArray(config.groups)||!Array.isArray(config.talents)||!Array.isArray(schedule))throw new Error("Schedule data format is invalid.");
   groups=config.groups;talents=config.talents;events=schedule;
   if(!groups.length||!talents.length)throw new Error("No talent configuration found.");
-  selectedGroup="all-prima";selectedTalent="";
+  selectedGroup=groups[0].id;selectedTalent=talents.find(talent=>talent.groupId===selectedGroup)?.id||"";
   renderGroups();renderTalents();renderSchedule();
  }catch(error){content.className="error";content.textContent="The schedule is temporarily unavailable. Please refresh the page later.";rangeLabel.textContent="Schedule unavailable";}
 }
