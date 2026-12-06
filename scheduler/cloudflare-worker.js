@@ -13,7 +13,7 @@ const HEADERS = (token) => ({
 async function triggerSchedule(env) {
   if (!env.GITHUB_TOKEN) throw new Error("Missing GITHUB_TOKEN secret.");
 
-  // Do not pile up duplicate dispatches while a scan is queued or running.
+  // Do not pile up duplicate dispatches while a scan is active.
   const runsResponse = await fetch(
     `${API}/actions/workflows/${WORKFLOW}/runs?per_page=100`,
     { headers: HEADERS(env.GITHUB_TOKEN) }
@@ -22,7 +22,7 @@ async function triggerSchedule(env) {
     throw new Error(`Could not inspect GitHub Actions: ${runsResponse.status} ${await runsResponse.text()}`);
   }
   const runs = await runsResponse.json();
-  if ((runs.workflow_runs || []).some((run) => ["queued", "in_progress"].includes(run.status))) {
+  if ((runs.workflow_runs || []).some((run) => ["queued", "in_progress", "waiting", "requested", "pending"].includes(run.status))) {
     console.log("Schedule workflow is already queued or running; skipping this tick.");
     return;
   }
