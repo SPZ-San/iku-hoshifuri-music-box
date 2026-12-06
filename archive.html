@@ -1134,6 +1134,7 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     let ytPlayer = null;
     let playerReady = false;
     let seekDuration = 0;
+    let isSeeking = false;
 
     const seekControl = document.getElementById("seekControl");
     const currentTimeLabel = document.getElementById("currentTime");
@@ -1164,7 +1165,7 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
         seekControl.disabled = false;
         durationTimeLabel.textContent = formatPlayerTime(duration);
 
-        if (document.activeElement !== seekControl) {
+        if (!isSeeking) {
           const currentTime = Math.min(duration, Math.max(0, ytPlayer.getCurrentTime() || 0));
           seekControl.value = String(Math.round((currentTime / duration) * 1000));
           currentTimeLabel.textContent = formatPlayerTime(currentTime);
@@ -1174,6 +1175,10 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
       }
     }
 
+    seekControl.addEventListener("pointerdown", () => { isSeeking = true; });
+    window.addEventListener("pointerup", () => { isSeeking = false; updateSeekbar(); });
+    window.addEventListener("pointercancel", () => { isSeeking = false; updateSeekbar(); });
+
     seekControl.addEventListener("input", () => {
       if (!seekDuration) return;
       const previewTime = (Number(seekControl.value) / 1000) * seekDuration;
@@ -1181,6 +1186,7 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     });
 
     seekControl.addEventListener("change", () => {
+      isSeeking = false;
       if (!playerReady || !ytPlayer || !seekDuration) return;
       const targetTime = (Number(seekControl.value) / 1000) * seekDuration;
       ytPlayer.seekTo(targetTime, true);
