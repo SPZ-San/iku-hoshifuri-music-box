@@ -46,6 +46,12 @@
       "name": "Soul Fleur",
       "generation": "The Lovely Ghost Ojou-sama",
       "section": "special"
+    },
+    {
+      "id": "test-channel",
+      "name": "TEST CHANNEL",
+      "generation": "Temporary livestream detection test",
+      "section": "special"
     }
   ],
   "talents": [
@@ -235,6 +241,13 @@
       "name": "Soul Fleur",
       "groupId": "soul-fleur",
       "handle": "v_soulfleur",
+      "status": "independent"
+    },
+    {
+      "id": "spz-san-test",
+      "name": "SPZ-San (Test)",
+      "groupId": "test-channel",
+      "handle": "spz-san",
       "status": "independent"
     }
   ]
