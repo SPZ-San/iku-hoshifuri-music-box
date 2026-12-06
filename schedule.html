@@ -345,7 +345,7 @@ async function loadSchedule(){
   groups=config.groups;talents=config.talents;events=schedule;
   lastScheduleSnapshot=JSON.stringify(schedule);
   if(!groups.length||!talents.length)throw new Error("No talent configuration found.");
-  selectedGroup=groups[0].id;selectedTalent=talents.find(talent=>talent.groupId===selectedGroup)?.id||"";
+  selectedGroup="all-prima";selectedTalent="";
   renderGroups();renderTalents();renderSchedule();
  }catch(error){content.className="error";content.textContent="The schedule is temporarily unavailable. Please refresh the page later.";rangeLabel.textContent="Schedule unavailable";}
 }
