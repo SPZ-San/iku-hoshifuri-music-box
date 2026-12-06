@@ -235,7 +235,8 @@ def scan_channel_premieres(channel_id, talent, groups, now):
             continue
         lockup_count += 1
         badge_text = " ".join(walk_badge_text(model)).casefold()
-        if "upcoming" not in badge_text and "premiere" not in badge_text:
+        is_live_badge = source_kind == "streams" and "live" in badge_text
+        if "upcoming" not in badge_text and "premiere" not in badge_text and not is_live_badge:
             continue
         metadata = model.get("metadata", {}).get("lockupMetadataViewModel", {})
         title = metadata.get("title", {}).get("content", "")
@@ -363,13 +364,15 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
                 for overlay in renderer.get("thumbnailOverlays", []) or []
             ]
         ]).casefold()
-        if not start_epoch and "upcoming" not in label and not is_premiere_renderer(renderer):
+        is_live_badge = source_kind == "streams" and "live" in label
+        if not start_epoch and "upcoming" not in label and not is_premiere_renderer(renderer) and not is_live_badge:
             continue
         try:
             start = datetime.fromtimestamp(int(start_epoch), tz=timezone.utc) if start_epoch else None
         except (TypeError, ValueError, OverflowError):
             start = None
-        if start and start <= now:
+        is_live_badge = source_kind == "streams" and "live" in label
+        if start and start <= now and not is_live_badge:
             continue
         thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
         candidates[video_id] = {
@@ -418,7 +421,7 @@ def main():
                     # Prefer a Premiere classification if the same ID appears in both tabs.
                     if video_id not in channel_candidates or source_kind == "videos":
                         channel_candidates[video_id] = {**card, "talent": talent}
-                print(f"Scanned {talent['name']} {source_kind} tab: {len(found)} upcoming candidate(s).")
+                print(f"Scanned {talent['name']} {source_kind} tab: {len(found)} verified upcoming/live candidate(s).")
             except Exception as error:
                 page_failures.append(f"{source_kind}: {error}")
                 print(f"WARNING: Could not scan {talent['name']} {source_kind} tab: {error}")
@@ -448,14 +451,24 @@ def main():
         for video in details.get("items", []):
             video_id = video.get("id")
             snippet = video.get("snippet", {})
-            scheduled = video.get("liveStreamingDetails", {}).get("scheduledStartTime")
-            if snippet.get("liveBroadcastContent") != "upcoming" or not scheduled:
-                continue
-            try:
-                start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
-            except (TypeError, ValueError):
-                continue
-            if start <= now:
+            live_details = video.get("liveStreamingDetails", {})
+            broadcast_state = snippet.get("liveBroadcastContent")
+            scheduled = live_details.get("scheduledStartTime")
+            actual_start = live_details.get("actualStartTime")
+            is_live = broadcast_state == "live" and bool(actual_start)
+            if is_live:
+                try:
+                    start = datetime.fromisoformat(actual_start.replace("Z", "+00:00"))
+                except (TypeError, ValueError):
+                    start = now
+            elif broadcast_state == "upcoming" and scheduled:
+                try:
+                    start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
+                except (TypeError, ValueError):
+                    continue
+                if start <= now:
+                    continue
+            else:
                 continue
 
             card = candidates.get(video_id, {})
@@ -465,6 +478,7 @@ def main():
             source_kind = card.get("source", "streams")
             is_premiere = source_kind == "videos" or "premiere" in card.get("badge", "")
             event_type = "premiere" if is_premiere else "livestream"
+            event_status = "live" if is_live and event_type == "livestream" else "upcoming"
             title = card.get("title") or snippet.get("title") or f'{talent["name"]} {event_type.title()}'
             thumbnail = card.get("thumbnail", "")
             if not thumbnail:
@@ -482,6 +496,7 @@ def main():
                 "thumbnail": thumbnail,
                 "description": "",
                 "eventType": event_type,
+                "eventStatus": event_status,
                 "isLiveRoom": event_type == "livestream"
             }
 
