@@ -462,12 +462,26 @@ def main():
             broadcast_state = snippet.get("liveBroadcastContent")
             scheduled = live_details.get("scheduledStartTime")
             actual_start = live_details.get("actualStartTime")
+            actual_end = live_details.get("actualEndTime")
             card = candidates.get(video_id, {})
-            # YouTube's public page can show a LIVE badge before videos.list
-            # updates liveBroadcastContent from "upcoming" to "live".
-            is_live = (
-                (broadcast_state == "live" and bool(actual_start))
-                or bool(card.get("isLiveBadge"))
+
+            # A stale LIVE badge can remain on a completed stream card.
+            # YouTube's actualEndTime is authoritative: never keep a room
+            # when the broadcast has an end timestamp, regardless of badge
+            # text or liveBroadcastContent.
+            if actual_end:
+                talent_name = card.get("talent", {}).get("name", "unknown talent")
+                print(
+                    f"Skipped ended stream for {talent_name}: "
+                    f"{snippet.get('title', video_id)} (ended {actual_end})."
+                )
+                continue
+
+            # The Streams tab badge can lead the Data API state transition,
+            # but it is only accepted as LIVE when YouTube confirms that the
+            # broadcast actually started and has not ended.
+            is_live = bool(actual_start) and (
+                broadcast_state == "live" or bool(card.get("isLiveBadge"))
             )
             if is_live:
                 live_start = actual_start or scheduled
