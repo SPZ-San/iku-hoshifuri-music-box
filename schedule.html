@@ -20,7 +20,7 @@ h1{font:normal clamp(42px,6vw,62px) Georgia,serif;margin:0 0 14px}
 .intro{max-width:720px;margin:0 auto 34px;text-align:center;color:#d1c4df;font-size:14px;line-height:1.8}
 main>.eyebrow,main>h1{text-align:center}
 .section-label{color:var(--soft);font-size:10px;letter-spacing:2.8px;text-transform:uppercase;margin:0 0 12px}
-.group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:27px}
+.group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:27px}.group-section-heading{grid-column:1/-1;color:var(--soft);font-size:10px;letter-spacing:2.8px;text-transform:uppercase;margin:13px 0 0}.group-section-heading:first-child{margin-top:0}
 .group-button,.talent-button{font:inherit;cursor:pointer;color:#e9dff2;border:1px solid #c9b3e844;background:#ffffff08;transition:background .18s,border-color .18s,transform .18s}
 .group-button{min-height:58px;padding:12px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:.7px}
 .group-button:hover,.talent-button:hover{border-color:#f18bc899;background:#bd4f9c20}
@@ -109,7 +109,8 @@ function formatDate(date){return new Intl.DateTimeFormat(undefined,{weekday:"lon
 function formatTime(date){return new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(date);}
 function getVideoId(url){try{const parsed=new URL(url);if(parsed.hostname.includes("youtu.be"))return parsed.pathname.split("/").filter(Boolean)[0]||"";return parsed.searchParams.get("v")||"";}catch{return "";}}
 function renderGroups(){
- groupGrid.innerHTML=groups.map(group=>'<button type="button" class="group-button'+(group.id===selectedGroup?' active':'')+'" data-group="'+escapeHTML(group.id)+'" aria-pressed="'+(group.id===selectedGroup)+'">'+escapeHTML(group.name)+'<small>'+escapeHTML(group.generation)+'</small></button>').join("");
+ const sections=[{label:"PRIMA Project",items:groups.filter(group=>group.section!=="special")},{label:"Special Groups",items:groups.filter(group=>group.section==="special")}].filter(section=>section.items.length);
+ groupGrid.innerHTML=sections.map(section=>'<div class="group-section-heading">'+escapeHTML(section.label)+'</div>'+section.items.map(group=>'<button type="button" class="group-button'+(group.id===selectedGroup?' active':'')+'" data-group="'+escapeHTML(group.id)+'" aria-pressed="'+(group.id===selectedGroup)+'">'+escapeHTML(group.name)+'<small>'+escapeHTML(group.generation)+'</small></button>').join("")).join("");
  groupGrid.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>selectGroup(button.dataset.group)));
 }
 function renderTalents(){
