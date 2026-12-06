@@ -255,6 +255,8 @@ let talents=[];
 let events=[];
 let selectedGroup="";
 let selectedTalent="";
+let scheduleRefreshInFlight=false;
+let lastScheduleSnapshot="";
 
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function eventDate(event){const date=new Date(event.startAt);return Number.isNaN(date.getTime())?null:date;}
@@ -341,6 +343,7 @@ async function loadSchedule(){
   const config=await talentResponse.json();const schedule=await scheduleResponse.json();
   if(!Array.isArray(config.groups)||!Array.isArray(config.talents)||!Array.isArray(schedule))throw new Error("Schedule data format is invalid.");
   groups=config.groups;talents=config.talents;events=schedule;
+  lastScheduleSnapshot=JSON.stringify(schedule);
   if(!groups.length||!talents.length)throw new Error("No talent configuration found.");
   selectedGroup=groups[0].id;selectedTalent=talents.find(talent=>talent.groupId===selectedGroup)?.id||"";
   renderGroups();renderTalents();renderSchedule();
@@ -348,13 +351,23 @@ async function loadSchedule(){
 }
 loadSchedule();
 // Refresh the published live/upcoming status while the Schedule page is open.
+// Keep only one request in flight and avoid re-rendering unchanged data.
 window.setInterval(async()=>{
+ if(scheduleRefreshInFlight)return;
+ scheduleRefreshInFlight=true;
  try{
   const response=await fetch("data/schedule.json",{cache:"no-store"});
   if(!response.ok)return;
   const latest=await response.json();
-  if(Array.isArray(latest)){events=latest;renderSchedule();}
+  if(!Array.isArray(latest))return;
+  const snapshot=JSON.stringify(latest);
+  if(snapshot!==lastScheduleSnapshot){
+   events=latest;
+   lastScheduleSnapshot=snapshot;
+   renderSchedule();
+  }
  }catch(error){/* Keep the last successfully loaded schedule visible. */}
+ finally{scheduleRefreshInFlight=false;}
 },15000);
 </script>
 
