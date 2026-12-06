@@ -674,7 +674,14 @@ nav a:hover,nav a.active{color:var(--pink-soft)}
 
 /* MUSIC PLAYER — stronger pink-magenta framing */
 .music-player{
-  position:relative;
+  /* Keep the persistent player docked to the viewport bottom. */
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  width:auto;
+  z-index:100;
+  box-sizing:border-box;
   isolation:isolate;
   border-top:2px solid #f7a0d5;
   border-bottom:2px solid rgba(237,139,201,.9);
