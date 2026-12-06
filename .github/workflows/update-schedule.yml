@@ -8,6 +8,7 @@ on:
     paths:
       - 'data/talents.json'
       - 'scripts/update_schedule.py'
+      - 'tests/**'
       - '.github/workflows/update-schedule.yml'
   schedule:
     - cron: "*/10 * * * *"
