@@ -517,6 +517,48 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
 @media(max-width:500px){.recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recently-played{margin-bottom:56px}.recent-card{padding:8px}}
 @media(prefers-reduced-motion:reduce){.recent-card{transition:none!important}}
 
+
+/* A LITTLE MESSAGE FOR IKU — personal closing letter */
+.iku-letter{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(1000px,100%);margin:78px auto 12px;padding:clamp(38px,6vw,70px) clamp(22px,7vw,86px);
+  border:1px solid rgba(237,139,201,.25);border-radius:26px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(154,99,194,.22),transparent 58%),
+    linear-gradient(145deg,rgba(48,31,69,.88),rgba(25,19,42,.94) 72%);
+  box-shadow:0 24px 70px rgba(5,3,14,.2),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.iku-letter::before,.iku-letter::after{
+  content:"";position:absolute;z-index:-1;border:1px solid rgba(217,194,243,.12);border-radius:50%;pointer-events:none;
+}
+.iku-letter::before{width:440px;height:190px;left:-150px;top:-115px;transform:rotate(-25deg);box-shadow:0 0 0 18px rgba(217,194,243,.018),0 0 0 42px rgba(217,194,243,.014)}
+.iku-letter::after{width:390px;height:170px;right:-155px;bottom:-105px;transform:rotate(28deg);border-color:rgba(237,139,201,.13)}
+.letter-content{position:relative;max-width:690px;margin:0 auto;text-align:center}
+.letter-eyebrow{display:flex;justify-content:center;align-items:center;gap:12px;color:#edabd6;font-size:9px;letter-spacing:3px;margin:0 0 18px}
+.letter-eyebrow span{color:#ffc1e4;font-size:15px;text-shadow:0 0 14px rgba(237,139,201,.7)}
+.letter-content h2{font:normal clamp(29px,4vw,43px)/1.2 Georgia,serif;color:#fff0fa;letter-spacing:-.5px;text-shadow:0 0 28px rgba(190,137,232,.18)}
+.letter-divider{display:flex;align-items:center;gap:13px;width:min(180px,55%);margin:23px auto 25px;color:#ffc1e4;font-size:12px}
+.letter-divider::before,.letter-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(237,139,201,.55))}
+.letter-divider::after{transform:rotate(180deg)}
+.letter-greeting{font:italic 22px Georgia,serif;color:#f6c5e2;margin:0 0 17px}
+.letter-body{display:grid;gap:15px;color:#d7c9e5;font-size:13px;line-height:1.95}
+.letter-signoff{display:flex;flex-direction:column;align-items:center;margin-top:28px;gap:7px}
+.letter-signoff>span{font:italic 16px Georgia,serif;color:#d9c2f3}
+.letter-signoff strong{font:normal 30px Georgia,serif;letter-spacing:2px;color:#fff0fa;text-shadow:0 0 22px rgba(237,139,201,.35)}
+.letter-signoff small{color:#bfaecc;font-size:10px;letter-spacing:.35px}
+.letter-spark{position:absolute;color:#ffc1e4;text-shadow:0 0 15px rgba(237,139,201,.65);pointer-events:none}
+.letter-spark-one{top:17%;left:8%;font-size:19px}
+.letter-spark-two{top:32%;right:7%;font-size:14px}
+.letter-spark-three{bottom:15%;left:13%;font-size:13px;color:#d9c2f3}
+@media(max-width:600px){
+  .iku-letter{margin-top:54px;padding:38px 22px;border-radius:20px}
+  .letter-eyebrow{font-size:8px;letter-spacing:2px;gap:8px}
+  .letter-content h2{font-size:clamp(27px,8vw,36px)}
+  .letter-body{font-size:12px;line-height:1.9;gap:13px}
+  .letter-spark-one{left:5%;top:10%}
+  .letter-spark-two{right:5%;top:28%}
+}
+@media(prefers-reduced-motion:reduce){.iku-letter *{scroll-behavior:auto!important}}
 \n</style>
 </head>
 
@@ -640,9 +682,28 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
       </div>
     </section>
 
-    <section class="home-note" aria-label="A note about this project">
-      <p>Every song holds a memory. Every melody tells a story.</p>
-      <p>A LITTLE UNIVERSE MADE WITH APPRECIATION FOR IKU HOSHIFURI</p>
+    <section class="iku-letter" aria-labelledby="iku-letter-title">
+      <div class="letter-orbit letter-orbit-one" aria-hidden="true"></div>
+      <div class="letter-orbit letter-orbit-two" aria-hidden="true"></div>
+      <div class="letter-content">
+        <p class="letter-eyebrow"><span aria-hidden="true">✧</span> A MESSAGE FROM THE CREATOR <span aria-hidden="true">✧</span></p>
+        <h2 id="iku-letter-title">A Little Message for You, Iku</h2>
+        <div class="letter-divider" aria-hidden="true"><span>✦</span></div>
+        <p class="letter-greeting">Dear Iku,</p>
+        <div class="letter-body">
+          <p>I've been cheering you on for a long time, even before your debut. Through all the songs, streams, and little moments you've shared, you've always held a very special place in my heart as my kami-oshi.</p>
+          <p>I made this little Music Box as a way to celebrate your music and keep those memories together in one place. It's a small project, but it carries a lot of appreciation for you and everything you've shared with us.</p>
+          <p>Thank you for being you, and for continuing to shine in your own way. I hope there are many more wonderful songs and memories waiting ahead. I'll keep cheering you on, wherever your journey takes you.</p>
+        </div>
+        <div class="letter-signoff">
+          <span>With heartfelt appreciation,</span>
+          <strong>SPZ</strong>
+          <small>Always cheering for you under the same starry sky 🤍</small>
+        </div>
+      </div>
+      <span class="letter-spark letter-spark-one" aria-hidden="true">✧</span>
+      <span class="letter-spark letter-spark-two" aria-hidden="true">✦</span>
+      <span class="letter-spark letter-spark-three" aria-hidden="true">✧</span>
     </section>
   </main>
 
