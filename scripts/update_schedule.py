@@ -121,6 +121,31 @@ def is_within_waiting_room_grace(start, now, grace=timedelta(hours=12)):
     return start > now or now - start <= grace
 
 
+def is_schedule_announcement(title):
+    """Reject schedule-announcement uploads that YouTube exposes as upcoming videos."""
+    text = (title or "").casefold()
+    if "[not a stream]" in text:
+        return True
+    schedule_markers = (
+        "weekly schedule",
+        "weekly updates",
+        "this week's schedule",
+        "schedule 11/",
+        "schedule 12/",
+        "all times in ",
+    )
+    has_schedule_marker = any(marker in text for marker in schedule_markers)
+    has_live_intent = any(marker in text for marker in (
+        "free chat", "free talk", "chat", "talk", "livestream", "live stream",
+        "stream", "配信", "雑談"
+    ))
+    if has_schedule_marker and not has_live_intent:
+        return True
+    if ("スケジュール" in text or "今週の予定" in text) and not has_live_intent:
+        return True
+    return False
+
+
 def renderer_text(value):
     if isinstance(value, dict):
         if isinstance(value.get("simpleText"), str):
@@ -260,6 +285,8 @@ def scan_channel_premieres(channel_id, talent, groups, now):
             continue
         metadata = model.get("metadata", {}).get("lockupMetadataViewModel", {})
         title = metadata.get("title", {}).get("content", "")
+        if is_schedule_announcement(title):
+            continue
         candidates[video_id] = {
             "title": title,
             "thumbnail": lockup_thumbnail(model)
@@ -278,8 +305,11 @@ def scan_channel_premieres(channel_id, talent, groups, now):
             continue
         if start > now:
             thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
+            title = renderer_text(renderer.get("title", {}))
+            if is_schedule_announcement(title):
+                continue
             candidates[video_id] = {
-                "title": renderer_text(renderer.get("title", {})),
+                "title": title,
                 "thumbnail": thumbnails[-1].get("url", "") if thumbnails else "",
                 "start": start
             }
@@ -365,6 +395,8 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
             continue
         metadata = model.get("metadata", {}).get("lockupMetadataViewModel", {})
         title = metadata.get("title", {}).get("content", "")
+        if is_schedule_announcement(title):
+            continue
         candidates[video_id] = {
             "title": title,
             "thumbnail": lockup_thumbnail(model),
@@ -396,9 +428,12 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
         is_live_badge = source_kind == "streams" and "live" in label
         if start and start <= now and not is_live_badge:
             continue
+        title = renderer_text(renderer.get("title", {}))
+        if is_schedule_announcement(title):
+            continue
         thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
         candidates[video_id] = {
-            "title": renderer_text(renderer.get("title", {})),
+            "title": title,
             "thumbnail": thumbnails[-1].get("url", "") if thumbnails else "",
             "source": source_kind,
             "badge": label,
@@ -450,6 +485,9 @@ def main():
     talent_by_id = {talent["id"]: talent for talent in talents}
     previous_by_video = {}
     for old_event in previous_events:
+        if is_schedule_announcement(old_event.get("title", "")):
+            print(f"Removed non-stream schedule announcement: {old_event.get('title', '')}")
+            continue
         video_id = old_event.get("url", "").split("v=")[-1].split("&")[0]
         talent = talent_by_id.get(old_event.get("talentId"))
         if len(video_id) != 11 or not talent:
