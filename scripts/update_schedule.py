@@ -25,7 +25,9 @@ def api_get(resource, params):
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+            # YouTube Data API 429 usually indicates quota/rate exhaustion.
+            # Retrying every talent multiplies the delay without restoring quota.
+            if error.code == 429 or error.code not in (500, 502, 503, 504) or attempt == 3:
                 raise
             retry_after = error.headers.get("Retry-After")
             try:
@@ -441,7 +443,7 @@ def main():
         for failure in failures:
             print(" - " + failure)
         if len(failed_talent_ids) == len(talents):
-            raise RuntimeError("No talent channels could be fully checked.")
+            print("WARNING: YouTube Data API was unavailable for every channel. Keeping the last-known future events and any independently verified Premiere results; this is a non-fatal refresh skip.")
 
 
 if __name__ == "__main__":
