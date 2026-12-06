@@ -115,6 +115,10 @@ function renderGroups(){
 }
 function renderTalents(){
  const members=talents.filter(talent=>talent.groupId===selectedGroup);
+ if(selectedGroup==="nyori-sisters"){
+  const iku=talents.find(talent=>talent.id==="iku-hoshifuri");
+  if(iku)members.unshift({...iku,groupId:"nyori-sisters"});
+ }
  if(!members.some(talent=>talent.id===selectedTalent))selectedTalent=members[0]?.id||"";
  talentList.innerHTML=members.map(talent=>'<button type="button" class="talent-button'+(talent.id===selectedTalent?' active':'')+'" data-talent="'+escapeHTML(talent.id)+'" aria-pressed="'+(talent.id===selectedTalent)+'">'+escapeHTML(talent.name)+(talent.status==='graduated'?'<small class="talent-status">GRADUATED</small>':'')+'</button>').join("");
  talentList.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>selectTalent(button.dataset.talent)));
