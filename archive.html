@@ -540,6 +540,66 @@ main,.container{position:relative;z-index:1}
   .player-video-toggle{padding:0 9px;font-size:9px}
 }
 
+/* Track seeking — synchronized with the YouTube IFrame Player API */
+.music-player{
+  grid-template-rows:auto auto;
+  row-gap:7px;
+  min-height:112px;
+}
+.player-control-stack{grid-column:2;grid-row:1}
+.player-seekbar{
+  grid-column:2;grid-row:2;
+  width:min(100%,390px);
+  min-width:0;
+  display:grid;
+  grid-template-columns:34px minmax(90px,1fr) 34px;
+  align-items:center;
+  gap:9px;
+}
+.player-seekbar input{
+  width:100%;
+  min-width:0;
+  height:16px;
+  margin:0;
+  accent-color:var(--pink);
+  cursor:pointer;
+  touch-action:pan-y;
+}
+.player-seekbar input:disabled{opacity:.38;cursor:not-allowed}
+.seek-time{
+  color:#cfc0df;
+  font-size:10px;
+  font-variant-numeric:tabular-nums;
+  text-align:center;
+  white-space:nowrap;
+}
+.player-volume{grid-column:3;grid-row:1 / span 2}
+@media(max-width:700px){
+  body{padding-bottom:190px}
+  .music-player{
+    grid-template-rows:auto auto auto;
+    row-gap:7px;
+    padding-top:9px;
+    padding-bottom:9px;
+  }
+  .player-track{grid-column:1;grid-row:1}
+  .player-control-stack{grid-column:2;grid-row:1}
+  .player-seekbar{
+    grid-column:1 / -1;grid-row:2;
+    width:100%;
+    grid-template-columns:36px minmax(80px,1fr) 36px;
+    gap:8px;
+  }
+  .player-seekbar input{height:20px}
+  .player-volume{grid-column:1 / -1;grid-row:3}
+}
+@media(max-width:420px){
+  body{padding-bottom:194px}
+  .player-seekbar{gap:6px}
+  .seek-time{font-size:9px}
+}
+
+
 
 /* CONSISTENT VISUAL POLISH — shared refinements across all pages */
 header{
@@ -1032,6 +1092,11 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
         <button id="nextTrack" type="button" aria-label="Next track" title="Next">▶|</button>
       </div>
     </div>
+    <div class="player-seekbar" aria-label="Track progress">
+      <span class="seek-time" id="currentTime">0:00</span>
+      <input id="seekControl" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek within current track" disabled>
+      <span class="seek-time" id="durationTime">0:00</span>
+    </div>
     <div class="player-volume">
       <span aria-hidden="true">♫</span>
       <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
@@ -1068,6 +1133,62 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     let repeatMode = "off";
     let ytPlayer = null;
     let playerReady = false;
+    let seekDuration = 0;
+
+    const seekControl = document.getElementById("seekControl");
+    const currentTimeLabel = document.getElementById("currentTime");
+    const durationTimeLabel = document.getElementById("durationTime");
+
+    function formatPlayerTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      const total = Math.floor(seconds);
+      const minutes = Math.floor(total / 60);
+      const remainingSeconds = total % 60;
+      return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+    }
+
+    function updateSeekbar() {
+      if (!playerReady || !ytPlayer || !seekControl) return;
+      try {
+        const duration = ytPlayer.getDuration();
+        if (!Number.isFinite(duration) || duration <= 0) {
+          seekDuration = 0;
+          seekControl.disabled = true;
+          seekControl.value = "0";
+          currentTimeLabel.textContent = "0:00";
+          durationTimeLabel.textContent = "0:00";
+          return;
+        }
+
+        seekDuration = duration;
+        seekControl.disabled = false;
+        durationTimeLabel.textContent = formatPlayerTime(duration);
+
+        if (document.activeElement !== seekControl) {
+          const currentTime = Math.min(duration, Math.max(0, ytPlayer.getCurrentTime() || 0));
+          seekControl.value = String(Math.round((currentTime / duration) * 1000));
+          currentTimeLabel.textContent = formatPlayerTime(currentTime);
+        }
+      } catch (error) {
+        seekControl.disabled = true;
+      }
+    }
+
+    seekControl.addEventListener("input", () => {
+      if (!seekDuration) return;
+      const previewTime = (Number(seekControl.value) / 1000) * seekDuration;
+      currentTimeLabel.textContent = formatPlayerTime(previewTime);
+    });
+
+    seekControl.addEventListener("change", () => {
+      if (!playerReady || !ytPlayer || !seekDuration) return;
+      const targetTime = (Number(seekControl.value) / 1000) * seekDuration;
+      ytPlayer.seekTo(targetTime, true);
+      currentTimeLabel.textContent = formatPlayerTime(targetTime);
+      window.setTimeout(updateSeekbar, 250);
+    });
+
+    window.setInterval(updateSeekbar, 500);
 
     function escapeHTML(value) {
       return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -1343,6 +1464,7 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
           onReady: function() {
             playerReady = true;
             ytPlayer.setVolume(Number(document.getElementById("volumeControl").value));
+            updateSeekbar();
             if (window.pendingVideo) {
               const id = window.pendingVideo;
               window.pendingVideo = null;
@@ -1355,6 +1477,8 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
           },
           onStateChange: function(event) {
             if (event.data === YT.PlayerState.ENDED) {
+              seekControl.value = "1000";
+              currentTimeLabel.textContent = durationTimeLabel.textContent;
               if (repeatMode === "one" && currentTrackIndex >= 0) {
                 ytPlayer.seekTo(0, true);
                 ytPlayer.playVideo();
@@ -1373,10 +1497,12 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
               document.getElementById("togglePlayback").textContent = "Ⅱ";
               setTurntablePlaying(true);
               updatePlayerStatus("Now playing");
+              updateSeekbar();
             } else if (event.data === YT.PlayerState.PAUSED) {
               document.getElementById("togglePlayback").textContent = "▶";
               setTurntablePlaying(false);
               updatePlayerStatus("Paused");
+              updateSeekbar();
             } else if (event.data === YT.PlayerState.BUFFERING) {
               setTurntablePlaying(false);
               updatePlayerStatus("Buffering…");
