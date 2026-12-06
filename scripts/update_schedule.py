@@ -340,7 +340,8 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
         if not isinstance(video_id, str) or len(video_id) != 11:
             continue
         badge_text = " ".join(walk_badge_text(model)).casefold()
-        if "upcoming" not in badge_text and "premiere" not in badge_text:
+        is_live_badge = source_kind == "streams" and "live" in badge_text
+        if "upcoming" not in badge_text and "premiere" not in badge_text and not is_live_badge:
             continue
         metadata = model.get("metadata", {}).get("lockupMetadataViewModel", {})
         title = metadata.get("title", {}).get("content", "")
@@ -348,7 +349,8 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
             "title": title,
             "thumbnail": lockup_thumbnail(model),
             "source": source_kind,
-            "badge": badge_text
+            "badge": badge_text,
+            "isLiveBadge": is_live_badge
         }
 
     for renderer in walk_video_renderers(data):
@@ -418,8 +420,13 @@ def main():
                         print(f"YouTube Streams page HTTP {response.status}; channel: {talent['name']}; HTML bytes: {len(page)}")
                 found = collect_page_candidates(page, talent, groups, now, source_kind)
                 for video_id, card in found.items():
-                    # Prefer a Premiere classification if the same ID appears in both tabs.
-                    if video_id not in channel_candidates or source_kind == "videos":
+                    # Keep a Streams-tab LIVE signal when the same video also appears in Videos.
+                    existing = channel_candidates.get(video_id)
+                    if (
+                        existing is None
+                        or (card.get("isLiveBadge") and not existing.get("isLiveBadge"))
+                        or (source_kind == "videos" and not existing.get("isLiveBadge"))
+                    ):
                         channel_candidates[video_id] = {**card, "talent": talent}
                 print(f"Scanned {talent['name']} {source_kind} tab: {len(found)} verified upcoming/live candidate(s).")
             except Exception as error:
@@ -455,12 +462,19 @@ def main():
             broadcast_state = snippet.get("liveBroadcastContent")
             scheduled = live_details.get("scheduledStartTime")
             actual_start = live_details.get("actualStartTime")
-            is_live = broadcast_state == "live" and bool(actual_start)
+            card = candidates.get(video_id, {})
+            # YouTube's public page can show a LIVE badge before videos.list
+            # updates liveBroadcastContent from "upcoming" to "live".
+            is_live = (
+                (broadcast_state == "live" and bool(actual_start))
+                or bool(card.get("isLiveBadge"))
+            )
             if is_live:
+                live_start = actual_start or scheduled
                 try:
-                    start = datetime.fromisoformat(actual_start.replace("Z", "+00:00"))
+                    start = datetime.fromisoformat(live_start.replace("Z", "+00:00")) if live_start else card.get("start") or now
                 except (TypeError, ValueError):
-                    start = now
+                    start = card.get("start") or now
             elif broadcast_state == "upcoming" and scheduled:
                 try:
                     start = datetime.fromisoformat(scheduled.replace("Z", "+00:00"))
