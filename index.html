@@ -802,6 +802,11 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     }));
   }
   renderRecentlyPlayed();
+  // Refresh when returning from the Archive through browser back/forward cache.
+  window.addEventListener("pageshow",renderRecentlyPlayed);
+  window.addEventListener("storage",event=>{
+    if(event.key==="ikuMusicBox.recentlyPlayed.v1")renderRecentlyPlayed();
+  });
 })(); 
 </script>
 \n</body>
