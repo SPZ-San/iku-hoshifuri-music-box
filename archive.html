@@ -819,6 +819,29 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
 .turntable-heading-copy{display:block}
 .turntable-title{margin-top:7px;font-family:Georgia,serif;font-size:clamp(19px,2vw,25px)!important;font-weight:normal!important;line-height:1.25;color:#fbf8ff}
 .turntable-chip{margin-top:2px}
+/* Refined listening-room heading hierarchy */
+.listening-room-grid .turntable-heading{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:8px 18px;margin-bottom:19px;
+}
+.listening-room-grid .turntable-heading-copy{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;
+}
+.listening-room-grid .turntable-kicker{font-size:8px;line-height:1.4;letter-spacing:.22em}
+.listening-room-grid .turntable-title{
+  margin:0;max-width:100%;font-size:clamp(20px,2.15vw,24px)!important;
+  line-height:1.2;letter-spacing:-.015em;
+}
+.listening-room-grid .turntable-chip{
+  align-self:center;margin:0;padding:7px 11px;font-size:8px;letter-spacing:.12em;
+  white-space:nowrap;
+}
+@media(max-width:600px){
+  .listening-room-grid .turntable-heading{gap:8px 10px;margin-bottom:15px}
+  .listening-room-grid .turntable-title{font-size:clamp(18px,4.8vw,21px)!important}
+  .listening-room-grid .turntable-chip{padding:6px 8px;font-size:7px}
+}
+
 .vinyl-deck{height:150px;flex:0 0 auto}
 .vinyl-platter{left:clamp(18px,5%,58px);top:20px;width:108px;height:108px}
 .vinyl-record{width:98px;height:98px}
