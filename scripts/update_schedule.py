@@ -400,7 +400,7 @@ def main():
         page_failures = []
         for source_kind in ("videos", "streams"):
             try:
-                page = fetch_channel_page("", {**talent, "handle": talent["handle"]})
+                page = fetch_channel_page("", talent["handle"])
                 if source_kind == "streams":
                     # The channel's Live tab is exposed at /streams rather than /videos.
                     url = f"https://www.youtube.com/@{talent['handle'].lstrip('@')}/streams?hl=en"
