@@ -111,6 +111,16 @@ def walk_video_renderers(value):
             yield from walk_video_renderers(child)
 
 
+def is_live_broadcast(live_details):
+    """Return true only after YouTube confirms a start and no end timestamp."""
+    return bool(live_details.get("actualStartTime")) and not bool(live_details.get("actualEndTime"))
+
+
+def is_within_waiting_room_grace(start, now, grace=timedelta(hours=12)):
+    """Keep late waiting rooms visible, but expire them after a bounded grace period."""
+    return start > now or now - start <= grace
+
+
 def renderer_text(value):
     if isinstance(value, dict):
         if isinstance(value.get("simpleText"), str):
@@ -510,7 +520,7 @@ def main():
             # broadcast actually started and has not ended.
             # actualStartTime is the authoritative signal that a broadcast began.
             # actualEndTime was checked above and always takes precedence.
-            is_live = bool(actual_start) and not bool(actual_end)
+            is_live = is_live_broadcast(live_details)
             if is_live:
                 live_start = actual_start or scheduled
                 try:
@@ -523,7 +533,7 @@ def main():
                 except (TypeError, ValueError):
                     continue
                 # A late-starting waiting room stays visible as UPCOMING for up to 12 hours.
-                if start <= now and now - start > timedelta(hours=12):
+                if not is_within_waiting_room_grace(start, now):
                     print(f"Expired stale waiting room: {snippet.get('title', video_id)}")
                     continue
             else:
@@ -534,7 +544,7 @@ def main():
                     previous_start = datetime.fromisoformat(previous["startAt"].replace("Z", "+00:00"))
                 except (KeyError, TypeError, ValueError):
                     continue
-                if previous_start <= now and now - previous_start > timedelta(hours=12):
+                if not is_within_waiting_room_grace(previous_start, now):
                     continue
                 start = previous_start
 
