@@ -117,9 +117,15 @@ def walk_video_renderers(value):
             yield from walk_video_renderers(child)
 
 
-def is_live_broadcast(live_details):
-    """Return true only after YouTube confirms a start and no end timestamp."""
-    return bool(live_details.get("actualStartTime")) and not bool(live_details.get("actualEndTime"))
+def is_live_broadcast(live_details, is_live_badge=False):
+    """Detect a live stream from API start time or a fresh Streams-tab LIVE badge.
+
+    YouTube's actualEndTime remains authoritative and always prevents a stale
+    LIVE badge from reviving a completed broadcast.
+    """
+    if live_details.get("actualEndTime"):
+        return False
+    return bool(live_details.get("actualStartTime")) or bool(is_live_badge)
 
 
 def is_within_waiting_room_grace(start, now, grace=timedelta(hours=12)):
@@ -563,12 +569,11 @@ def main():
                 )
                 continue
 
-            # The Streams tab badge can lead the Data API state transition,
-            # but it is only accepted as LIVE when YouTube confirms that the
-            # broadcast actually started and has not ended.
-            # actualStartTime is the authoritative signal that a broadcast began.
-            # actualEndTime was checked above and always takes precedence.
-            is_live = is_live_broadcast(live_details)
+            # The Streams tab LIVE badge can appear before YouTube populates
+            # actualStartTime in liveStreamingDetails. Accept that early signal
+            # for faster UI updates, while actualEndTime above remains the
+            # authoritative guard against stale badges on completed streams.
+            is_live = is_live_broadcast(live_details, card.get("isLiveBadge", False))
             if is_live:
                 live_start = actual_start or scheduled
                 try:
