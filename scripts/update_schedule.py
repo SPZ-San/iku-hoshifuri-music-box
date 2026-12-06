@@ -127,6 +127,12 @@ def is_within_waiting_room_grace(start, now, grace=timedelta(hours=12)):
     return start > now or now - start <= grace
 
 
+def is_recently_verified(last_verified, now, max_age=timedelta(hours=1)):
+    """Bound how long stale data may be retained after YouTube API failures."""
+    age = now - last_verified
+    return timedelta(0) <= age <= max_age
+
+
 def is_schedule_announcement(title):
     """Reject schedule-announcement uploads that YouTube exposes as upcoming videos."""
     text = (title or "").casefold()
@@ -640,15 +646,16 @@ def main():
         else:
             # One-time migration for older schedule records without verification metadata.
             last_verified = now
-        if now - last_verified > timedelta(hours=1):
+        if not is_recently_verified(last_verified, now):
             print(f"Expired unverified stale event for {talent_id}: {old_event.get('title', '')}")
             continue
+        if not last_verified_raw:
+            old_event["lastVerifiedAt"] = now.isoformat().replace("+00:00", "Z")
         talent = talent_by_id.get(talent_id)
         if not talent:
             continue
         event_type = old_event.get("eventType", "livestream")
         old_event.update({
-            "lastVerifiedAt": now.isoformat().replace("+00:00", "Z"),
             "talentName": talent["name"],
             "groupId": talent["groupId"],
             "groupName": groups.get(talent["groupId"], talent["groupId"]),
