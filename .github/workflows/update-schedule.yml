@@ -36,6 +36,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Run livestream lifecycle regression tests
+        run: python -m unittest tests.test_schedule_lifecycle -v
+
       - name: Refresh livestream and Premiere lifecycle for all configured talents
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
