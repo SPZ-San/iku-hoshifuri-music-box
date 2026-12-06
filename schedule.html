@@ -122,6 +122,16 @@ nav a:hover::after,nav a.active::after{left:0;right:0}
   nav a,nav a::after,.song-card,.event,.panel,.outfit-card{transition:none!important}
 }
 
+
+/* Schedule — compact event-type legend */
+.schedule-legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 17px;padding:11px 14px;border:1px solid rgba(217,194,243,.17);border-radius:12px;background:rgba(255,255,255,.035);color:#d8cce8;font-size:11px}
+.schedule-legend>span{display:inline-flex;align-items:center;gap:7px}
+.schedule-legend small{margin-left:auto;color:#bba9ce;font-size:10px}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;box-shadow:0 0 9px currentColor}
+.livestream-dot{background:#c5a5f3;color:#c5a5f3}
+.premiere-dot{background:#f18bc8;color:#f18bc8}
+@media(max-width:600px){.schedule-legend{gap:9px 14px}.schedule-legend small{flex-basis:100%;margin-left:0}}
+
 </style>
 </head>
 <body>
@@ -142,6 +152,11 @@ nav a:hover::after,nav a.active::after{left:0;right:0}
 <p class="section-label">02 · Select a talent</p>
 <div id="talentList" class="talent-list"></div>
 </section>
+<div class="schedule-legend" aria-label="Schedule event types">
+  <span><i class="legend-dot livestream-dot"></i> Livestream</span>
+  <span><i class="legend-dot premiere-dot"></i> Premiere</span>
+  <small>Times are shown in your local timezone and JST</small>
+</div>
 <div class="schedule-toolbar"><span id="scheduleRange">Loading schedule…</span><span class="timezone">Your local time · Japan Standard Time (JST)</span></div>
 <div id="scheduleContent" class="loading" aria-live="polite">Loading talent and schedule data…</div>
 </main>
