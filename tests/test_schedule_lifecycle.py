@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 os.environ.setdefault("YOUTUBE_API_KEY", "unit-test-placeholder")
 
-from scripts.update_schedule import is_live_broadcast, is_recently_verified, is_schedule_announcement, is_within_waiting_room_grace
+from scripts.update_schedule import is_live_broadcast, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure
 
 
 class LivestreamLifecycleTests(unittest.TestCase):
@@ -44,13 +44,13 @@ class LivestreamLifecycleTests(unittest.TestCase):
     def test_free_chat_with_schedule_words_is_retained(self):
         self.assertFalse(is_schedule_announcement("Free chat! Weekly Schedule"))
 
-    def test_recent_verification_can_be_temporarily_preserved(self):
+    def test_future_room_is_preserved_when_api_fails(self):
         now = datetime(2026, 12, 6, 12, tzinfo=timezone.utc)
-        self.assertTrue(is_recently_verified(now - timedelta(minutes=59), now))
+        self.assertTrue(should_preserve_after_api_failure(now + timedelta(hours=1), now))
 
-    def test_old_verification_expires_after_one_hour(self):
+    def test_overdue_room_is_dropped_when_api_fails(self):
         now = datetime(2026, 12, 6, 12, tzinfo=timezone.utc)
-        self.assertFalse(is_recently_verified(now - timedelta(hours=1, seconds=1), now))
+        self.assertFalse(should_preserve_after_api_failure(now - timedelta(minutes=1), now))
 
 
 if __name__ == "__main__":
