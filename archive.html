@@ -74,14 +74,52 @@ footer{text-align:center;padding:25px;color:#aa9bbd;font-size:12px;border-top:1p
 @media(max-width:700px){.song-grid{grid-template-columns:1fr}}
 @media(max-width:600px){header{flex-direction:column;gap:15px;padding:16px 5%}nav{gap:22px}nav a{font-size:12px}.container{width:90%;padding-top:40px}.section-heading{align-items:flex-start;flex-direction:column}.player-panel{padding:17px}.filters{gap:8px}.filter{padding:9px 13px}}
 
-/* Hideable persistent player bar */
+/* Hideable persistent player bar — animated cosmic controls */
+body{transition:padding-bottom .38s cubic-bezier(.2,.75,.25,1)}
 body.player-bar-hidden{padding-bottom:0!important}
-body.player-bar-hidden .music-player{display:none!important}
-.player-bar-restore{display:none;position:fixed;z-index:70;right:18px;bottom:18px;border:1px solid #f18bc899;border-radius:22px;padding:10px 15px;background:linear-gradient(110deg,#321747f5,#54204df5);color:#fff0fa;box-shadow:0 8px 28px #09051299;backdrop-filter:blur(14px);font:600 12px inherit;cursor:pointer}
-body.player-bar-hidden .player-bar-restore{display:inline-flex;align-items:center;gap:8px}
-.player-bar-hide{border:1px solid #f18bc877;border-radius:14px;background:#ffffff0d;color:#f8eafa;padding:6px 10px;font-size:11px;cursor:pointer;white-space:nowrap}
-.player-bar-hide:hover{background:#f18bc822;border-color:var(--pink)}
+.player-bar-restore{
+  display:none;position:fixed;z-index:70;right:18px;bottom:18px;
+  align-items:center;gap:9px;padding:11px 17px;
+  border:1px solid rgba(246,197,226,.72);border-radius:18px;
+  color:#fff8ff;background:linear-gradient(120deg,rgba(100,57,151,.97),rgba(174,73,147,.97));
+  box-shadow:0 8px 28px #09051299,0 0 22px #e78bc855,inset 0 1px 0 #ffffff45;
+  backdrop-filter:blur(16px);font-family:inherit;font-size:12px;font-weight:700;
+  letter-spacing:.2px;cursor:pointer;overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.player-bar-restore::before{
+  content:"";position:absolute;inset:-60% auto -60% -35%;width:28%;
+  transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+  animation:restoreShimmer 4.2s ease-in-out infinite;
+}
+.player-bar-restore .restore-sparkle{font-size:15px;color:#ffe0f2;text-shadow:0 0 10px #ffd4ed}
+body.player-bar-hidden .player-bar-restore{display:inline-flex;animation:restorePopIn .48s cubic-bezier(.18,.85,.28,1.25) both}
+.player-bar-restore:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 12px 32px #090512aa,0 0 30px #e78bc877}
+.player-bar-restore:active{transform:translateY(-1px) scale(.97)}
+.player-bar-hide{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid #f2b4df88;border-radius:12px;
+  background:linear-gradient(135deg,#ffffff12,#f18bc81c);
+  color:#fceafa;padding:7px 11px;font-family:inherit;font-size:11px;font-weight:650;
+  letter-spacing:.15px;cursor:pointer;white-space:nowrap;
+  box-shadow:inset 0 1px 0 #ffffff18;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.player-bar-hide:hover{background:linear-gradient(135deg,#a85bc344,#f18bc844);border-color:#ffd0eb;transform:translateY(-2px);box-shadow:0 5px 15px #e78bc822}
+.player-bar-hide:active{transform:scale(.96)}
+.player-bar-hide .hide-symbol{font-size:14px;line-height:10px;color:#ffd0eb}
+@keyframes restorePopIn{
+  0%{opacity:0;transform:translateY(22px) scale(.82);filter:blur(5px)}
+  65%{opacity:1;transform:translateY(-3px) scale(1.035);filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes restoreShimmer{0%,68%,100%{left:-35%}82%{left:125%}}
 @media(max-width:700px){.player-bar-restore{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){
+  body{transition:none!important}
+  .player-bar-restore,.player-bar-hide{animation:none!important;transition:none!important}
+  .player-bar-restore::before{animation:none!important}
+}
 
 /* Persistent music player */
 body{padding-bottom:118px}
@@ -992,6 +1030,21 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
 @media(max-width:700px){.player-video-toggle{min-height:36px;padding:0 12px;gap:7px;font-size:10px}.video-toggle-icon{width:15px;height:15px;flex-basis:15px}}
 @media(prefers-reduced-motion:reduce){.player-video-toggle{transition:none}}
 
+
+/* Smoothly slide the player bar away and bring it back without pausing audio */
+.music-player{
+  transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .3s ease,visibility 0s linear 0s;
+  will-change:transform,opacity;
+}
+body.player-bar-hidden .music-player{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transform:translate3d(0,110%,0) scale(.985)!important;
+  transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s linear .42s!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .music-player{transition:none!important;transform:none!important}
+  body.player-bar-hidden .music-player{transition:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -1110,11 +1163,11 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
       <span aria-hidden="true">♫</span>
       <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
       <button class="player-video-toggle" id="showMiniPlayer" type="button" aria-controls="miniPlayerShell" aria-expanded="false"><svg class="video-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="3"></rect><path d="m16 10 5-3v10l-5-3z"></path><path d="m8.5 10 4 2-4 2z" class="video-toggle-play"></path></svg><span class="video-toggle-label">Show video</span></button>
-      <button class="player-bar-hide" id="hidePlayerBar" type="button" aria-controls="persistentMusicPlayer" title="Hide music player">Hide bar</button>
+      <button class="player-bar-hide" id="hidePlayerBar" type="button" aria-controls="persistentMusicPlayer" title="Hide music player"><span class="hide-symbol" aria-hidden="true">⌄</span><span>Hide</span></button>
     </div>
 
   </section>
-  <button class="player-bar-restore" id="restorePlayerBar" type="button" aria-controls="persistentMusicPlayer" title="Show music player">♫ Show player</button>
+  <button class="player-bar-restore" id="restorePlayerBar" type="button" aria-controls="persistentMusicPlayer" title="Show music player"><span class="restore-sparkle" aria-hidden="true">✦</span><span>Music Player</span><span aria-hidden="true">↑</span></button>
 
   <div class="player-video-shell" id="miniPlayerShell">
       <div class="player-video-toolbar" id="miniPlayerDragHandle">
