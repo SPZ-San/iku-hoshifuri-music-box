@@ -151,6 +151,23 @@ nav a:hover::after,nav a.active::after{left:0;right:0}
   nav{gap:clamp(14px,5vw,22px)}
   nav a{font-size:12px}
 }
+
+/* Outfit gallery — give embedded X key visuals enough room on phones.
+   Desktop and tablet layouts remain unchanged. */
+@media(max-width:560px){
+  .outfit-gallery{grid-template-columns:minmax(0,1fr);gap:14px}
+  .outfit-card img{height:190px}
+  .outfit-card blockquote.twitter-tweet{
+    height:440px;
+    min-height:440px;
+    padding:12px;
+  }
+  .outfit-card blockquote.twitter-tweet iframe{
+    display:block;
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
 @media(prefers-reduced-motion:reduce){
   nav a,nav a::after,.song-card,.event,.panel,.outfit-card{transition:none!important}
 }
