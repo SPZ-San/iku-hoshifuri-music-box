@@ -214,6 +214,7 @@ nav a{color:#eadcf5}
 nav a:hover,nav a.active{color:#ffc1e4;text-shadow:0 0 13px rgba(237,139,201,.3)}
 nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100%);box-shadow:0 0 12px rgba(237,139,201,.48)}
 
+.all-talents-note{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid rgba(237,139,201,.28);border-radius:22px;background:rgba(237,139,201,.09);color:#f5c5e2;font-size:12px}.event-talent{margin:0 0 7px;color:#f3b7dc;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -260,11 +261,15 @@ function formatDate(date){return new Intl.DateTimeFormat(undefined,{weekday:"lon
 function formatTime(date){const local=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"}).format(date);const jst=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Asia/Tokyo"}).format(date);const jstDate=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Tokyo"}).format(date);const localDate=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}).format(date);return "Local: "+local+" · JST: "+jst+(localDate!==jstDate?" (JST "+jstDate+")":"");}
 function getVideoId(url){try{const parsed=new URL(url);if(parsed.hostname.includes("youtu.be"))return parsed.pathname.split("/").filter(Boolean)[0]||"";return parsed.searchParams.get("v")||"";}catch{return "";}}
 function renderGroups(){
- const sections=[{label:"PRIMA Project",items:groups.filter(group=>group.section!=="special")},{label:"Special Groups",items:groups.filter(group=>group.section==="special")}].filter(section=>section.items.length);
+ const sections=[{label:"PRIMA Project",items:[{id:"all-prima",name:"ALL",generation:"All PRIMA Project talents"},...groups.filter(group=>group.section!=="special")]},{label:"Special Groups",items:groups.filter(group=>group.section==="special")}].filter(section=>section.items.length);
  groupGrid.innerHTML=sections.map(section=>'<div class="group-section-heading">'+escapeHTML(section.label)+'</div>'+section.items.map(group=>'<button type="button" class="group-button'+(group.id===selectedGroup?' active':'')+'" data-group="'+escapeHTML(group.id)+'" aria-pressed="'+(group.id===selectedGroup)+'">'+escapeHTML(group.name)+'<small>'+escapeHTML(group.generation)+'</small></button>').join("")).join("");
  groupGrid.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>selectGroup(button.dataset.group)));
 }
 function renderTalents(){
+ if(selectedGroup==="all-prima"){
+  talentList.innerHTML='<span class="all-talents-note">Showing schedules from all PRIMA Project talents</span>';
+  return;
+ }
  const members=talents.filter(talent=>talent.groupId===selectedGroup);
  if(selectedGroup==="nyori-sisters"){
   const iku=talents.find(talent=>talent.id==="iku-hoshifuri");
@@ -274,11 +279,13 @@ function renderTalents(){
  talentList.innerHTML=members.map(talent=>'<button type="button" class="talent-button'+(talent.id===selectedTalent?' active':'')+'" data-talent="'+escapeHTML(talent.id)+'" aria-pressed="'+(talent.id===selectedTalent)+'">'+escapeHTML(talent.name)+(talent.status==='graduated'?'<small class="talent-status">GRADUATED</small>':talent.status==='hiatus'?'<small class="talent-status">HIATUS</small>':'')+'</button>').join("");
  talentList.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>selectTalent(button.dataset.talent)));
 }
-function selectGroup(groupId){selectedGroup=groupId;renderGroups();renderTalents();renderSchedule();}
+function selectGroup(groupId){selectedGroup=groupId;selectedTalent=groupId==="all-prima"?"":selectedTalent;renderGroups();renderTalents();renderSchedule();}
 function selectTalent(talentId){selectedTalent=talentId;renderTalents();renderSchedule();}
 function renderSchedule(){
+ const allPrima=selectedGroup==="all-prima";
  const talent=talents.find(item=>item.id===selectedTalent);
- if(!talent){content.className="no-events";content.textContent="No talent is available in this group.";rangeLabel.textContent="No talent selected";return;}
+ if(!talent&&!allPrima){content.className="no-events";content.textContent="No talent is available in this group.";rangeLabel.textContent="No talent selected";return;}
+ const primaTalentIds=allPrima?talents.filter(item=>groups.find(group=>group.id===item.groupId)?.section!=="special").map(item=>item.id):[selectedTalent];
  const now=new Date();
  // Show the current Monday–Sunday week, including the six days before today.
  const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -288,7 +295,7 @@ function renderSchedule(){
  const upcoming=events.filter(event=>{
   const date=eventDate(event);
   const isLive=event.eventStatus==="live"||event.isLiveNow===true;
-  return event.talentId===selectedTalent&&event.url&&date&&((isLive)||(date>=weekStart&&date<weekEnd&&date>now));
+  return primaTalentIds.includes(event.talentId)&&event.url&&date&&((isLive)||(date>=weekStart&&date<weekEnd&&date>now));
  }).sort((a,b)=>{
   const aLive=a.eventStatus==="live"||a.isLiveNow===true;
   const bLive=b.eventStatus==="live"||b.isLiveNow===true;
@@ -297,8 +304,9 @@ function renderSchedule(){
  const weekLabel=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}).format(weekStart)+" – "+new Intl.DateTimeFormat(undefined,{day:"numeric",month:"long",year:"numeric"}).format(new Date(weekEnd.getTime()-1));
  const activeCount=upcoming.filter(event=>event.eventStatus==="live"||event.isLiveNow===true).length;const futureEvents=upcoming.length-activeCount;
  const liveCount=upcoming.filter(event=>(event.eventType||"livestream")==="livestream").length;const premiereCount=upcoming.filter(event=>event.eventType==="premiere").length;
- rangeLabel.textContent=talent.name+" · "+(activeCount?activeCount+" live now · ":"")+futureEvents+" upcoming event(s) ("+liveCount+" livestream, "+premiereCount+" Premiere) · "+weekLabel;
- if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams or Premieres have been announced for <strong>"+escapeHTML(talent.name)+"</strong> for the current Monday–Sunday week ("+escapeHTML(weekLabel)+").";return;}
+ const scheduleName=allPrima?"All PRIMA Project talents":talent.name;
+ rangeLabel.textContent=scheduleName+" · "+(activeCount?activeCount+" live now · ":"")+futureEvents+" upcoming event(s) ("+liveCount+" livestream, "+premiereCount+" Premiere) · "+weekLabel;
+ if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams or Premieres have been announced for <strong>"+escapeHTML(scheduleName)+"</strong> for the current Monday–Sunday week ("+escapeHTML(weekLabel)+").";return;}
  const dayGroups=[];
  upcoming.forEach(event=>{
   const date=eventDate(event);
@@ -309,12 +317,12 @@ function renderSchedule(){
  });
  const sections=dayGroups.map(group=>{
   const cards=group.events.map(event=>{
-   const date=eventDate(event);const videoId=getVideoId(event.url);
+   const date=eventDate(event);const videoId=getVideoId(event.url);const eventTalent=talents.find(item=>item.id===event.talentId);
    const image=event.thumbnail||(videoId?"https://i.ytimg.com/vi/"+encodeURIComponent(videoId)+"/hqdefault.jpg":"");
    const type=event.eventType==="premiere"?"premiere":"livestream";const isLive=event.eventStatus==="live"||event.isLiveNow===true;
    const label=isLive?"LIVE NOW":type==="premiere"?"PREMIERE":"LIVESTREAM";
    const action=isLive?"Watch Live Stream ↗":type==="premiere"?"Watch Premiere ↗":"Open YouTube Waiting Room ↗";
-   return '<article class="event'+(isLive?' is-live':'')+'"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div><span class="event-type '+(isLive?'live':type)+'">'+(isLive?'<i class="live-pulse"></i>':'')+label+'</span><h3>'+escapeHTML(event.title||talent.name+(type==="premiere"?" Premiere":" Livestream"))+'</h3><p class="event-meta">'+(isLive?'Streaming now · Started ':'')+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">'+action+'</a></div></article>';
+   return '<article class="event'+(isLive?' is-live':'')+'"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div>'+(allPrima?'<p class="event-talent">'+escapeHTML(eventTalent?.name||"PRIMA Project")+'</p>':'')+'<span class="event-type '+(isLive?'live':type)+'">'+(isLive?'<i class="live-pulse"></i>':'')+label+'</span><h3>'+escapeHTML(event.title||talent.name+(type==="premiere"?" Premiere":" Livestream"))+'</h3><p class="event-meta">'+(isLive?'Streaming now · Started ':'')+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">'+action+'</a></div></article>';
   }).join("");
   return '<section class="day-section"><h2 class="day-heading">'+escapeHTML(new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long"}).format(group.date))+'</h2><div class="events">'+cards+'</div></section>';
  }).join("");
@@ -328,7 +336,7 @@ async function loadSchedule(){
   if(!Array.isArray(config.groups)||!Array.isArray(config.talents)||!Array.isArray(schedule))throw new Error("Schedule data format is invalid.");
   groups=config.groups;talents=config.talents;events=schedule;
   if(!groups.length||!talents.length)throw new Error("No talent configuration found.");
-  selectedGroup=groups[0].id;selectedTalent=talents.find(talent=>talent.groupId===selectedGroup)?.id||"";
+  selectedGroup="all-prima";selectedTalent="";
   renderGroups();renderTalents();renderSchedule();
  }catch(error){content.className="error";content.textContent="The schedule is temporarily unavailable. Please refresh the page later.";rangeLabel.textContent="Schedule unavailable";}
 }
