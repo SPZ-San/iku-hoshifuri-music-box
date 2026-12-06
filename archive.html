@@ -1176,8 +1176,10 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
     }
 
     seekControl.addEventListener("pointerdown", () => { isSeeking = true; });
-    window.addEventListener("pointerup", () => { isSeeking = false; updateSeekbar(); });
-    window.addEventListener("pointercancel", () => { isSeeking = false; updateSeekbar(); });
+    seekControl.addEventListener("pointercancel", () => {
+      isSeeking = false;
+      updateSeekbar();
+    });
 
     seekControl.addEventListener("input", () => {
       if (!seekDuration) return;
@@ -1185,13 +1187,20 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
       currentTimeLabel.textContent = formatPlayerTime(previewTime);
     });
 
+    // Commit the seek only after the range control emits change on release.
+    // Do not refresh the bar on window pointerup: that can overwrite its value
+    // immediately before the browser dispatches the change event.
     seekControl.addEventListener("change", () => {
-      isSeeking = false;
-      if (!playerReady || !ytPlayer || !seekDuration) return;
+      if (!playerReady || !ytPlayer || !seekDuration) {
+        isSeeking = false;
+        updateSeekbar();
+        return;
+      }
       const targetTime = (Number(seekControl.value) / 1000) * seekDuration;
       ytPlayer.seekTo(targetTime, true);
       currentTimeLabel.textContent = formatPlayerTime(targetTime);
-      window.setTimeout(updateSeekbar, 250);
+      isSeeking = false;
+      window.setTimeout(updateSeekbar, 350);
     });
 
     window.setInterval(updateSeekbar, 500);
