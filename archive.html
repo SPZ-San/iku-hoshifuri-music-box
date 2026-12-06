@@ -759,9 +759,9 @@ nav a:hover,nav a.active{color:var(--pink-soft)}
 .player-control-stack{display:block;min-width:0}
 .player-controls{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,12px);flex-wrap:nowrap}
 .player-controls .playback-mode-button{
-  width:auto;min-width:0;height:34px;display:inline-flex;align-items:center;justify-content:center;
-  padding:0 10px;border:1px solid rgba(255,193,228,.3);border-radius:10px;
-  background:rgba(237,139,201,.1);color:#ffe4f4;font-size:11px;font-weight:700;white-space:nowrap;
+  width:auto;min-width:62px;height:34px;display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;padding:0 9px;border:1px solid rgba(255,193,228,.3);border-radius:10px;
+  background:rgba(237,139,201,.1);color:#ffe4f4;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;
 }
 .player-controls .playback-mode-button:hover,.player-controls .playback-mode-button.active{
   border-color:rgba(255,193,228,.86);background:linear-gradient(110deg,rgba(237,139,201,.38),rgba(152,97,207,.42));
@@ -771,11 +771,11 @@ nav a:hover,nav a.active{color:var(--pink-soft)}
 @media(max-width:700px){
   .player-control-stack{grid-column:2;grid-row:1}
   .player-controls{gap:4px}
-  .player-controls .playback-mode-button{height:29px;padding:0 6px;font-size:9px;border-radius:8px}
+  .player-controls .playback-mode-button{min-width:54px;height:29px;padding:0 6px;font-size:9px;border-radius:8px}
 }
 @media(max-width:420px){
   .player-controls{gap:2px}
-  .player-controls .playback-mode-button{height:27px;padding:0 4px;font-size:8px}
+  .player-controls .playback-mode-button{min-width:48px;height:27px;padding:0 4px;font-size:8px}
 }
 
 
@@ -1130,8 +1130,9 @@ nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100
       shuffleButton.title = shuffleEnabled ? "Shuffle on" : "Shuffle off";
       repeatButton.classList.toggle("active", repeatMode !== "off");
       repeatButton.setAttribute("aria-pressed", String(repeatMode !== "off"));
-      const labels = {off:"↻ Repeat: Off", one:"↻ Repeat: One", all:"↻ Repeat: All"};
+      const labels = {off:"↻ Off", one:"↻ One", all:"↻ All"};
       repeatButton.textContent = labels[repeatMode];
+      repeatButton.setAttribute("aria-label", "Repeat " + repeatMode);
       repeatButton.title = "Repeat " + repeatMode;
     }
 
