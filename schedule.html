@@ -276,7 +276,9 @@ function renderTalents(){
  const members=talents.filter(talent=>talent.groupId===selectedGroup);
  if(selectedGroup==="nyori-sisters"){
   const iku=talents.find(talent=>talent.id==="iku-hoshifuri");
-  if(iku)members.unshift({...iku,groupId:"nyori-sisters"});
+  if(iku)members.push({...iku,groupId:"nyori-sisters"});
+  const debutOrder=["tsukinami-nato","uten-hiyori","amau-meiko","iku-hoshifuri"];
+  members.sort((a,b)=>debutOrder.indexOf(a.id)-debutOrder.indexOf(b.id));
  }
  if(!members.some(talent=>talent.id===selectedTalent)&&selectedTalent!=="all-nyori")selectedTalent=members[0]?.id||"";
  const allOption=selectedGroup==="nyori-sisters"?'<button type="button" class="talent-button'+(selectedTalent==="all-nyori"?' active':'')+'" data-talent="all-nyori" aria-pressed="'+(selectedTalent==="all-nyori")+'">ALL</button>':"";
