@@ -1394,6 +1394,18 @@ body.player-bar-hidden .music-player{
   .player-track-copy span,.player-status{font-size:9px}
 }
 
+/* Enlarge only the artwork square; preserve the player bar dimensions */
+@media(min-width:701px){
+  .player-art{
+    width:96px;
+    height:96px;
+    flex:0 0 96px;
+    border-radius:16px;
+  }
+  .player-track{gap:15px}
+}
+
+
 
 
 /* Persistent player: keep all three track-information lines white */
