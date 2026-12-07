@@ -1312,6 +1312,42 @@ body.player-bar-hidden .music-player{
   .song-card{padding:13px}
 }
 
+
+/* Compact playback-mode buttons: keep icons and labels inside their own bounds */
+@media(max-width:700px){
+  .player-controls .playback-mode-button{
+    box-sizing:border-box;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    min-width:0;
+    width:48px;
+    max-width:48px;
+    height:28px;
+    padding:0 3px;
+    overflow:hidden;
+    font-size:8px;
+    font-weight:650;
+    letter-spacing:0;
+    line-height:1;
+    white-space:nowrap;
+    text-overflow:clip;
+    flex:0 0 48px;
+  }
+}
+@media(max-width:420px){
+  .player-controls .playback-mode-button{
+    width:43px;
+    max-width:43px;
+    height:26px;
+    flex-basis:43px;
+    padding:0 2px;
+    gap:1px;
+    font-size:7.5px;
+  }
+}
+
 </style>
 </head>
 <body>
