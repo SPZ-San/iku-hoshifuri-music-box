@@ -1348,6 +1348,52 @@ body.player-bar-hidden .music-player{
   }
 }
 
+
+/* PLAYER BAR — larger artwork and more balanced track layout */
+.music-player{
+  min-height:126px;
+  padding-top:14px;
+  padding-bottom:14px;
+}
+.player-art{
+  width:68px;
+  height:68px;
+  flex:0 0 68px;
+  border-radius:15px;
+}
+.player-track{gap:15px}
+.player-track-copy strong{font-size:14px;line-height:1.3}
+.player-track-copy span{font-size:12px;line-height:1.35}
+.player-status{font-size:11px}
+@media(max-width:700px){
+  body{padding-bottom:194px!important}
+  .music-player{
+    min-height:0;
+    grid-template-rows:64px 22px 34px;
+    row-gap:8px;
+    padding:10px 4% 11px;
+    align-items:center;
+  }
+  .player-track{gap:12px;min-width:0}
+  .player-art{
+    width:64px;height:64px;flex:0 0 64px;border-radius:13px;
+  }
+  .player-track-copy strong{font-size:12px;line-height:1.3}
+  .player-track-copy span,.player-status{font-size:10px;line-height:1.3}
+  .player-control-stack{align-self:center}
+  .player-controls{gap:4px}
+  .player-seekbar{grid-row:2;align-self:center}
+  .player-volume{grid-row:3;align-self:center}
+}
+@media(max-width:420px){
+  body{padding-bottom:184px!important}
+  .music-player{grid-template-rows:56px 22px 32px;padding:9px 3% 10px;row-gap:7px}
+  .player-track{gap:9px}
+  .player-art{width:56px;height:56px;flex-basis:56px;border-radius:12px}
+  .player-track-copy strong{font-size:11px}
+  .player-track-copy span,.player-status{font-size:9px}
+}
+
 </style>
 </head>
 <body>
