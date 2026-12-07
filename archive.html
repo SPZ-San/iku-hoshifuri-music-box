@@ -1485,6 +1485,229 @@ body.player-bar-hidden .music-player{
 }
 
 
+/* Unified YouTube-inspired persistent player layout */
+.music-player{
+  position:fixed;
+  left:16px;
+  right:16px;
+  bottom:12px;
+  width:auto;
+  box-sizing:border-box;
+  height:112px;
+  min-height:112px;
+  padding:10px 20px 9px;
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) minmax(250px,auto) minmax(220px,1fr);
+  grid-template-rows:1fr 18px;
+  grid-template-areas:
+    "track controls volume"
+    "seek seek seek";
+  align-items:center;
+  column-gap:clamp(18px,3vw,42px);
+  row-gap:5px;
+  border:1px solid rgba(241,139,200,.42);
+  border-radius:18px;
+  overflow:visible;
+}
+.player-track{
+  grid-area:track;
+  display:flex;
+  align-items:center;
+  justify-self:start;
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  gap:12px;
+  transform:none!important;
+}
+.player-art{
+  width:64px;
+  height:64px;
+  flex:0 0 64px;
+  box-sizing:border-box;
+  border-radius:12px;
+}
+.player-track-copy{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+  transform:none!important;
+}
+.player-track-copy strong,
+.player-track-copy span,
+.player-track-copy .player-status{
+  margin:0;
+  line-height:1.25;
+  text-align:left;
+}
+.player-track-copy strong{font-size:13px}
+.player-track-copy span{font-size:11px;color:#fff!important}
+.player-track-copy .player-status{font-size:10px;color:#fff!important}
+.player-control-stack{
+  grid-area:controls;
+  justify-self:center;
+  align-self:center;
+  min-width:0;
+  width:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.player-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:8px;
+}
+.player-controls button:not(.play-toggle){
+  box-sizing:border-box;
+  width:36px;
+  height:36px;
+  min-width:36px;
+  min-height:36px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  font-size:15px;
+  line-height:1;
+}
+.player-controls .play-toggle{
+  box-sizing:border-box;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  min-height:42px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:13px;
+}
+.player-controls .playback-mode-button{
+  width:54px!important;
+  min-width:54px!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 3px!important;
+  border-radius:9px!important;
+  font-size:9px!important;
+  line-height:1!important;
+  white-space:nowrap;
+  gap:2px;
+}
+.player-seekbar{
+  grid-area:seek;
+  align-self:center;
+  width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) 34px;
+  align-items:center;
+  gap:9px;
+  margin:0;
+}
+.player-seekbar .seek-time{
+  font-size:10px;
+  line-height:1;
+  text-align:center;
+}
+.player-volume{
+  grid-area:volume;
+  justify-self:end;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:nowrap;
+  width:100%;
+  min-width:0;
+  gap:9px;
+  padding:0;
+}
+.player-volume>span{flex:0 0 auto}
+.player-volume input{
+  width:clamp(65px,8vw,105px);
+  min-width:55px;
+  flex:0 1 105px;
+  margin:0;
+}
+.player-volume button{
+  box-sizing:border-box;
+  height:32px;
+  min-height:32px;
+  padding:0 9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  white-space:nowrap;
+  font-size:10px;
+  line-height:1;
+}
+.player-video-toggle{gap:5px}
+.player-video-toggle .video-toggle-icon{width:15px;height:15px;flex:0 0 15px}
+.player-bar-hide{gap:4px}
+@media(max-width:900px){
+  .music-player{
+    left:10px;right:10px;bottom:8px;
+    height:128px;min-height:128px;
+    padding:9px 13px 8px;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:64px 16px 26px;
+    grid-template-areas:
+      "track controls"
+      "seek seek"
+      "volume volume";
+    column-gap:10px;
+    row-gap:4px;
+    border-radius:16px;
+  }
+  .player-art{width:54px;height:54px;flex-basis:54px}
+  .player-track{gap:9px}
+  .player-track-copy strong{font-size:12px}
+  .player-track-copy span{font-size:10px}
+  .player-track-copy .player-status{font-size:9px}
+  .player-controls{gap:5px}
+  .player-controls button:not(.play-toggle){width:32px;height:32px;min-width:32px;min-height:32px}
+  .player-controls .play-toggle{width:38px;height:38px;min-width:38px;min-height:38px}
+  .player-controls .playback-mode-button{width:46px!important;min-width:46px!important;height:27px!important;min-height:27px!important;font-size:8px!important}
+  .player-seekbar{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}
+  .player-volume{justify-content:center;gap:9px}
+  .player-volume input{width:min(28vw,140px);flex:0 1 140px}
+}
+@media(max-width:480px){
+  .music-player{
+    left:7px;right:7px;bottom:7px;
+    height:126px;min-height:126px;
+    padding:8px 9px 7px;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:60px 15px 27px;
+    column-gap:5px;
+    row-gap:3px;
+    border-radius:14px;
+  }
+  .player-art{width:48px;height:48px;flex-basis:48px;border-radius:10px}
+  .player-track{gap:7px}
+  .player-track-copy strong{font-size:10px}
+  .player-track-copy span{font-size:9px}
+  .player-track-copy .player-status{font-size:8px}
+  .player-controls{gap:3px}
+  .player-controls button:not(.play-toggle){width:28px;height:30px;min-width:28px;min-height:30px;font-size:12px}
+  .player-controls .play-toggle{width:34px;height:34px;min-width:34px;min-height:34px}
+  .player-controls .playback-mode-button{width:40px!important;min-width:40px!important;height:25px!important;min-height:25px!important;font-size:7px!important;padding:0 1px!important}
+  .player-volume{gap:7px}
+  .player-volume input{width:clamp(58px,24vw,100px);min-width:48px;flex:0 1 100px}
+  .player-volume button{height:27px;min-height:27px;padding:0 6px;font-size:9px}
+  .player-video-toggle .video-toggle-icon{width:13px;height:13px;flex-basis:13px}
+  body{padding-bottom:150px}
+}
+
+
 </style>
 </head>
 <body>
