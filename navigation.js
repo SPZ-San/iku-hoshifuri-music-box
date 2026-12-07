@@ -41,7 +41,10 @@
   }
 
   function activateStyle(page) {
-    if (archiveStyle) archiveStyle.disabled = false;
+    // Archive CSS must only be active on the Archive page. Its broad selectors
+    // (for example .section-heading) can otherwise override other page layouts.
+    if (archiveStyle) archiveStyle.disabled = page.path !== "archive.html";
+
     if (page.style) {
       page.style.disabled = false;
       document.head.appendChild(page.style);
