@@ -1394,6 +1394,44 @@ body.player-bar-hidden .music-player{
   .player-track-copy span,.player-status{font-size:9px}
 }
 
+
+/* Larger, centered now-playing typography */
+.player-track{
+  align-items:center;
+}
+.player-track-copy{
+  flex:1 1 auto;
+  min-width:0;
+  text-align:center;
+}
+.player-track-copy strong{
+  font-size:39px;
+  line-height:1.08;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-overflow:clip;
+}
+.player-track-copy span{
+  font-size:18px;
+  line-height:1.25;
+  margin-top:6px;
+}
+.player-track-copy .player-status{
+  font-size:15px;
+  line-height:1.25;
+  margin-top:4px;
+}
+@media(max-width:700px){
+  .player-track-copy strong{font-size:36px}
+  .player-track-copy span{font-size:16px}
+  .player-track-copy .player-status{font-size:14px}
+}
+@media(max-width:420px){
+  .player-track-copy strong{font-size:30px}
+  .player-track-copy span{font-size:14px}
+  .player-track-copy .player-status{font-size:12px}
+}
+
 </style>
 </head>
 <body>
