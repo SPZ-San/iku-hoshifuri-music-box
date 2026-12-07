@@ -1433,6 +1433,58 @@ body.player-bar-hidden .music-player{
 }
 
 
+/* Final player-bar correction: fixed outer dimensions, larger artwork, lower alignment */
+.music-player{
+  box-sizing:border-box;
+  height:126px;
+  min-height:126px;
+  padding:8px max(4%,calc((100% - 1180px)/2));
+  align-items:center;
+}
+.player-art{
+  width:96px;
+  height:96px;
+  flex:0 0 96px;
+  border-radius:16px;
+}
+.player-track{
+  transform:translateY(14px);
+}
+@media(max-width:700px){
+  .music-player{
+    box-sizing:border-box;
+    height:136px;
+    min-height:136px;
+    grid-template-rows:68px 18px 26px;
+    row-gap:4px;
+    padding:7px 4%;
+  }
+  .player-art{
+    width:64px;
+    height:64px;
+    flex:0 0 64px;
+    border-radius:13px;
+  }
+  .player-track{transform:translateY(4px)}
+}
+@media(max-width:420px){
+  .music-player{
+    height:126px;
+    min-height:126px;
+    grid-template-rows:60px 18px 24px;
+    row-gap:4px;
+    padding:6px 3%;
+  }
+  .player-art{
+    width:56px;
+    height:56px;
+    flex:0 0 56px;
+    border-radius:12px;
+  }
+  .player-track{transform:translateY(3px)}
+}
+
+
 </style>
 </head>
 <body>
