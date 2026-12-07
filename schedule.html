@@ -283,7 +283,7 @@ function renderTalents(){
  talentList.innerHTML=allOption+members.map(talent=>'<button type="button" class="talent-button'+(talent.id===selectedTalent?' active':'')+'" data-talent="'+escapeHTML(talent.id)+'" aria-pressed="'+(talent.id===selectedTalent)+'">'+escapeHTML(talent.name)+(talent.status==='graduated'?'<small class="talent-status">GRADUATED</small>':talent.status==='hiatus'?'<small class="talent-status">HIATUS</small>':'')+'</button>').join("");
  talentList.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>selectTalent(button.dataset.talent)));
 }
-function selectGroup(groupId){selectedGroup=groupId;selectedTalent=groupId==="all-prima"?"":selectedTalent;renderGroups();renderTalents();renderSchedule();}
+function selectGroup(groupId){selectedGroup=groupId;selectedTalent=groupId==="all-prima"?"":groupId==="nyori-sisters"?"all-nyori":"";renderGroups();renderTalents();renderSchedule();}
 function selectTalent(talentId){selectedTalent=talentId;renderTalents();renderSchedule();}
 function renderSchedule(){
  const allPrima=selectedGroup==="all-prima";
