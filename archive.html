@@ -1724,6 +1724,35 @@ body.player-bar-hidden .music-player{
   background:none!important;
   box-shadow:none!important;
 }
+
+/* Improve seekbar readability: white duration labels and a clear playback knob */
+.player-seekbar .seek-time{
+  color:#fff!important;
+  font-weight:600;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.player-seekbar input[type="range"]{
+  accent-color:#fff;
+  outline:none;
+}
+.player-seekbar input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:13px;
+  height:13px;
+  border:2px solid #fff;
+  border-radius:50%;
+  background:#f18bc8;
+  box-shadow:0 0 0 2px rgba(255,255,255,.38),0 0 9px rgba(255,255,255,.48);
+}
+.player-seekbar input[type="range"]::-moz-range-thumb{
+  width:10px;
+  height:10px;
+  border:2px solid #fff;
+  border-radius:50%;
+  background:#f18bc8;
+  box-shadow:0 0 0 2px rgba(255,255,255,.38),0 0 9px rgba(255,255,255,.48);
+}
 </style>
 </head>
 <body>
