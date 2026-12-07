@@ -1395,44 +1395,6 @@ body.player-bar-hidden .music-player{
 }
 
 
-/* Larger, centered now-playing typography */
-#nowPlayingTitle.is-placeholder{font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.player-track{
-  align-items:center;
-}
-.player-track-copy{
-  flex:1 1 auto;
-  min-width:0;
-  text-align:center;
-}
-.player-track-copy strong{
-  font-size:39px;
-  line-height:1.08;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  text-overflow:clip;
-}
-.player-track-copy span{
-  font-size:18px;
-  line-height:1.25;
-  margin-top:6px;
-}
-.player-track-copy .player-status{
-  font-size:15px;
-  line-height:1.25;
-  margin-top:4px;
-}
-@media(max-width:700px){
-  .player-track-copy strong{font-size:36px}
-  .player-track-copy span{font-size:16px}
-  .player-track-copy .player-status{font-size:14px}
-}
-@media(max-width:420px){
-  .player-track-copy strong{font-size:30px}
-  .player-track-copy span{font-size:14px}
-  .player-track-copy .player-status{font-size:12px}
-}
 
 </style>
 </head>
@@ -1529,7 +1491,7 @@ body.player-bar-hidden .music-player{
     <div class="player-track">
       <div class="player-art" id="playerBarArtwork"><img id="playerBarThumbnail" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="player-art-fallback" aria-hidden="true">✦</span></div>
       <div class="player-track-copy">
-        <strong id="nowPlayingTitle" class="is-placeholder">Choose a song to begin</strong>
+        <strong id="nowPlayingTitle">Choose a song to begin</strong>
         <span id="nowPlayingArtist">Iku Hoshifuri · Music Box</span>
         <div class="player-status" id="playerStatus">Ready to play</div>
       </div>
@@ -1893,7 +1855,6 @@ body.player-bar-hidden .music-player{
       } catch (error) {
         console.warn("Could not save listening history.", error);
       }
-      document.getElementById("nowPlayingTitle").classList.remove("is-placeholder");
       document.getElementById("nowPlayingTitle").textContent = title || "Iku Hoshifuri";
       document.getElementById("nowPlayingArtist").textContent = "Iku Hoshifuri · Music Box";
       document.getElementById("turntableTrackTitle").textContent = title || "Iku Hoshifuri";
