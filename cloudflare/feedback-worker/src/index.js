@@ -59,7 +59,11 @@ export default {
 
     let body;
     try {
-      body = await request.json();
+      const rawBody = await request.text();
+      if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
+        return json({ error: "Request is too large." }, 413, allowedOrigin);
+      }
+      body = JSON.parse(rawBody);
     } catch {
       return json({ error: "Invalid request." }, 400, allowedOrigin);
     }
