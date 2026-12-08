@@ -13,7 +13,7 @@ const { chromium } = require("playwright");
       const response = await route.fetch();
       const html = (await response.text()).replace(
         "</head>",
-        '<link rel="stylesheet" href="/tests/fixtures/spa-style-probe.css">\\n</head>'
+        '<link rel="stylesheet" href="/tests/fixtures/spa-style-probe.css">\n</head>'
       );
       await route.fulfill({ response, body: html });
     });
