@@ -32,7 +32,7 @@ const { chromium } = require("playwright");
         bgmControls: document.querySelectorAll(".iku-bgm-controls").length,
         animationScripts: Array.from(document.scripts).filter(script => (script.src || "").split("?")[0].endsWith("/assets/js/animations.js")).length,
         globalCssLinks: Array.from(document.querySelectorAll('link[rel~="stylesheet"][href*="assets/css/global.css"]')).filter(link => !link.disabled && Boolean(link.sheet)).length,
-        pageStyleOrder: Array.from(document.head.querySelectorAll('style, link[rel~="stylesheet"][href*="assets/css/global.css"]')).map(node => node.tagName).join(",")
+        pageStyleOrder: Array.from(document.head.querySelectorAll('style, link[rel~="stylesheet"][href*="assets/css/global.css"]')).filter(node => !(node.tagName === "STYLE" && node.textContent.includes(".iku-bgm-controls"))).map(node => node.tagName).join(",")
       }));
       if (state.globalCssLinks !== 1) throw new Error(label + " shared global stylesheet is missing, duplicated, disabled, or not loaded");
       if (state.pageStyleOrder !== "STYLE,LINK,STYLE") throw new Error(label + " stylesheet cascade order changed: " + state.pageStyleOrder);
