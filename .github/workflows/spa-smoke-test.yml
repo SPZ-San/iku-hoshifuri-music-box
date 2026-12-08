@@ -1,0 +1,49 @@
+name: SPA browser smoke test
+
+on:
+  push:
+    branches:
+      - refactor/code-cleanup
+    paths:
+      - 'index.html'
+      - 'about.html'
+      - 'archive.html'
+      - 'schedule.html'
+      - 'navigation.js'
+      - 'assets/js/animations.js'
+      - 'tests/spa-smoke-test.js'
+      - '.github/workflows/spa-smoke-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out refactor branch
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/iku-http.log 2>&1 &
+          echo $! > /tmp/iku-http.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/iku-http.log
+          exit 1
+      - name: Run SPA browser smoke test
+        run: node tests/spa-smoke-test.js
