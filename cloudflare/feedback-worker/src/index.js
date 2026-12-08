@@ -103,8 +103,8 @@ async function readJson(request, maxBytes = MAX_BODY_BYTES) {
 async function authenticateAdmin(request, env) {
   if (!adminConfigured(env)) return { error: "The admin service is not configured.", status: 503 };
   const authorization = request.headers.get("Authorization") || "";
-  const match = authorization.match(/^Bearer\\s+(.+)$/i);
-  if (!match || !(await verifyAdminToken(match[1], env.ADMIN_SESSION_SECRET))) {
+  const authParts = authorization.trim().split(" ");
+  if (authParts.length !== 2 || authParts[0].toLowerCase() !== "bearer" || !(await verifyAdminToken(authParts[1], env.ADMIN_SESSION_SECRET))) {
     return { error: "Your admin session has expired. Please sign in again.", status: 401 };
   }
   return { ok: true };
@@ -187,9 +187,14 @@ async function handleAdmin(request, env, url, origin) {
     }, 200, origin);
   }
 
-  const detailMatch = url.pathname.match(/^\\/api\\/admin\\/feedback\\/([0-9a-f-]{36})$/i);
-  if (detailMatch) {
-    const id = detailMatch[1];
+  const detailPrefix = "/api/admin/feedback/";
+  const detailId = url.pathname.startsWith(detailPrefix) ? url.pathname.slice(detailPrefix.length) : "";
+  const idParts = detailId.split("-");
+  const validId = idParts.length === 5 &&
+    [8, 4, 4, 4, 12].every((length, index) => idParts[index].length === length) &&
+    Array.from(detailId).every(character => "0123456789abcdef-".includes(character.toLowerCase()));
+  if (validId) {
+    const id = detailId;
     if (request.method === "GET") {
       const item = await env.DB.prepare(
         "SELECT id, category, subject, message, contact, status, created_at FROM feedback_submissions WHERE id = ?"
