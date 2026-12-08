@@ -7,6 +7,7 @@ on:
       - fix/navigation-transition
       - feature/navigation-loading-indicator
       - fix/centered-shooting-star
+      - refactor/css-cleanup-phase-1
     paths:
       - 'index.html'
       - 'about.html'
@@ -15,9 +16,23 @@ on:
       - 'navigation.js'
       - 'assets/js/animations.js'
       - 'assets/css/global.css'
+      - 'assets/css/pages/**'
       - 'tests/spa-smoke-test.js'
       - 'tests/visual-regression-test.js'
       - 'tests/fixtures/spa-style-probe.css'
+      - '.github/workflows/spa-smoke-test.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'about.html'
+      - 'archive.html'
+      - 'schedule.html'
+      - 'navigation.js'
+      - 'assets/js/animations.js'
+      - 'assets/css/**'
+      - 'tests/**'
       - '.github/workflows/spa-smoke-test.yml'
   workflow_dispatch:
 
@@ -34,7 +49,7 @@ jobs:
       - name: Check out pre-loading-indicator backup
         uses: actions/checkout@v5
         with:
-          ref: backup/pre-loading-indicator-2026-12-08
+          ref: backup/pre-css-cleanup-2026-12-08
           path: baseline-backup
       - name: Set up Node.js
         uses: actions/setup-node@v5
