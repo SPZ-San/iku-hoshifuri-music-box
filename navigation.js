@@ -44,16 +44,26 @@
     // Prepared styles remain disabled until the page swap is ready.
     const pendingLoads = [];
     (page.stylesheets || []).forEach(stylesheet => {
-      stylesheet.disabled = true;
+      if (stylesheet.tagName === "LINK") {
+        // Load external CSS without applying it to the currently visible page.
+        // "not all" keeps it inactive while still allowing the browser to fetch it.
+        if (!Object.prototype.hasOwnProperty.call(stylesheet, "__ikuOriginalMedia")) {
+          stylesheet.__ikuOriginalMedia = stylesheet.getAttribute("media") || "";
+        }
+        stylesheet.media = "not all";
+        stylesheet.disabled = false;
 
-      if (stylesheet.tagName === "LINK" && !stylesheet.sheet) {
-        const loaded = new Promise((resolve, reject) => {
-          stylesheet.addEventListener("load", resolve, { once: true });
-          stylesheet.addEventListener("error", () => {
-            reject(new Error("Stylesheet failed to load: " + stylesheet.href));
-          }, { once: true });
-        });
-        pendingLoads.push(loaded);
+        if (!stylesheet.sheet) {
+          const loaded = new Promise((resolve, reject) => {
+            stylesheet.addEventListener("load", resolve, { once: true });
+            stylesheet.addEventListener("error", () => {
+              reject(new Error("Stylesheet failed to load: " + stylesheet.href));
+            }, { once: true });
+          });
+          pendingLoads.push(loaded);
+        }
+      } else {
+        stylesheet.disabled = true;
       }
 
       if (!stylesheet.isConnected) document.head.appendChild(stylesheet);
@@ -72,6 +82,9 @@
     });
 
     (page.stylesheets || []).forEach(stylesheet => {
+      if (stylesheet.tagName === "LINK" && Object.prototype.hasOwnProperty.call(stylesheet, "__ikuOriginalMedia")) {
+        stylesheet.media = stylesheet.__ikuOriginalMedia;
+      }
       stylesheet.disabled = false;
       if (!stylesheet.isConnected) document.head.appendChild(stylesheet);
     });
