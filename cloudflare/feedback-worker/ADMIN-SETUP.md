@@ -4,13 +4,12 @@ The admin dashboard is a private, password-protected page served by GitHub Pages
 
 ## Before enabling the dashboard
 
-1. Deploy the updated Worker source from `cloudflare/feedback-worker/src/index.js` to the existing Worker `iku-music-box-feedback`.
+1. In the D1 database `iku-music-box-feedback`, run the updated `schema.sql`. Its `CREATE TABLE IF NOT EXISTS` statements preserve the existing feedback table and rows while adding the `admin_login_attempts` table and index.
 2. Keep the existing `DB`, `ALLOWED_ORIGIN`, `IP_HASH_SECRET`, and `TURNSTILE_SECRET_KEY` settings unchanged.
 3. Add two Worker secrets in **Settings → Variables and Secrets**:
    - `ADMIN_PASSWORD`: create a long, unique password and store it in a password manager.
    - `ADMIN_SESSION_SECRET`: create a separate, randomly generated secret of at least 32 bytes. Do not reuse the admin password or any other secret.
-4. In the D1 database `iku-music-box-feedback`, run the updated `schema.sql`. Its `CREATE TABLE IF NOT EXISTS` statements preserve the existing feedback table and rows while adding the `admin_login_attempts` table and index.
-5. Deploy the Worker after adding the secrets.
+4. Replace the Worker source with `cloudflare/feedback-worker/src/index.js` and deploy the Worker.
 
 ## Open the dashboard
 
