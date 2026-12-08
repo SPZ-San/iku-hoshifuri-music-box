@@ -26,6 +26,24 @@
   };
   const pages = new Map([[current.path, current]]);
 
+  // Lightweight top-edge progress indicator for SPA page transitions.
+  const navigationProgress = document.createElement("div");
+  navigationProgress.className = "iku-navigation-progress";
+  navigationProgress.setAttribute("role", "progressbar");
+  navigationProgress.setAttribute("aria-label", "Loading page");
+  navigationProgress.setAttribute("aria-valuemin", "0");
+  navigationProgress.setAttribute("aria-valuemax", "100");
+  navigationProgress.setAttribute("aria-valuetext", "Loading");
+  document.body.appendChild(navigationProgress);
+
+  function showNavigationProgress() {
+    navigationProgress.classList.add("is-active");
+  }
+
+  function hideNavigationProgress() {
+    navigationProgress.classList.remove("is-active");
+  }
+
   function setActiveNavigation(path) {
     document.querySelectorAll("header nav a").forEach(link => {
       const label = link.textContent.trim().toLowerCase();
@@ -154,6 +172,8 @@
       return true;
     }
 
+    showNavigationProgress();
+    try {
     let target = pages.get(targetPath);
     if (!target) {
       try {
@@ -224,6 +244,9 @@
     }
     if (url.hash) requestAnimationFrame(() => document.querySelector(url.hash)?.scrollIntoView());
     return true;
+    } finally {
+      hideNavigationProgress();
+    }
   }
 
 
