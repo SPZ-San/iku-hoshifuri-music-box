@@ -166,3 +166,164 @@ async function handleAdmin(request, env, url, origin) {
       const term = "%" + search + "%";
       values.push(term, term, term);
     }
+
+    const where = conditions.length ? " WHERE " + conditions.join(" AND ") : "";
+    const count = await env.DB.prepare("SELECT COUNT(*) AS total FROM feedback_submissions" + where)
+      .bind(...values).first();
+    const rows = await env.DB.prepare(
+      "SELECT id, category, subject, status, created_at FROM feedback_submissions" +
+      where + " ORDER BY created_at DESC LIMIT ? OFFSET ?"
+    ).bind(...values, limit, (page - 1) * limit).all();
+    const counts = await env.DB.prepare(
+      "SELECT status, COUNT(*) AS total FROM feedback_submissions GROUP BY status"
+    ).all();
+
+    return json({
+      items: rows.results || [],
+      total: count?.total || 0,
+      page,
+      pageSize: limit,
+      counts: Object.fromEntries((counts.results || []).map(row => [row.status, row.total]))
+    }, 200, origin);
+  }
+
+  const detailPrefix = "/api/admin/feedback/";
+  const detailId = url.pathname.startsWith(detailPrefix) ? url.pathname.slice(detailPrefix.length) : "";
+  const idParts = detailId.split("-");
+  const validId = idParts.length === 5 &&
+    [8, 4, 4, 4, 12].every((length, index) => idParts[index].length === length) &&
+    Array.from(detailId).every(character => "0123456789abcdef-".includes(character.toLowerCase()));
+  if (validId) {
+    const id = detailId;
+    if (request.method === "GET") {
+      const item = await env.DB.prepare(
+        "SELECT id, category, subject, message, contact, status, created_at FROM feedback_submissions WHERE id = ?"
+      ).bind(id).first();
+      return item ? json({ item }, 200, origin) : json({ error: "Feedback not found." }, 404, origin);
+    }
+
+    if (request.method === "PATCH") {
+      const body = await readJson(request, 2048);
+      const status = cleanText(body?.status, 20);
+      if (!FEEDBACK_STATUSES.has(status)) return json({ error: "Invalid feedback status." }, 400, origin);
+      const result = await env.DB.prepare("UPDATE feedback_submissions SET status = ? WHERE id = ?")
+        .bind(status, id).run();
+      if (!result.meta?.changes) return json({ error: "Feedback not found." }, 404, origin);
+      return json({ ok: true, status }, 200, origin);
+    }
+
+    if (request.method === "DELETE") {
+      const result = await env.DB.prepare("DELETE FROM feedback_submissions WHERE id = ?").bind(id).run();
+      if (!result.meta?.changes) return json({ error: "Feedback not found." }, 404, origin);
+      return json({ ok: true }, 200, origin);
+    }
+  }
+
+  return json({ error: "Not found." }, 404, origin);
+}
+
+export default {
+  async fetch(request, env) {
+    const allowedOrigin = env.ALLOWED_ORIGIN;
+    const origin = request.headers.get("Origin") || "";
+    if (!allowedOrigin || origin !== allowedOrigin) {
+      return new Response("Forbidden", { status: 403 });
+    }
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": allowedOrigin,
+          "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type, Authorization",
+          "Access-Control-Max-Age": "86400",
+          "Vary": "Origin"
+        }
+      });
+    }
+
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/admin/")) {
+      return handleAdmin(request, env, url, allowedOrigin);
+    }
+
+    if (url.pathname !== "/api/feedback" || request.method !== "POST") {
+      return json({ error: "Not found." }, 404, allowedOrigin);
+    }
+    if (!env.DB || !env.TURNSTILE_SECRET_KEY || !env.IP_HASH_SECRET) {
+      return json({ error: "The feedback service is not configured." }, 503, allowedOrigin);
+    }
+
+    const declaredLength = Number(request.headers.get("Content-Length") || 0);
+    if (declaredLength > MAX_BODY_BYTES) return json({ error: "Request is too large." }, 413, allowedOrigin);
+
+    const body = await readJson(request);
+    if (!body) return json({ error: "Invalid request." }, 400, allowedOrigin);
+
+    const category = cleanText(body.category, 20);
+    const subject = cleanText(body.subject, 100);
+    const message = cleanText(body.message, 2000);
+    const contact = cleanText(body.contact, 120);
+    const turnstileToken = cleanText(body.turnstileToken, 2048);
+
+    if (!ALLOWED_CATEGORIES.has(category) || subject.length < 5 || message.length < 20 || !turnstileToken) {
+      return json({ error: "Please complete all required fields correctly." }, 400, allowedOrigin);
+    }
+
+    let verification;
+    let verificationResult = {};
+    try {
+      verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: turnstileToken })
+      });
+    } catch (error) {
+      console.error("Turnstile Siteverify request failed.", {
+        message: error instanceof Error ? error.message : "Unknown fetch error."
+      });
+      return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
+    }
+
+    const verificationBody = await verification.text();
+    try { verificationResult = JSON.parse(verificationBody); } catch { verificationResult = {}; }
+
+    if (!verification.ok) {
+      const errorCodes = Array.isArray(verificationResult?.["error-codes"])
+        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10) : [];
+      console.error("Turnstile Siteverify returned a non-2xx response.", {
+        status: verification.status, statusText: verification.statusText, errorCodes
+      });
+      return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
+    }
+
+    if (!verificationResult.success || verificationResult.hostname !== new URL(allowedOrigin).hostname) {
+      const errorCodes = Array.isArray(verificationResult["error-codes"])
+        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10) : [];
+      console.warn("Turnstile verification was rejected.", {
+        success: verificationResult.success === true,
+        hostnameMatched: verificationResult.hostname === new URL(allowedOrigin).hostname,
+        errorCodes
+      });
+      return json({ error: "Spam protection verification failed. Please try again." }, 403, allowedOrigin);
+    }
+
+    const ipAddress = request.headers.get("CF-Connecting-IP") || "unknown";
+    const ipHash = await sha256(env.IP_HASH_SECRET + ":" + ipAddress);
+    const recent = await env.DB.prepare(
+      "SELECT COUNT(*) AS total FROM feedback_submissions WHERE ip_hash = ? AND created_at >= datetime('now', '-10 minutes')"
+    ).bind(ipHash).first();
+
+    if ((recent?.total || 0) >= 3) {
+      return json({ error: "Too many submissions. Please wait a few minutes before trying again." }, 429, allowedOrigin);
+    }
+
+    const id = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO feedback_submissions (id, category, subject, message, contact, status, ip_hash) VALUES (?, ?, ?, ?, ?, 'new', ?)"
+    ).bind(id, category, subject, message, contact || null, ipHash).run();
+
+    return json({ ok: true, id }, 201, allowedOrigin);
+  }
+};
