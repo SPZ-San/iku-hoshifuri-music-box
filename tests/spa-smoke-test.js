@@ -11,6 +11,9 @@ const { chromium } = require("playwright");
     // external-link lifecycle without changing production page markup.
     await page.route("**/about.html", async route => {
       const response = await route.fetch();
+      // Hold the response briefly so the test can verify the current page
+      // remains visible while the destination is being prepared.
+      await new Promise(resolve => setTimeout(resolve, 600));
       const html = (await response.text()).replace(
         "</head>",
         '<link rel="stylesheet" href="/tests/fixtures/spa-style-probe.css">\n</head>'
@@ -46,7 +49,22 @@ const { chromium } = require("playwright");
       return state;
     };
 
-    await checkPage("About", "About");
+    await nav("About").click();
+    await page.waitForTimeout(120);
+    const previousPageStayedVisible = await page.evaluate(() => {
+      const main = document.querySelector("body main");
+      return Boolean(
+        main &&
+        main.isConnected &&
+        getComputedStyle(main).display !== "none" &&
+        document.title.includes("Iku Hoshifuri Music Box")
+      );
+    });
+    if (!previousPageStayedVisible) {
+      throw new Error("Current page disappeared before the destination page was ready");
+    }
+    await page.waitForFunction(() => document.title.includes("About"));
+    await checkPage("Schedule", "Schedule");
     const aboutProbe = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--iku-spa-style-probe").trim());
     if (aboutProbe !== "loaded") throw new Error("External page stylesheet did not load on About");
     await checkPage("Schedule", "Schedule");
@@ -68,7 +86,7 @@ const { chromium } = require("playwright");
     if (cachedAboutProbe !== "loaded") throw new Error("Cached About external stylesheet was not reactivated");
     await checkPage("Archive", "Music Archive");
     if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
-    console.log("SPA smoke test passed: desktop/mobile navigation, history, cached pages, external stylesheet load/isolation/reactivation, Archive player, BGM controls, and shared animation script.");
+    console.log("SPA smoke test passed: current page stays visible during delayed navigation, desktop/mobile navigation, history, cached pages, external stylesheet load/isolation/reactivation, Archive player, BGM controls, and shared animation script.");
   } finally {
     await browser.close();
   }
