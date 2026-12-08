@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Private feedback management for Iku Hoshifuri Music Box.">
+  <title>Admin Feedback | Iku Hoshifuri Music Box</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=20261208-1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html"><span>✦</span> IKU MUSIC BOX</a>
+    <a class="back-link" href="index.html">← Back to website</a>
+  </header>
+
+  <main>
+    <section id="loginPanel" class="login-panel">
+      <p class="eyebrow">PRIVATE AREA</p>
+      <h1>Welcome back.</h1>
+      <p class="intro-copy">Sign in to review messages sent to Iku Hoshifuri Music Box.</p>
+      <form id="loginForm">
+        <label for="adminPassword">Admin password</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="256">
+        <button id="loginButton" type="submit">Sign in</button>
+        <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">PRIVATE DASHBOARD</p><h1>Feedback inbox</h1><p class="intro-copy">A quiet place to read and manage messages from the community.</p></div>
+        <button id="logoutButton" class="button-secondary" type="button">Sign out</button>
+      </div>
+
+      <div class="stats-grid" aria-label="Feedback summary">
+        <article class="stat-card"><span>Total messages</span><strong id="totalCount">0</strong></article>
+        <article class="stat-card"><span>New</span><strong id="newCount">0</strong></article>
+        <article class="stat-card"><span>In progress</span><strong id="progressCount">0</strong></article>
+        <article class="stat-card"><span>Resolved</span><strong id="resolvedCount">0</strong></article>
+      </div>
+
+      <section class="inbox-panel">
+        <div class="toolbar">
+          <div><h2>Inbox</h2><p id="resultCount">Loading messages…</p></div>
+          <button id="refreshButton" class="button-secondary" type="button">↻ Refresh</button>
+        </div>
+        <div class="filters">
+          <label>Status
+            <select id="statusFilter">
+              <option value="all">All statuses</option><option value="new">New</option><option value="reviewed">Reviewed</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="dismissed">Dismissed</option>
+            </select>
+          </label>
+          <label>Category
+            <select id="categoryFilter">
+              <option value="all">All categories</option><option value="suggestion">Suggestion</option><option value="bug">Bug report</option><option value="correction">Correction</option><option value="other">Other</option>
+            </select>
+          </label>
+          <label class="search-label">Search
+            <input id="searchInput" type="search" placeholder="Subject, message, contact…">
+          </label>
+        </div>
+        <p id="dashboardStatus" class="status" role="status" aria-live="polite"></p>
+        <div id="feedbackList" class="feedback-list" aria-live="polite"></div>
+        <div class="pagination"><button id="previousPage" class="button-secondary" type="button" disabled>← Previous</button><span id="pageLabel">Page 1</span><button id="nextPage" class="button-secondary" type="button" disabled>Next →</button></div>
+      </section>
+
+      <section id="detailPanel" class="detail-panel" hidden aria-labelledby="detailTitle">
+        <div class="detail-heading"><div><p class="eyebrow">MESSAGE DETAILS</p><h2 id="detailTitle">Feedback</h2></div><button id="closeDetail" class="button-secondary" type="button">Close</button></div>
+        <div id="detailMeta" class="detail-meta"></div>
+        <div id="detailMessage" class="detail-message"></div>
+        <div id="detailContact" class="detail-contact"></div>
+        <div class="detail-actions">
+          <label>Update status
+            <select id="detailStatus"><option value="new">New</option><option value="reviewed">Reviewed</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="dismissed">Dismissed</option></select>
+          </label>
+          <button id="saveStatus" type="button">Save status</button>
+          <button id="deleteFeedback" class="button-danger" type="button">Delete feedback</button>
+        </div>
+        <p id="detailStatusMessage" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+  <footer>Private tools · Iku Hoshifuri Music Box</footer>
+  <script src="assets/js/admin.js?v=20261208-1"></script>
+</body>
+</html>
