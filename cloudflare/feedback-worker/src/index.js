@@ -89,7 +89,13 @@ export default {
       method: "POST",
       body: formData
     });
-    if (!verification.ok) return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
+    if (!verification.ok) {
+      console.error("Turnstile Siteverify returned a non-2xx response.", {
+        status: verification.status,
+        statusText: verification.statusText
+      });
+      return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
+    }
     const verificationResult = await verification.json();
     if (!verificationResult.success || verificationResult.hostname !== new URL(allowedOrigin).hostname) {
       return json({ error: "Spam protection verification failed. Please try again." }, 403, allowedOrigin);
