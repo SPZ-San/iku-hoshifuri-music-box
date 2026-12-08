@@ -6,13 +6,13 @@ on:
       - refactor/code-cleanup
       - fix/navigation-transition
       - feature/navigation-loading-indicator
+      - feature/feedback-report-foundation
       - fix/centered-shooting-star
       - refactor/css-cleanup-phase-1
     paths:
       - 'index.html'
       - 'about.html'
       - 'archive.html'
-      - 'feedback.html'
       - 'feedback.html'
       - 'schedule.html'
       - 'navigation.js'
@@ -33,6 +33,7 @@ on:
       - 'index.html'
       - 'about.html'
       - 'archive.html'
+      - 'feedback.html'
       - 'schedule.html'
       - 'navigation.js'
       - 'assets/js/animations.js'
