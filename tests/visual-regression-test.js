@@ -64,6 +64,16 @@ async function snapshot(page, url, viewport, screenshotName) {
       document.fonts.ready,
       new Promise(resolve => setTimeout(resolve, 2500))
     ]);
+    await Promise.race([
+      Promise.all(Array.from(document.images, image => image.decode().catch(() => undefined))),
+      new Promise(resolve => setTimeout(resolve, 3000))
+    ]);
+  });
+  await page.screenshot({
+    path: path.join(screenshotDir, screenshotName),
+    fullPage: true,
+    animations: "disabled",
+    caret: "hide"
   });
   return page.evaluate(({ selectors, properties }) => {
     const result = {};
@@ -92,8 +102,9 @@ async function snapshot(page, url, viewport, screenshotName) {
 
     for (const viewport of viewports) {
       for (const path of paths) {
-        const baseline = await snapshot(baselinePage, baselineUrl + path, viewport);
-        const candidate = await snapshot(candidatePage, candidateUrl + path, viewport);
+        const pageName = path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home";
+        const baseline = await snapshot(baselinePage, baselineUrl + path, viewport, `baseline-${pageName}-${viewport.name}.png`);
+        const candidate = await snapshot(candidatePage, candidateUrl + path, viewport, `refactor-${pageName}-${viewport.name}.png`);
         for (const selector of selectors) {
           if (!baseline[selector] && !candidate[selector]) continue;
           if (!baseline[selector] || !candidate[selector]) {
@@ -125,7 +136,8 @@ async function snapshot(page, url, viewport, screenshotName) {
       if (differences.length > 80) console.error("... and " + (differences.length - 80) + " more differences");
       throw new Error(differences.length + " computed-style difference(s) detected.");
     }
-    console.log("Visual CSS regression check passed: 4 pages × desktop/mobile viewports; sampled computed styles match the preserved backup.");\n    console.log("Baseline and refactor screenshots saved to artifacts/visual-regression/.");
+    console.log("Visual CSS regression check passed: 4 pages × desktop/mobile viewports; sampled computed styles match the preserved backup.");
+    console.log("Baseline and refactor screenshots saved to artifacts/visual-regression/.");
   } finally {
     await browser.close();
   }
