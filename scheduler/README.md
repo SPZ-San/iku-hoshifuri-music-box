@@ -4,7 +4,7 @@ This external scheduler triggers the existing GitHub Actions schedule workflow e
 
 ## Why this is needed
 
-GitHub Actions scheduled workflows have a minimum five-minute cron interval and can be delayed. The Cloudflare Worker uses a one-minute Cron Trigger to request a workflow dispatch. The Worker checks whether the schedule workflow is already queued or running so it does not intentionally stack duplicate scans. A queued run older than five minutes is treated as stuck and cancelled; an in-progress run older than twenty minutes is also cancelled as a safeguard.
+GitHub Actions scheduled workflows have a minimum five-minute cron interval and can be delayed. The Cloudflare Worker uses a one-minute Cron Trigger to request a workflow dispatch. The Worker checks whether the schedule workflow is already queued or running so it does not intentionally stack duplicate scans. A queued run older than five minutes is normally cancelled; an in-progress run older than twenty minutes is also cancelled as a safeguard. GitHub may leave orphaned queued records that have zero jobs and an unchanged `updated_at` timestamp; these cannot be cancelled through the API (HTTP 409), so the Worker identifies and ignores them rather than allowing them to block new scans.
 
 The Schedule page itself refreshes `data/schedule.json` every 15 seconds. Polling is single-flight (no overlapping requests) and unchanged data is not re-rendered. Once the workflow commits new data, an open Schedule page should pick it up on its next refresh.
 
@@ -31,7 +31,7 @@ The workflow job has a 15-minute timeout so an unusually slow or stuck scan cann
 - Check GitHub Actions → **Update PRISM Talent Schedules**. Runs triggered by this Worker should show the `workflow_dispatch` event.
 - Confirm that `data/schedule.json` changes and the Schedule page reflects it.
 
-The `/status` endpoint checks GitHub connectivity and workflow state. It also reports the age of active runs and the stale-run policy. A queued run older than five minutes is cancelled, then the next Cron tick retries dispatch; an in-progress run older than twenty minutes is cancelled. The Worker logs are the source of truth for Cron ticks.
+The `/status` endpoint checks GitHub connectivity and workflow state. It also reports the age of active runs and the stale-run policy. A queued run older than five minutes is normally cancelled, then the next Cron tick retries dispatch; an in-progress run older than twenty minutes is cancelled. Orphaned queued records older than five minutes are listed separately as `orphanedRuns` and ignored only when GitHub confirms they have zero jobs and `updated_at` has not advanced beyond `created_at`. The Worker logs are the source of truth for Cron ticks.
 
 ## Expected timing and limitations
 
