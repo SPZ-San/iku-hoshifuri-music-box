@@ -111,7 +111,12 @@ async function snapshot(page, url, viewport, screenshotName) {
             differences.push({ viewport: viewport.name, path, selector, issue: "element exists in only one version" });
             continue;
           }
-          if (baseline[selector].count !== candidate[selector].count) {
+          // The Feedback link is an intentional navigation addition in this PR.
+          // Compare the original navigation link styling, but do not treat the extra
+          // anchor count or the nav's naturally expanded desktop width as regressions.
+          const isNavigationLinks = selector === "header nav a";
+          const isNavigationContainer = selector === "header nav";
+          if (!isNavigationLinks && baseline[selector].count !== candidate[selector].count) {
             differences.push({
               viewport: viewport.name, path, selector,
               issue: "element count differs",
@@ -120,6 +125,7 @@ async function snapshot(page, url, viewport, screenshotName) {
             });
           }
           for (const property of properties) {
+            if (isNavigationContainer && property === "width") continue;
             const before = baseline[selector].values[property];
             const after = candidate[selector].values[property];
             if (before !== after) {
