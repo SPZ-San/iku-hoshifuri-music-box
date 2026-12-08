@@ -6,17 +6,22 @@ on:
       - refactor/code-cleanup
       - fix/navigation-transition
       - feature/navigation-loading-indicator
+      - feature/feedback-report-foundation
       - fix/centered-shooting-star
       - refactor/css-cleanup-phase-1
     paths:
       - 'index.html'
       - 'about.html'
       - 'archive.html'
+      - 'feedback.html'
       - 'schedule.html'
       - 'navigation.js'
       - 'assets/js/animations.js'
       - 'assets/css/global.css'
       - 'assets/css/pages/**'
+      - 'assets/js/feedback*.js'
+      - 'cloudflare/feedback-worker/**'
+      - 'tests/feedback-page-smoke-test.js'
       - 'tests/spa-smoke-test.js'
       - 'tests/visual-regression-test.js'
       - 'tests/fixtures/spa-style-probe.css'
@@ -28,10 +33,13 @@ on:
       - 'index.html'
       - 'about.html'
       - 'archive.html'
+      - 'feedback.html'
       - 'schedule.html'
       - 'navigation.js'
       - 'assets/js/animations.js'
       - 'assets/css/**'
+      - 'assets/js/feedback*.js'
+      - 'cloudflare/feedback-worker/**'
       - 'tests/**'
       - '.github/workflows/spa-smoke-test.yml'
   workflow_dispatch:
@@ -85,6 +93,8 @@ jobs:
           exit 1
       - name: Run SPA browser smoke test
         run: node tests/spa-smoke-test.js
+      - name: Run feedback page browser smoke test
+        run: node tests/feedback-page-smoke-test.js
       - name: Run computed CSS regression test
         env:
           BASELINE_URL: http://127.0.0.1:4174

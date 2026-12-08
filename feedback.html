@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share a suggestion, report a bug, or help correct information in Iku Hoshifuri Music Box.">
+  <title>Feedback &amp; Report | Iku Hoshifuri Music Box</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/pages/feedback.css?v=20261208-1">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html"><span aria-hidden="true">✦</span> IKU MUSIC BOX</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="archive.html">Archive</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="about.html">About</a>
+      <a class="active" href="feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Help this little universe grow</p>
+      <h1>Feedback <span>&amp; Report</span></h1>
+      <p>Have an idea, spotted something that is not working, or noticed information that needs correcting? Your feedback helps make the Music Box better.</p>
+    </section>
+
+    <section class="feedback-panel" aria-labelledby="form-title">
+      <div class="panel-heading">
+        <span class="panel-star" aria-hidden="true">✧</span>
+        <div>
+          <p class="eyebrow">A message from you</p>
+          <h2 id="form-title">Send us a note</h2>
+        </div>
+      </div>
+      <form id="feedbackForm" novalidate>
+        <label for="feedbackCategory">What would you like to send?</label>
+        <select id="feedbackCategory" name="category" required>
+          <option value="suggestion">Suggestion / Feature idea</option>
+          <option value="bug">Bug report</option>
+          <option value="correction">Content correction</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="feedbackSubject">Subject</label>
+        <input id="feedbackSubject" name="subject" type="text" minlength="5" maxlength="100" placeholder="A short summary" required>
+
+        <label for="feedbackMessage">Details</label>
+        <textarea id="feedbackMessage" name="message" minlength="20" maxlength="2000" rows="7" placeholder="Tell us what happened or share your idea..." required></textarea>
+        <p class="field-hint">20–2,000 characters. Please do not include passwords or sensitive personal information.</p>
+
+        <label for="feedbackContact">Contact (optional)</label>
+        <input id="feedbackContact" name="contact" type="text" maxlength="120" placeholder="Email or social handle, if you would like a reply">
+        <p class="field-hint">You can submit feedback anonymously by leaving this blank.</p>
+
+        <div class="privacy-note">
+          <span aria-hidden="true">✦</span>
+          <p>We use this information only to review and respond to feedback about this fan-made website. Your contact detail is optional. Technical anti-spam checks may process a temporary network identifier, but the system is designed not to store your raw IP address.</p>
+        </div>
+
+        <div id="turnstileContainer" class="turnstile-container" aria-label="Spam protection"></div>
+        <button id="submitFeedback" type="submit" disabled>Feedback service is not configured yet</button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite">The submission service is being prepared. Please check back later.</p>
+      </form>
+    </section>
+
+    <p class="closing-note">Thank you for helping keep this little universe full of music. ✦</p>
+  </main>
+
+  <footer>Made with love under the same starry sky ✦ &nbsp;·&nbsp; <a href="index.html">Back to Home</a></footer>
+  <script src="assets/js/feedback-config.js?v=20261208-1"></script>
+  <script src="assets/js/feedback.js?v=20261208-1"></script>
+</body>
+</html>
