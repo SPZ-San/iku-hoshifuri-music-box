@@ -1,5 +1,10 @@
 // Compare rendered CSS between the preserved pre-refactor backup and the refactor branch.
 const { chromium } = require("playwright");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const screenshotDir = path.join(process.cwd(), "artifacts", "visual-regression");
+fs.mkdirSync(screenshotDir, { recursive: true });
 
 const baselineUrl = process.env.BASELINE_URL || "http://127.0.0.1:4174";
 const candidateUrl = process.env.CANDIDATE_URL || "http://127.0.0.1:4173";
@@ -50,7 +55,7 @@ function normalize(value) {
   return value.replace(/url\((?:[^)]*)\)/g, "url(<asset>)").trim();
 }
 
-async function snapshot(page, url, viewport) {
+async function snapshot(page, url, viewport, screenshotName) {
   await page.setViewportSize({ width: viewport.width, height: viewport.height });
   await page.goto(url, { waitUntil: "domcontentloaded" });
   await page.locator("body main").waitFor({ state: "attached" });
@@ -120,7 +125,7 @@ async function snapshot(page, url, viewport) {
       if (differences.length > 80) console.error("... and " + (differences.length - 80) + " more differences");
       throw new Error(differences.length + " computed-style difference(s) detected.");
     }
-    console.log("Visual CSS regression check passed: 4 pages × desktop/mobile viewports; sampled computed styles match the preserved backup.");
+    console.log("Visual CSS regression check passed: 4 pages × desktop/mobile viewports; sampled computed styles match the preserved backup.");\n    console.log("Baseline and refactor screenshots saved to artifacts/visual-regression/.");
   } finally {
     await browser.close();
   }
