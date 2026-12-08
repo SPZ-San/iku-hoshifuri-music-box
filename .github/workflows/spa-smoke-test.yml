@@ -5,6 +5,7 @@ on:
     branches:
       - refactor/code-cleanup
       - fix/navigation-transition
+      - feature/navigation-loading-indicator
     paths:
       - 'index.html'
       - 'about.html'
@@ -29,10 +30,10 @@ jobs:
     steps:
       - name: Check out candidate branch
         uses: actions/checkout@v5
-      - name: Check out pre-navigation-fix backup
+      - name: Check out pre-loading-indicator backup
         uses: actions/checkout@v5
         with:
-          ref: backup/pre-navigation-fix-2026-12-08
+          ref: backup/pre-loading-indicator-2026-12-08
           path: baseline-backup
       - name: Set up Node.js
         uses: actions/setup-node@v5
