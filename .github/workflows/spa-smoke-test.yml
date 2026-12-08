@@ -46,7 +46,7 @@ jobs:
     steps:
       - name: Check out candidate branch
         uses: actions/checkout@v5
-      - name: Check out pre-loading-indicator backup
+      - name: Check out pre-cleanup baseline backup
         uses: actions/checkout@v5
         with:
           ref: backup/pre-css-cleanup-2026-12-08
