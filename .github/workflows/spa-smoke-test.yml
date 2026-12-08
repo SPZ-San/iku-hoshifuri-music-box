@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - refactor/code-cleanup
+      - fix/navigation-transition
     paths:
       - 'index.html'
       - 'about.html'
@@ -28,10 +29,10 @@ jobs:
     steps:
       - name: Check out refactor branch
         uses: actions/checkout@v5
-      - name: Check out preserved pre-refactor backup
+      - name: Check out pre-navigation-fix backup
         uses: actions/checkout@v5
         with:
-          ref: backup/pre-refactor-2026-12-08
+          ref: backup/pre-navigation-fix-2026-12-08
           path: baseline-backup
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -53,7 +54,7 @@ jobs:
           done
           cat /tmp/iku-http.log
           exit 1
-      - name: Start preserved-backup static server
+      - name: Start pre-navigation-fix backup static server
         run: |
           python3 -m http.server 4174 --bind 127.0.0.1 --directory baseline-backup > /tmp/iku-baseline-http.log 2>&1 &
           echo $! > /tmp/iku-baseline-http.pid
