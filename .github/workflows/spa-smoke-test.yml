@@ -1,0 +1,82 @@
+name: SPA browser smoke test
+
+on:
+  push:
+    branches:
+      - refactor/code-cleanup
+    paths:
+      - 'index.html'
+      - 'about.html'
+      - 'archive.html'
+      - 'schedule.html'
+      - 'navigation.js'
+      - 'assets/js/animations.js'
+      - 'assets/css/global.css'
+      - 'tests/spa-smoke-test.js'
+      - 'tests/visual-regression-test.js'
+      - 'tests/fixtures/spa-style-probe.css'
+      - '.github/workflows/spa-smoke-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out refactor branch
+        uses: actions/checkout@v5
+      - name: Check out preserved pre-refactor backup
+        uses: actions/checkout@v5
+        with:
+          ref: backup/pre-refactor-2026-12-08
+          path: baseline-backup
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/iku-http.log 2>&1 &
+          echo $! > /tmp/iku-http.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/iku-http.log
+          exit 1
+      - name: Start preserved-backup static server
+        run: |
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory baseline-backup > /tmp/iku-baseline-http.log 2>&1 &
+          echo $! > /tmp/iku-baseline-http.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/iku-baseline-http.log
+          exit 1
+      - name: Run SPA browser smoke test
+        run: node tests/spa-smoke-test.js
+      - name: Run computed CSS regression test
+        env:
+          BASELINE_URL: http://127.0.0.1:4174
+          CANDIDATE_URL: http://127.0.0.1:4173
+        run: node tests/visual-regression-test.js
+      - name: Upload visual comparison screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iku-music-box-visual-regression
+          path: artifacts/visual-regression/
+          if-no-files-found: warn
+          retention-days: 7

@@ -12,15 +12,14 @@
   };
   const normalizePath = pathname => resolvePagePath(pathname) || "index.html";
   const currentPath = () => normalizePath(window.location.pathname);
-  const getStyle = doc => doc.head.querySelector("style");
+  const getStylesheets = doc => Array.from(doc.head.querySelectorAll('style, link[rel~="stylesheet"]'));
   const getFooter = doc => doc.body.querySelector("footer");
 
-  let archiveStyle = currentPath() === "archive.html" ? getStyle(document) : null;
   let current = {
     path: currentPath(),
     main: document.body.querySelector("main"),
     footer: getFooter(document),
-    style: getStyle(document),
+    stylesheets: getStylesheets(document),
     title: document.title,
     scrollY: window.scrollY,
     initialized: true
@@ -40,25 +39,44 @@
     });
   }
 
-  function activateStyle(page) {
-    // Archive CSS must only be active on the Archive page. Its broad selectors
-    // (for example .section-heading) can otherwise override other page layouts.
-    if (archiveStyle) archiveStyle.disabled = page.path !== "archive.html";
+  async function activateStyles(page) {
+    // Keep page stylesheets isolated while preserving their original DOM order.
+    // Both inline <style> blocks and external <link rel="stylesheet"> nodes
+    // are cached per page and reattached in their original sequence.
+    pages.forEach(cachedPage => {
+      (cachedPage.stylesheets || []).forEach(stylesheet => {
+        stylesheet.disabled = true;
+      });
+    });
 
-    if (page.style) {
-      page.style.disabled = false;
-      document.head.appendChild(page.style);
-    }
+    const pendingLoads = [];
+    (page.stylesheets || []).forEach(stylesheet => {
+      stylesheet.disabled = false;
+
+      if (stylesheet.tagName === "LINK" && !stylesheet.sheet) {
+        const loaded = new Promise((resolve, reject) => {
+          stylesheet.addEventListener("load", resolve, { once: true });
+          stylesheet.addEventListener("error", () => {
+            reject(new Error("Stylesheet failed to load: " + stylesheet.href));
+          }, { once: true });
+        });
+        pendingLoads.push(loaded);
+      }
+
+      document.head.appendChild(stylesheet);
+    });
+
+    await Promise.all(pendingLoads);
   }
 
   function storeCurrentPage() {
     current.scrollY = window.scrollY;
     if (current.main && current.main.isConnected) current.main.remove();
     if (current.footer && current.footer.isConnected) current.footer.remove();
-    if (current.style && current.style !== archiveStyle) current.style.disabled = true;
+    (current.stylesheets || []).forEach(stylesheet => { stylesheet.disabled = true; });
   }
 
-  function insertPage(page) {
+  async function insertPage(page) {
     const header = document.body.querySelector("header");
     if (page.main) {
       if (header) header.after(page.main);
@@ -70,7 +88,7 @@
       else document.body.appendChild(page.footer);
     }
     document.title = page.title || "Iku Hoshifuri Music Box";
-    activateStyle(page);
+    await activateStyles(page);
     setActiveNavigation(page.path);
     current = page;
     requestAnimationFrame(() => window.scrollTo(0, page.scrollY || 0));
@@ -90,10 +108,9 @@
     const scripts = Array.from(parsedBody.querySelectorAll("script"));
     scripts.forEach(source => {
       const src = source.getAttribute("src") || "";
-      if (src.split("?")[0].endsWith("navigation.js")) return;
+      const scriptPath = src.split("?")[0];
+      if (scriptPath.endsWith("navigation.js") || scriptPath.endsWith("assets/js/animations.js")) return;
       const code = source.textContent || "";
-      // The constellation animation is already running in the persistent page shell.
-      if (!src && code.includes("constellation-layer") && code.includes("const designs=")) return;
 
       const script = document.createElement("script");
       Array.from(source.attributes).forEach(attribute => {
@@ -131,21 +148,25 @@
         const main = parsed.body.querySelector("main");
         if (!main) throw new Error("Page content is missing");
 
-        const styleSource = getStyle(parsed);
-        const style = styleSource ? document.createElement("style") : null;
-        if (style) style.textContent = styleSource.textContent;
+        const stylesheets = getStylesheets(parsed).map(source => {
+          const stylesheet = source.cloneNode(true);
+          if (stylesheet.tagName === "LINK") {
+            const href = source.getAttribute("href");
+            if (href) stylesheet.href = new URL(href, url.href).href;
+          }
+          return stylesheet;
+        });
 
         target = {
           path: targetPath,
           main: document.importNode(main, true),
           footer: getFooter(parsed) ? document.importNode(getFooter(parsed), true) : null,
-          style,
+          stylesheets,
           title: parsed.title,
           scrollY: 0,
           initialized: false,
           parsedBody: parsed.body
         };
-        if (targetPath === "archive.html" && style) archiveStyle = style;
         pages.set(targetPath, target);
       } catch (error) {
         window.location.href = url.href;
@@ -157,7 +178,12 @@
       importPersistentPlayer(target.parsedBody);
     }
 
-    insertPage(target);
+    try {
+      await insertPage(target);
+    } catch (error) {
+      window.location.href = url.href;
+      return false;
+    }
     if (!target.initialized && target.parsedBody) {
       runPageScripts(target.parsedBody);
       target.initialized = true;
