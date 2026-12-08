@@ -14,7 +14,7 @@ const { chromium } = require("playwright");
       if (await feedbackLink.count() !== 1) throw new Error("Feedback navigation link missing on " + path);
     }
 
-    const response = await page.goto(base + "/feedback.html", { waitUntil: "networkidle" });
+    const response = await page.goto(base + "/feedback.html", { waitUntil: "domcontentloaded" });
     if (!response || !response.ok()) throw new Error("Feedback page did not load");
     if (await page.title() !== "Feedback & Report | Iku Hoshifuri Music Box") {
       throw new Error("Unexpected feedback page title");
