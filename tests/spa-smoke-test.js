@@ -1,3 +1,4 @@
+// Automated browser regression coverage for the refactor branch.
 const { chromium } = require("playwright");
 
 (async () => {
