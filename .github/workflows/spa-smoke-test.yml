@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out refactor branch
+      - name: Check out candidate branch
         uses: actions/checkout@v5
       - name: Check out pre-navigation-fix backup
         uses: actions/checkout@v5
