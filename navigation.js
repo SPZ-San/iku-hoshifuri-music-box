@@ -315,14 +315,15 @@
       if (!nav || nav.querySelector(".iku-bgm-controls")) return;
       const style = document.createElement("style");
       style.textContent = `
-        .iku-bgm-controls{position:relative;display:inline-flex;align-items:center;gap:4px;margin-left:2px}
+        .iku-bgm-controls{position:relative;z-index:10002;isolation:isolate;display:inline-flex;align-items:center;gap:4px;margin-left:2px}
         .iku-bgm-controls button{font:inherit;color:#eadcf5;cursor:pointer}
         .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:20px;border:1px solid rgba(255,193,228,.32);border-radius:999px;background:rgba(255,255,255,.055);padding:2px 5px;font-size:10px;line-height:1.1;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
         .iku-bgm-toggle:hover,.iku-bgm-volume-trigger:hover,.iku-bgm-toggle.is-playing{color:#ffc1e4;border-color:rgba(255,193,228,.7);background:rgba(237,139,201,.12)}
-        .iku-bgm-volume-panel{position:absolute;z-index:10001;right:0;top:calc(100% + 5px);width:120px;padding:7px 8px;border:1px solid rgba(255,193,228,.3);border-radius:9px;background:linear-gradient(145deg,rgba(42,25,66,.98),rgba(25,17,42,.98));box-shadow:0 8px 20px rgba(0,0,0,.35);display:none}
+        .iku-bgm-volume-panel{position:absolute;z-index:10003;right:0;top:calc(100% + 5px);width:120px;padding:7px 8px;border:1px solid rgba(255,193,228,.3);border-radius:9px;background:linear-gradient(145deg,rgba(42,25,66,.98),rgba(25,17,42,.98));box-shadow:0 8px 20px rgba(0,0,0,.35);display:none;pointer-events:none}
         .iku-bgm-volume-panel.is-open{display:block}
         .iku-bgm-volume-panel label{display:flex;justify-content:space-between;gap:6px;margin-bottom:5px;color:#eadcf5;font-size:9px}
-        .iku-bgm-volume-panel input{width:100%;accent-color:#ed8bc9;cursor:pointer}
+        .iku-bgm-volume-panel.is-open{pointer-events:auto}
+        .iku-bgm-volume-panel input{display:block;position:relative;z-index:1;width:100%;min-width:0;margin:0;padding:0;appearance:auto;-webkit-appearance:slider-horizontal;accent-color:#ed8bc9;cursor:ew-resize;pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
         @media(max-width:700px){
           header nav{flex-wrap:wrap;justify-content:center;row-gap:7px}
           .iku-bgm-controls{gap:3px;margin-left:0}
