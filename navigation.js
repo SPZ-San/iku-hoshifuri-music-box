@@ -36,6 +36,54 @@
   navigationProgress.setAttribute("aria-valuetext", "Loading");
   document.body.appendChild(navigationProgress);
 
+  // Keep the YouTube mini-player styled even when SPA navigation disables
+  // the Archive page stylesheet. The player itself persists across pages.
+  const persistentMiniPlayerStyle = document.createElement("style");
+  persistentMiniPlayerStyle.id = "iku-persistent-mini-player-style";
+  persistentMiniPlayerStyle.textContent = `
+    .player-video-shell{
+      display:block;visibility:hidden;opacity:0;pointer-events:none;
+      transform:translateY(24px) scale(.97);
+      transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s linear .36s;
+      position:fixed;z-index:60;left:auto;top:auto;
+      right:max(4%,calc((100% - 1120px)/2));bottom:104px;
+      width:320px;border:1px solid rgba(241,139,200,.6);border-radius:16px;
+      overflow:hidden;background:#090512;
+      box-shadow:0 18px 55px rgba(5,3,14,.6),0 0 25px rgba(241,139,200,.12);
+      touch-action:none
+    }
+    .player-video-shell.active{
+      visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1);
+      transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s
+    }
+    .player-video-shell.hidden{
+      visibility:hidden;opacity:0;pointer-events:none;transform:translateY(24px) scale(.97);
+      transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s linear .36s
+    }
+    .player-video-shell.dragging{transition:none!important;transform:none!important}
+    .player-video-toolbar{
+      height:34px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 9px;background:linear-gradient(90deg,#211735,#50306e 60%,#713b70);
+      color:#f6eafa;font-size:11px;letter-spacing:.08em;cursor:grab;
+      user-select:none;-webkit-user-select:none;touch-action:none
+    }
+    .player-video-toolbar:active{cursor:grabbing}
+    .player-video-toolbar button{
+      border:0;background:transparent;color:#fff;font-size:16px;
+      cursor:pointer;padding:2px 6px
+    }
+    .player-video{width:320px;height:200px;background:#090512}
+    .player-video iframe{display:block;width:100%;height:100%;border:0}
+    @media(max-width:700px){
+      .player-video-shell{right:4%;left:auto;bottom:150px;width:min(300px,92vw)}
+      .player-video{width:100%;height:auto;aspect-ratio:16/9}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .player-video-shell{transition:none}
+    }
+  `;
+  document.head.appendChild(persistentMiniPlayerStyle);
+
   function showNavigationProgress() {
     navigationProgress.classList.add("is-active");
   }
