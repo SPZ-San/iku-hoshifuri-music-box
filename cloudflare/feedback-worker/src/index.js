@@ -82,22 +82,54 @@ export default {
       return json({ error: "Please complete all required fields correctly." }, 400, allowedOrigin);
     }
 
-    const formData = new FormData();
-    formData.append("secret", env.TURNSTILE_SECRET_KEY);
-    formData.append("response", turnstileToken);
-    const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: formData
-    });
-    if (!verification.ok) {
-      console.error("Turnstile Siteverify returned a non-2xx response.", {
-        status: verification.status,
-        statusText: verification.statusText
+    let verification;
+    let verificationResult = {};
+    try {
+      verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: turnstileToken
+        })
+      });
+    } catch (error) {
+      console.error("Turnstile Siteverify request failed.", {
+        message: error instanceof Error ? error.message : "Unknown fetch error."
       });
       return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
     }
-    const verificationResult = await verification.json();
+
+    const verificationBody = await verification.text();
+    try {
+      verificationResult = JSON.parse(verificationBody);
+    } catch {
+      verificationResult = {};
+    }
+
+    if (!verification.ok) {
+      const errorCodes = Array.isArray(verificationResult?.["error-codes"])
+        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10)
+        : [];
+      console.error("Turnstile Siteverify returned a non-2xx response.", {
+        status: verification.status,
+        statusText: verification.statusText,
+        errorCodes
+      });
+      return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
+    }
+
     if (!verificationResult.success || verificationResult.hostname !== new URL(allowedOrigin).hostname) {
+      const errorCodes = Array.isArray(verificationResult["error-codes"])
+        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10)
+        : [];
+      console.warn("Turnstile verification was rejected.", {
+        success: verificationResult.success === true,
+        hostnameMatched: verificationResult.hostname === new URL(allowedOrigin).hostname,
+        errorCodes
+      });
       return json({ error: "Spam protection verification failed. Please try again." }, 403, allowedOrigin);
     }
 
