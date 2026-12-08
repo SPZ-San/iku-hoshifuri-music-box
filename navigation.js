@@ -202,24 +202,59 @@
     }
 
     let waitingForGesture = false;
+    let gesturePrompt = null;
+    function hideGesturePrompt() {
+      waitingForGesture = false;
+      if (gesturePrompt) {
+        gesturePrompt.remove();
+        gesturePrompt = null;
+      }
+      ["pointerdown", "keydown", "touchstart", "click"].forEach(type => {
+        document.removeEventListener(type, onFirstInteraction);
+      });
+    }
+    function showGesturePrompt() {
+      if (gesturePrompt || !document.body) return;
+      gesturePrompt = document.createElement("button");
+      gesturePrompt.type = "button";
+      gesturePrompt.textContent = "♪ Tap to play BGM";
+      gesturePrompt.setAttribute("aria-label", "Tap to start background music");
+      Object.assign(gesturePrompt.style, {
+        position: "fixed",
+        right: "16px",
+        bottom: "calc(88px + env(safe-area-inset-bottom, 0px))",
+        zIndex: "9999",
+        padding: "11px 16px",
+        border: "1px solid rgba(255,255,255,.28)",
+        borderRadius: "999px",
+        background: "linear-gradient(135deg, #8b5cf6, #d946ef)",
+        color: "#fff",
+        font: "600 13px/1.2 inherit",
+        boxShadow: "0 6px 22px rgba(80, 35, 130, .35)",
+        cursor: "pointer"
+      });
+      gesturePrompt.addEventListener("click", () => attemptAutoplay());
+      document.body.appendChild(gesturePrompt);
+    }
     async function attemptAutoplay() {
       if (muted) return;
       if (!audio.src) chooseTrack();
       try {
         await audio.play();
-        waitingForGesture = false;
+        hideGesturePrompt();
       } catch (error) {
         waitingForGesture = true;
+        showGesturePrompt();
       }
     }
     function onFirstInteraction() {
       if (!waitingForGesture) return;
-      waitingForGesture = false;
       attemptAutoplay();
     }
     ["pointerdown", "keydown", "touchstart", "click"].forEach(type => {
-      document.addEventListener(type, onFirstInteraction, { once: true, passive: true });
+      document.addEventListener(type, onFirstInteraction, { passive: true });
     });
+    audio.addEventListener("playing", hideGesturePrompt);
     audio.addEventListener("ended", () => {
       if (window.__ikuMusicBoxBgmArchiveControls) return;
       chooseTrack();
