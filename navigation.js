@@ -252,14 +252,14 @@
         showGesturePrompt();
       }
     }
-    async function setEnabled(value) {
+    async function setEnabled(value, deferPlayback = false) {
       enabled = Boolean(value);
       if (!enabled) {
         audio.pause();
         hideGesturePrompt();
         return false;
       }
-      await attemptAutoplay();
+      if (!deferPlayback) await attemptAutoplay();
       return !audio.paused;
     }
     async function setMuted(value) {
