@@ -66,3 +66,40 @@ nav a:hover,nav a.active{color:var(--pink-soft)}
 }
 
 
+
+/* Subtle loading feedback for SPA page transitions. */
+.iku-navigation-progress{
+  position:fixed;
+  inset:0 auto auto 0;
+  z-index:100000;
+  width:100%;
+  height:3px;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+  background:rgba(237,139,201,.12);
+  transition:opacity .16s ease;
+}
+.iku-navigation-progress.is-active{opacity:1}
+.iku-navigation-progress::before{
+  content:"";
+  display:block;
+  width:38%;
+  height:100%;
+  border-radius:0 99px 99px 0;
+  background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100%);
+  box-shadow:0 0 9px rgba(237,139,201,.75),0 0 18px rgba(152,97,207,.45);
+  transform:translateX(-110%);
+  animation:iku-navigation-loading 1.05s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes iku-navigation-loading{
+  0%{transform:translateX(-110%)}
+  100%{transform:translateX(365%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .iku-navigation-progress::before{
+    width:100%;
+    transform:none;
+    animation:none;
+  }
+}
