@@ -2,7 +2,6 @@ const ALLOWED_CATEGORIES = new Set(["suggestion", "bug", "correction", "other"])
 const FEEDBACK_STATUSES = new Set(["new", "reviewed", "in_progress", "resolved", "dismissed"]);
 const MAX_BODY_BYTES = 16_384;
 const ADMIN_SESSION_SECONDS = 8 * 60 * 60;
-const ADMIN_LOGIN_WINDOW_MINUTES = 15;
 const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
 
 function json(data, status, origin) {
