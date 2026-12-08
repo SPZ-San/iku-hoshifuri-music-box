@@ -235,16 +235,16 @@
       style.textContent = `
         .iku-bgm-controls{position:relative;display:inline-flex;align-items:center;gap:7px;margin-left:2px}
         .iku-bgm-controls button{font:inherit;color:#eadcf5;cursor:pointer}
-        .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:34px;border:1px solid rgba(255,193,228,.32);border-radius:999px;background:rgba(255,255,255,.055);padding:7px 11px;font-size:11px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+        .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:28px;border:1px solid rgba(255,193,228,.32);border-radius:999px;background:rgba(255,255,255,.055);padding:4px 8px;font-size:13px;line-height:1.2;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
         .iku-bgm-toggle:hover,.iku-bgm-volume-trigger:hover,.iku-bgm-toggle.is-playing{color:#ffc1e4;border-color:rgba(255,193,228,.7);background:rgba(237,139,201,.12)}
-        .iku-bgm-volume-panel{position:absolute;z-index:10001;right:0;top:calc(100% + 10px);width:174px;padding:12px 13px;border:1px solid rgba(255,193,228,.3);border-radius:13px;background:linear-gradient(145deg,rgba(42,25,66,.98),rgba(25,17,42,.98));box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
+        .iku-bgm-volume-panel{position:absolute;z-index:10001;right:0;top:calc(100% + 8px);width:154px;padding:10px 11px;border:1px solid rgba(255,193,228,.3);border-radius:13px;background:linear-gradient(145deg,rgba(42,25,66,.98),rgba(25,17,42,.98));box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
         .iku-bgm-volume-panel.is-open{display:block}
-        .iku-bgm-volume-panel label{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px;color:#eadcf5;font-size:11px}
+        .iku-bgm-volume-panel label{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;color:#eadcf5;font-size:10px}
         .iku-bgm-volume-panel input{width:100%;accent-color:#ed8bc9;cursor:pointer}
         @media(max-width:700px){
           header nav{flex-wrap:wrap;justify-content:center;row-gap:7px}
           .iku-bgm-controls{gap:5px;margin-left:0}
-          .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:32px;padding:6px 9px;font-size:10px}
+          .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:26px;padding:3px 7px;font-size:12px}
           .iku-bgm-volume-panel{right:0}
         }
       `;
