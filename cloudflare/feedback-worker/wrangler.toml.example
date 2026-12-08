@@ -1,0 +1,11 @@
+name = "iku-music-box-feedback"
+main = "src/index.js"
+compatibility_date = "2026-12-08"
+
+[vars]
+ALLOWED_ORIGIN = "https://spz-san.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "iku-music-box-feedback"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
