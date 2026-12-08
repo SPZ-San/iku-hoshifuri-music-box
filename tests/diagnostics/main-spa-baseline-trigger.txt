@@ -1,0 +1,1 @@
+Temporary diagnostic-only file to trigger the existing SPA browser smoke workflow against the unchanged main baseline. This file is not part of the application and must not be merged.
