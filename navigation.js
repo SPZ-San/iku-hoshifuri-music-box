@@ -215,8 +215,80 @@
         document.removeEventListener(type, onFirstInteraction);
       });
     }
+    function isMobileLayout() {
+      return window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+    }
+    let headerToggle = null;
+    let volumePanel = null;
+    function updateHeaderBgmControl() {
+      if (!headerToggle) return;
+      const playing = !audio.paused && !muted;
+      headerToggle.textContent = playing ? "♫ BGM On" : "♫ BGM Off";
+      headerToggle.setAttribute("aria-pressed", String(playing));
+      headerToggle.classList.toggle("is-playing", playing);
+      headerToggle.title = playing ? "Turn background music off" : "Turn background music on";
+    }
+    function createHeaderBgmControl() {
+      const nav = document.querySelector("header nav");
+      if (!nav || nav.querySelector(".iku-bgm-controls")) return;
+      const style = document.createElement("style");
+      style.textContent = `
+        .iku-bgm-controls{position:relative;display:inline-flex;align-items:center;gap:7px;margin-left:2px}
+        .iku-bgm-controls button{font:inherit;color:#eadcf5;cursor:pointer}
+        .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:34px;border:1px solid rgba(255,193,228,.32);border-radius:999px;background:rgba(255,255,255,.055);padding:7px 11px;font-size:11px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+        .iku-bgm-toggle:hover,.iku-bgm-volume-trigger:hover,.iku-bgm-toggle.is-playing{color:#ffc1e4;border-color:rgba(255,193,228,.7);background:rgba(237,139,201,.12)}
+        .iku-bgm-volume-panel{position:absolute;z-index:10001;right:0;top:calc(100% + 10px);width:174px;padding:12px 13px;border:1px solid rgba(255,193,228,.3);border-radius:13px;background:linear-gradient(145deg,rgba(42,25,66,.98),rgba(25,17,42,.98));box-shadow:0 12px 32px rgba(0,0,0,.35);display:none}
+        .iku-bgm-volume-panel.is-open{display:block}
+        .iku-bgm-volume-panel label{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px;color:#eadcf5;font-size:11px}
+        .iku-bgm-volume-panel input{width:100%;accent-color:#ed8bc9;cursor:pointer}
+        @media(max-width:700px){
+          .iku-bgm-controls{gap:5px;margin-left:0}
+          .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:32px;padding:6px 9px;font-size:10px}
+          .iku-bgm-volume-panel{right:0}
+        }
+      `;
+      document.head.appendChild(style);
+      const wrap = document.createElement("div");
+      wrap.className = "iku-bgm-controls";
+      wrap.innerHTML = '<button type="button" class="iku-bgm-toggle" aria-pressed="false">♫ BGM Off</button><button type="button" class="iku-bgm-volume-trigger" aria-expanded="false" aria-label="BGM volume">◖))</button><div class="iku-bgm-volume-panel"><label><span>Volume</span><output>15%</output></label><input type="range" min="0" max="30" step="1" value="15" aria-label="Background music volume"></div>';
+      nav.appendChild(wrap);
+      headerToggle = wrap.querySelector(".iku-bgm-toggle");
+      const volumeTrigger = wrap.querySelector(".iku-bgm-volume-trigger");
+      volumePanel = wrap.querySelector(".iku-bgm-volume-panel");
+      const volumeInput = volumePanel.querySelector("input");
+      const volumeOutput = volumePanel.querySelector("output");
+      let savedVolume = 15;
+      try { savedVolume = Math.max(0, Math.min(30, Number(localStorage.getItem("ikuMusicBox.bgmVolume") ?? 15))); } catch (error) {}
+      volumeInput.value = String(savedVolume);
+      volumeOutput.value = savedVolume + "%";
+      volumeInput.addEventListener("input", () => {
+        const value = Math.max(0, Math.min(30, Number(volumeInput.value)));
+        audio.volume = value / 100;
+        volumeOutput.value = value + "%";
+        try { localStorage.setItem("ikuMusicBox.bgmVolume", String(value)); } catch (error) {}
+      });
+      headerToggle.addEventListener("click", () => {
+        const playing = !audio.paused && !muted;
+        if (playing) setEnabled(false);
+        else { if (muted) setMuted(false); setEnabled(true); }
+        updateHeaderBgmControl();
+      });
+      volumeTrigger.addEventListener("click", event => {
+        event.stopPropagation();
+        const open = !volumePanel.classList.contains("is-open");
+        volumePanel.classList.toggle("is-open", open);
+        volumeTrigger.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", event => {
+        if (!wrap.contains(event.target)) {
+          volumePanel.classList.remove("is-open");
+          volumeTrigger.setAttribute("aria-expanded", "false");
+        }
+      });
+      updateHeaderBgmControl();
+    }
     function showGesturePrompt() {
-      if (gesturePrompt || !document.body) return;
+      if (gesturePrompt || !document.body || !isMobileLayout()) return;
       gesturePrompt = document.createElement("button");
       gesturePrompt.type = "button";
       gesturePrompt.textContent = "♪ Tap to play BGM";
@@ -247,9 +319,11 @@
       try {
         await audio.play();
         hideGesturePrompt();
+        updateHeaderBgmControl();
       } catch (error) {
         waitingForGesture = true;
         showGesturePrompt();
+        updateHeaderBgmControl();
       }
     }
     async function setEnabled(value, deferPlayback = false) {
@@ -288,11 +362,21 @@
     ["pointerdown", "keydown", "touchstart", "click"].forEach(type => {
       document.addEventListener(type, onFirstInteraction, { passive: true });
     });
-    audio.addEventListener("playing", hideGesturePrompt);
+    audio.addEventListener("playing", () => {
+      hideGesturePrompt();
+      updateHeaderBgmControl();
+    });
+    audio.addEventListener("pause", updateHeaderBgmControl);
+    window.addEventListener("resize", () => {
+      if (!isMobileLayout() && gesturePrompt) hideGesturePrompt();
+      else if (isMobileLayout() && waitingForGesture) showGesturePrompt();
+    });
+    createHeaderBgmControl();
     audio.addEventListener("ended", () => {
       if (window.__ikuMusicBoxBgmArchiveControls) return;
       chooseTrack();
       if (enabled && !muted) attemptAutoplay();
+      updateHeaderBgmControl();
     });
     window.addEventListener("storage", event => {
       if (event.key === "ikuMusicBox.bgmMuted") {
