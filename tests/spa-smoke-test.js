@@ -7,6 +7,16 @@ const { chromium } = require("playwright");
   try {
     const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
     page.on("pageerror", error => errors.push(error.message));
+    // Inject a test-only external stylesheet into About to exercise the
+    // external-link lifecycle without changing production page markup.
+    await page.route("**/about.html", async route => {
+      const response = await route.fetch();
+      const html = (await response.text()).replace(
+        "</head>",
+        '<link rel="stylesheet" href="/tests/fixtures/spa-style-probe.css">\\n</head>'
+      );
+      await route.fulfill({ response, body: html });
+    });
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
 
     const nav = label => page.locator("header nav a").filter({ hasText: new RegExp("^" + label + "$", "i") }).first();
@@ -17,8 +27,8 @@ const { chromium } = require("playwright");
       const state = await page.evaluate(() => ({
         title: document.title,
         navigationInstalled: Boolean(window.__ikuMusicBoxNavigation),
-        activeStyles: Array.from(document.head.querySelectorAll("style")).filter(style => !style.disabled).length,
-        disabledStyles: Array.from(document.head.querySelectorAll("style")).filter(style => style.disabled).length,
+        activeStyles: Array.from(document.head.querySelectorAll('style, link[rel~="stylesheet"]')).filter(style => !style.disabled).length,
+        disabledStyles: Array.from(document.head.querySelectorAll('style, link[rel~="stylesheet"]')).filter(style => style.disabled).length,
         bgmControls: document.querySelectorAll(".iku-bgm-controls").length,
         animationScripts: Array.from(document.scripts).filter(script => (script.src || "").split("?")[0].endsWith("/assets/js/animations.js")).length
       }));
@@ -30,7 +40,11 @@ const { chromium } = require("playwright");
     };
 
     await checkPage("About", "About");
+    const aboutProbe = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--iku-spa-style-probe").trim());
+    if (aboutProbe !== "loaded") throw new Error("External page stylesheet did not load on About");
     await checkPage("Schedule", "Schedule");
+    const scheduleProbe = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--iku-spa-style-probe").trim());
+    if (scheduleProbe) throw new Error("About external stylesheet leaked into Schedule");
     await checkPage("Archive", "Music Archive");
     const playerExists = await page.locator(".music-player").count();
     if (playerExists !== 1) throw new Error("Archive persistent music player was not imported exactly once");
@@ -43,6 +57,8 @@ const { chromium } = require("playwright");
 
     await page.setViewportSize({ width: 390, height: 844 });
     await checkPage("About", "About");
+    const cachedAboutProbe = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--iku-spa-style-probe").trim());
+    if (cachedAboutProbe !== "loaded") throw new Error("Cached About external stylesheet was not reactivated");
     await checkPage("Archive", "Music Archive");
     if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
     console.log("SPA smoke test passed: desktop navigation, cached pages, history, Archive player, BGM control persistence, shared animation script, and mobile navigation.");
