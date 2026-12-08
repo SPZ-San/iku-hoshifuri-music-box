@@ -1991,6 +1991,39 @@ body.player-bar-hidden .music-player{
       bgmAudio.pause();
       updateBgmButton();
     }
+
+    // Attempt autoplay when the persistent player initializes. If the browser
+    // blocks audible autoplay, retry on the visitor's first interaction.
+    let bgmWaitingForInteraction = false;
+    async function startBgmOnEntry() {
+      if (bgmMuted) {
+        bgmEnabled = false;
+        updateBgmButton();
+        return;
+      }
+      bgmEnabled = true;
+      if (!bgmAudio.src) chooseBgmTrack();
+      try {
+        await bgmAudio.play();
+        bgmWaitingForInteraction = false;
+      } catch (error) {
+        bgmWaitingForInteraction = true;
+      }
+      updateBgmButton();
+    }
+    function resumeBgmAfterInteraction() {
+      if (!bgmWaitingForInteraction || !bgmEnabled || bgmMuted) return;
+      bgmWaitingForInteraction = false;
+      resumeBgm();
+    }
+    ["pointerdown", "keydown", "touchstart"].forEach(eventName => {
+      document.addEventListener(eventName, resumeBgmAfterInteraction, { once: true, passive: true });
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && bgmEnabled && bgmAudio.paused) resumeBgm();
+    });
+    startBgmOnEntry();
+
     bgmToggle.addEventListener("click", async () => {
       bgmEnabled = !bgmEnabled;
       if (!bgmEnabled) pauseBgm();
