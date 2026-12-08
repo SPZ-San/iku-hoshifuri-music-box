@@ -1950,7 +1950,8 @@ body.player-bar-hidden .music-player{
       { title: "Starry Night Couple N", src: "assets/audio/starry-night-couple-n.mp3.mp3" },
       { title: "KODOMOi – Inhale", src: "assets/audio/kodomoi-inhale.mp3.mp3" }
     ];
-    let bgmEnabled = false;
+    const bgmController = window.__ikuMusicBoxBgm || null;
+    let bgmEnabled = bgmController ? bgmController.enabled : !bgmAudio.paused;
     let bgmCurrentIndex = -1;
     let bgmLastIndex = -1;
     let bgmMuted = false;
@@ -1964,9 +1965,9 @@ body.player-bar-hidden .music-player{
     bgmAudio.muted = bgmMuted;
 
     function updateBgmButton() {
-      const active = bgmEnabled && !bgmAudio.paused;
+      const active = bgmEnabled && !bgmMuted;
       bgmToggle.textContent = active ? "♫ BGM On" : "♫ BGM Off";
-      bgmToggle.setAttribute("aria-pressed", String(bgmEnabled));
+      bgmToggle.setAttribute("aria-pressed", String(active));
       bgmToggle.title = active ? "Turn background music off" : "Turn background music on";
       bgmMute.textContent = bgmMuted ? "♪̸" : "♪";
       bgmMute.setAttribute("aria-pressed", String(bgmMuted));
@@ -1997,19 +1998,10 @@ body.player-bar-hidden .music-player{
     // blocks audible autoplay, retry on the visitor's first interaction.
     let bgmWaitingForInteraction = false;
     async function startBgmOnEntry() {
-      if (bgmMuted) {
-        bgmEnabled = false;
-        updateBgmButton();
-        return;
-      }
-      bgmEnabled = true;
-      if (!bgmAudio.src) chooseBgmTrack();
-      try {
-        await bgmAudio.play();
-        bgmWaitingForInteraction = false;
-      } catch (error) {
-        bgmWaitingForInteraction = true;
-      }
+      // Autoplay is owned by the global controller. Archive only mirrors its state.
+      bgmEnabled = bgmController ? bgmController.enabled : !bgmAudio.paused;
+      bgmMuted = bgmController ? bgmController.muted : bgmMuted;
+      bgmWaitingForInteraction = false;
       updateBgmButton();
     }
     function resumeBgmAfterInteraction() {
@@ -2027,19 +2019,26 @@ body.player-bar-hidden .music-player{
 
     bgmToggle.addEventListener("click", async () => {
       bgmEnabled = !bgmEnabled;
-      if (!bgmEnabled) pauseBgm();
-      else {
+      if (bgmController) {
+        await bgmController.setEnabled(bgmEnabled);
+      } else if (!bgmEnabled) {
+        pauseBgm();
+      } else {
         if (bgmAudio.ended || !bgmAudio.src) chooseBgmTrack();
         await resumeBgm();
       }
       updateBgmButton();
     });
-    bgmMute.addEventListener("click", () => {
+    bgmMute.addEventListener("click", async () => {
       bgmMuted = !bgmMuted;
-      bgmAudio.muted = bgmMuted;
-      try { localStorage.setItem("ikuMusicBox.bgmMuted", String(bgmMuted)); } catch (error) {}
-      if (bgmMuted) pauseBgm();
-      else if (bgmEnabled) resumeBgm();
+      if (bgmController) {
+        await bgmController.setMuted(bgmMuted);
+      } else {
+        bgmAudio.muted = bgmMuted;
+        try { localStorage.setItem("ikuMusicBox.bgmMuted", String(bgmMuted)); } catch (error) {}
+        if (bgmMuted) pauseBgm();
+        else if (bgmEnabled) resumeBgm();
+      }
       updateBgmButton();
     });
     bgmVolume.addEventListener("input", () => {
@@ -2049,6 +2048,8 @@ body.player-bar-hidden .music-player{
     bgmAudio.addEventListener("ended", () => {
       if (bgmEnabled) { chooseBgmTrack(); resumeBgm(); }
     });
+    bgmAudio.addEventListener("playing", updateBgmButton);
+    bgmAudio.addEventListener("pause", updateBgmButton);
     bgmAudio.addEventListener("error", () => {
       bgmToggle.textContent = "♫ BGM Error";
       bgmToggle.title = "Could not load background music";
