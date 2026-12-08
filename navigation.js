@@ -167,6 +167,78 @@
     return true;
   }
 
+
+  // Global background music starts on the landing page and persists across SPA navigation.
+  (() => {
+    const tracks = [
+      "assets/audio/starry-night-couple-n.mp3.mp3",
+      "assets/audio/kodomoi-inhale.mp3.mp3"
+    ];
+    let audio = document.getElementById("backgroundMusic");
+    if (!audio) {
+      audio = document.createElement("audio");
+      audio.id = "backgroundMusic";
+      audio.preload = "auto";
+      audio.setAttribute("playsinline", "");
+      audio.style.display = "none";
+      document.body.appendChild(audio);
+    }
+
+    let muted = false;
+    let lastIndex = -1;
+    try {
+      muted = localStorage.getItem("ikuMusicBox.bgmMuted") === "true";
+      const savedVolume = localStorage.getItem("ikuMusicBox.bgmVolume");
+      audio.volume = savedVolume === null ? 0.15 : Math.max(0, Math.min(30, Number(savedVolume))) / 100;
+    } catch (error) { audio.volume = 0.15; }
+    audio.muted = muted;
+
+    function chooseTrack() {
+      let index = Math.floor(Math.random() * tracks.length);
+      if (tracks.length > 1 && index === lastIndex) index = (index + 1) % tracks.length;
+      lastIndex = index;
+      audio.src = tracks[index];
+      audio.load();
+    }
+
+    let waitingForGesture = false;
+    async function attemptAutoplay() {
+      if (muted) return;
+      if (!audio.src) chooseTrack();
+      try {
+        await audio.play();
+        waitingForGesture = false;
+      } catch (error) {
+        waitingForGesture = true;
+      }
+    }
+    function onFirstInteraction() {
+      if (!waitingForGesture) return;
+      waitingForGesture = false;
+      attemptAutoplay();
+    }
+    ["pointerdown", "keydown", "touchstart", "click"].forEach(type => {
+      document.addEventListener(type, onFirstInteraction, { once: true, passive: true });
+    });
+    audio.addEventListener("ended", () => {
+      if (window.__ikuMusicBoxBgmArchiveControls) return;
+      chooseTrack();
+      if (!muted) attemptAutoplay();
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === "ikuMusicBox.bgmMuted") {
+        muted = event.newValue === "true";
+        audio.muted = muted;
+        if (muted) audio.pause();
+        else attemptAutoplay();
+      }
+      if (event.key === "ikuMusicBox.bgmVolume" && event.newValue !== null) {
+        audio.volume = Math.max(0, Math.min(30, Number(event.newValue))) / 100;
+      }
+    });
+    attemptAutoplay();
+  })();
+
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest("a[href]");
