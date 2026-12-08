@@ -2020,7 +2020,8 @@ body.player-bar-hidden .music-player{
     bgmToggle.addEventListener("click", async () => {
       bgmEnabled = !bgmEnabled;
       if (bgmController) {
-        await bgmController.setEnabled(bgmEnabled);
+        await bgmController.setEnabled(bgmEnabled, true);
+        if (bgmEnabled) await resumeBgm();
       } else if (!bgmEnabled) {
         pauseBgm();
       } else {
