@@ -2338,7 +2338,7 @@ body.player-bar-hidden .music-player{
       shuffleButton.title = shuffleEnabled ? "Shuffle on" : "Shuffle off";
       repeatButton.classList.toggle("active", repeatMode !== "off");
       repeatButton.setAttribute("aria-pressed", String(repeatMode !== "off"));
-      const labels = {off:"↻ Repeat: Off", one:"↻ Repeat: One", all:"↻ Repeat: All"};
+      const labels = {off:"↻ Off", one:"↻ One", all:"↻ All"};
       repeatButton.textContent = labels[repeatMode];
       repeatButton.setAttribute("aria-label", "Repeat " + repeatMode);
       repeatButton.title = "Repeat " + repeatMode;
