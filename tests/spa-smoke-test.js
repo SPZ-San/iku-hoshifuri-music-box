@@ -43,7 +43,11 @@ const { chromium } = require("playwright");
         globalCssLinks: Array.from(document.querySelectorAll('link[rel~="stylesheet"][href*="assets/css/global.css"]')).filter(link => !link.disabled && Boolean(link.sheet)).length,
         globalCssPosition: (() => {
           const link = document.querySelector('link[rel~="stylesheet"][href*="assets/css/global.css"]');
-          return Boolean(link && link.previousElementSibling?.tagName === "STYLE" && link.nextElementSibling?.tagName === "STYLE");
+          return Boolean(
+            link &&
+            link.previousElementSibling?.matches('link[rel~="stylesheet"]') &&
+            link.nextElementSibling?.matches('link[rel~="stylesheet"]')
+          );
         })()
       }));
       if (state.globalCssLinks !== 1) throw new Error(label + " shared global stylesheet is missing, duplicated, disabled, or not loaded");

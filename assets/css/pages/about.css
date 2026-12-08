@@ -1,0 +1,12 @@
+/* HEADER — clearer purple and pink identity */
+header{
+  background:linear-gradient(100deg,rgba(35,20,58,.97) 0%,rgba(69,34,82,.96) 48%,rgba(42,25,70,.97) 100%);
+  border-bottom:1px solid rgba(255,193,228,.48);
+  box-shadow:0 7px 28px rgba(7,3,18,.32),0 1px 0 rgba(237,139,201,.18);
+}
+.logo{color:#fff0fa}
+.brand-mark{filter:drop-shadow(0 0 8px rgba(255,193,228,.82)) drop-shadow(0 0 20px rgba(237,139,201,.48))}
+.brand-copy small{color:#ffc1e4}
+nav a{color:#eadcf5}
+nav a:hover,nav a.active{color:#ffc1e4;text-shadow:0 0 13px rgba(237,139,201,.3)}
+nav a::after{background:linear-gradient(90deg,#9861cf 0%,#ed8bc9 58%,#ffc1e4 100%);box-shadow:0 0 12px rgba(237,139,201,.48)}
