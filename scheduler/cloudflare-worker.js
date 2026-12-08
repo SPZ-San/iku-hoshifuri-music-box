@@ -4,6 +4,8 @@ const WORKFLOW = "update-schedule.yml";
 const BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const ACTIVE_STATUSES = new Set(["queued", "in_progress", "waiting", "requested", "pending"]);
+const STALE_QUEUED_MS = 5 * 60 * 1000;
+const STALE_RUNNING_MS = 20 * 60 * 1000;
 
 const HEADERS = (token) => ({
   "Accept": "application/vnd.github+json",
@@ -47,6 +49,7 @@ async function inspectScheduleWorkflow(env) {
       event: run.event,
       status: run.status,
       createdAt: run.created_at,
+      ageMs: Math.max(0, Date.now() - Date.parse(run.created_at)),
       url: run.html_url
     })),
     latestRuns: runs.slice(0, 5).map((run) => ({
@@ -68,9 +71,29 @@ async function triggerSchedule(env) {
     throw new Error(`Schedule workflow is not active (state: ${status.workflow.state}).`);
   }
 
-  // Do not pile up duplicate dispatches while a scan is queued or running.
+  // Cancel runs that are clearly stuck. A queued run gets five minutes to start;
+  // a running scan gets twenty minutes (the workflow job timeout is fifteen).
+  const staleRuns = status.activeRuns.filter((run) =>
+    (run.status === "queued" && run.ageMs > STALE_QUEUED_MS) ||
+    (run.status === "in_progress" && run.ageMs > STALE_RUNNING_MS)
+  );
+
+  if (staleRuns.length) {
+    for (const run of staleRuns) {
+      console.warn("Cancelling stale schedule workflow run:", JSON.stringify(run));
+      await githubRequest(
+        API + "/actions/runs/" + run.id + "/cancel",
+        env.GITHUB_TOKEN,
+        { method: "POST" }
+      );
+    }
+    // Let GitHub finish cancellation; the next one-minute Cron tick can dispatch.
+    console.log("Stale run cancellation requested. Dispatch will be retried on the next Cron tick.");
+    return;
+  }
+
   if (status.activeRuns.length) {
-    console.log("Schedule tick skipped; an existing workflow run is active:", JSON.stringify(status.activeRuns));
+    console.log("Schedule tick skipped; an existing workflow run is still within its allowed runtime:", JSON.stringify(status.activeRuns));
     return;
   }
 
@@ -113,6 +136,7 @@ export default {
           ok: true,
           checkedAt: new Date().toISOString(),
           cron: "Expected every minute (* * * * *)",
+          staleRunPolicy: { queuedCancellationAfterMinutes: 5, runningCancellationAfterMinutes: 20 },
           ...status
         }, {
           headers: { "Cache-Control": "no-store" }
