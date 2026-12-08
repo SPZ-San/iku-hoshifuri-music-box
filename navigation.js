@@ -185,12 +185,14 @@
     }
 
     let muted = false;
+    let enabled = true;
     let lastIndex = -1;
     try {
       muted = localStorage.getItem("ikuMusicBox.bgmMuted") === "true";
       const savedVolume = localStorage.getItem("ikuMusicBox.bgmVolume");
       audio.volume = savedVolume === null ? 0.15 : Math.max(0, Math.min(30, Number(savedVolume))) / 100;
     } catch (error) { audio.volume = 0.15; }
+    enabled = !muted;
     audio.muted = muted;
 
     function chooseTrack() {
@@ -236,11 +238,11 @@
         boxShadow: "0 6px 22px rgba(80, 35, 130, .35)",
         cursor: "pointer"
       });
-      gesturePrompt.addEventListener("click", event => { event.stopPropagation(); attemptAutoplay(); });
+      gesturePrompt.addEventListener("click", event => { event.stopPropagation(); setEnabled(true); });
       document.body.appendChild(gesturePrompt);
     }
     async function attemptAutoplay() {
-      if (muted) return;
+      if (!enabled || muted) return;
       if (!audio.src) chooseTrack();
       try {
         await audio.play();
@@ -250,8 +252,37 @@
         showGesturePrompt();
       }
     }
+    async function setEnabled(value) {
+      enabled = Boolean(value);
+      if (!enabled) {
+        audio.pause();
+        hideGesturePrompt();
+        return false;
+      }
+      await attemptAutoplay();
+      return !audio.paused;
+    }
+    async function setMuted(value) {
+      muted = Boolean(value);
+      audio.muted = muted;
+      try { localStorage.setItem("ikuMusicBox.bgmMuted", String(muted)); } catch (error) {}
+      if (muted) {
+        audio.pause();
+        hideGesturePrompt();
+      } else if (enabled) {
+        await attemptAutoplay();
+      }
+      return muted;
+    }
+    window.__ikuMusicBoxBgm = {
+      audio,
+      get enabled() { return enabled; },
+      get muted() { return muted; },
+      setEnabled,
+      setMuted
+    };
     function onFirstInteraction() {
-      if (!waitingForGesture) return;
+      if (!waitingForGesture || !enabled || muted) return;
       attemptAutoplay();
     }
     ["pointerdown", "keydown", "touchstart", "click"].forEach(type => {
@@ -261,14 +292,14 @@
     audio.addEventListener("ended", () => {
       if (window.__ikuMusicBoxBgmArchiveControls) return;
       chooseTrack();
-      if (!muted) attemptAutoplay();
+      if (enabled && !muted) attemptAutoplay();
     });
     window.addEventListener("storage", event => {
       if (event.key === "ikuMusicBox.bgmMuted") {
         muted = event.newValue === "true";
         audio.muted = muted;
         if (muted) audio.pause();
-        else attemptAutoplay();
+        else if (enabled) attemptAutoplay();
       }
       if (event.key === "ikuMusicBox.bgmVolume" && event.newValue !== null) {
         audio.volume = Math.max(0, Math.min(30, Number(event.newValue))) / 100;
