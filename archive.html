@@ -1753,6 +1753,26 @@ body.player-bar-hidden .music-player{
   background:#f18bc8;
   box-shadow:0 0 0 2px rgba(255,255,255,.38),0 0 9px rgba(255,255,255,.48);
 }
+/* Background music controls */
+.bgm-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:32px;padding:0 10px;border:1px solid rgba(255,193,228,.55);
+  border-radius:9px;background:rgba(237,139,201,.13);color:#fff3fb;
+  font:600 10px/1 inherit;white-space:nowrap;cursor:pointer;
+}
+.bgm-toggle[aria-pressed="true"]{
+  background:linear-gradient(110deg,rgba(237,139,201,.42),rgba(152,97,207,.42));
+  border-color:#ffc1e4;box-shadow:0 0 12px rgba(237,139,201,.2);
+}
+.bgm-volume{width:62px;min-width:48px;flex:0 1 62px;accent-color:#ffc1e4}
+@media(max-width:900px){
+  .bgm-toggle{min-height:25px;padding:0 7px;font-size:9px}
+  .bgm-volume{width:65px;flex-basis:65px}
+}
+@media(max-width:480px){
+  .bgm-toggle{min-height:24px;padding:0 6px;font-size:8px}
+  .bgm-volume{width:55px;min-width:42px;flex-basis:55px}
+}
 </style>
 </head>
 <body>
@@ -1869,7 +1889,10 @@ body.player-bar-hidden .music-player{
     </div>
     <div class="player-volume">
       <span aria-hidden="true">♫</span>
-      <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Volume">
+      <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Main music volume">
+      <button id="bgmToggle" class="bgm-toggle" type="button" aria-pressed="false" title="Turn background music on">♫ BGM Off</button>
+      <input id="bgmVolume" class="bgm-volume" type="range" min="0" max="30" value="15" aria-label="Background music volume" title="Background music volume">
+      <audio id="backgroundMusic" preload="none"></audio>
       <button class="player-video-toggle" id="showMiniPlayer" type="button" aria-controls="miniPlayerShell" aria-expanded="false"><svg class="video-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="3"></rect><path d="m16 10 5-3v10l-5-3z"></path><path d="m8.5 10 4 2-4 2z" class="video-toggle-play"></path></svg><span class="video-toggle-label">Show video</span></button>
       <button class="player-bar-hide" id="hidePlayerBar" type="button" aria-controls="persistentMusicPlayer" title="Hide music player"><span class="hide-symbol" aria-hidden="true">⌄</span><span>Hide</span></button>
     </div>
@@ -1907,6 +1930,84 @@ body.player-bar-hidden .music-player{
     let playerReady = false;
     let seekDuration = 0;
     let isSeeking = false;
+
+    // Persistent background music: two locally hosted tracks, randomized without immediate repeats.
+    const bgmAudio = document.getElementById("backgroundMusic");
+    const bgmToggle = document.getElementById("bgmToggle");
+    const bgmVolume = document.getElementById("bgmVolume");
+    const bgmTracks = [
+      { title: "Starry Night Couple N", src: "assets/audio/starry-night-couple-n.mp3.mp3" },
+      { title: "KODOMOi – Inhale", src: "assets/audio/kodomoi-inhale.mp3.mp3" }
+    ];
+    let bgmEnabled = false;
+    let bgmCurrentIndex = -1;
+    let bgmLastIndex = -1;
+    let bgmMuted = false;
+
+    try {
+      const savedBgmVolume = localStorage.getItem("ikuMusicBox.bgmVolume");
+      if (savedBgmVolume !== null) bgmVolume.value = String(Math.max(0, Math.min(30, Number(savedBgmVolume))));
+      bgmMuted = localStorage.getItem("ikuMusicBox.bgmMuted") === "true";
+    } catch (error) {}
+    bgmAudio.volume = Number(bgmVolume.value) / 100;
+    bgmAudio.muted = bgmMuted;
+
+    function updateBgmButton() {
+      const active = bgmEnabled && !bgmAudio.paused;
+      bgmToggle.textContent = bgmMuted ? "♫ BGM Muted" : active ? "♫ BGM On" : "♫ BGM Off";
+      bgmToggle.setAttribute("aria-pressed", String(bgmEnabled && !bgmMuted));
+      bgmToggle.title = bgmMuted ? "Unmute background music" : active ? "Turn background music off" : "Turn background music on";
+    }
+    function chooseBgmTrack() {
+      let next = Math.floor(Math.random() * bgmTracks.length);
+      if (bgmTracks.length > 1 && next === bgmLastIndex) next = (next + 1) % bgmTracks.length;
+      bgmLastIndex = next;
+      bgmCurrentIndex = next;
+      bgmAudio.src = bgmTracks[next].src;
+      bgmAudio.load();
+    }
+    async function resumeBgm() {
+      if (!bgmEnabled || bgmMuted || (playerReady && ytPlayer && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING)) return;
+      if (!bgmAudio.src) chooseBgmTrack();
+      try { await bgmAudio.play(); }
+      catch (error) { updateBgmButton(); }
+      updateBgmButton();
+    }
+    function pauseBgm() {
+      bgmAudio.pause();
+      updateBgmButton();
+    }
+    bgmToggle.addEventListener("click", async () => {
+      if (bgmEnabled && !bgmAudio.paused) {
+        bgmEnabled = false;
+        pauseBgm();
+        return;
+      }
+      bgmEnabled = true;
+      if (bgmAudio.ended || !bgmAudio.src) chooseBgmTrack();
+      await resumeBgm();
+    });
+    bgmVolume.addEventListener("input", () => {
+      bgmAudio.volume = Number(bgmVolume.value) / 100;
+      try { localStorage.setItem("ikuMusicBox.bgmVolume", bgmVolume.value); } catch (error) {}
+    });
+    bgmToggle.addEventListener("contextmenu", event => {
+      event.preventDefault();
+      bgmMuted = !bgmMuted;
+      bgmAudio.muted = bgmMuted;
+      try { localStorage.setItem("ikuMusicBox.bgmMuted", String(bgmMuted)); } catch (error) {}
+      if (bgmMuted) pauseBgm();
+      else if (bgmEnabled) resumeBgm();
+      updateBgmButton();
+    });
+    bgmAudio.addEventListener("ended", () => {
+      if (bgmEnabled) { chooseBgmTrack(); resumeBgm(); }
+    });
+    bgmAudio.addEventListener("error", () => {
+      bgmToggle.textContent = "♫ BGM Error";
+      bgmToggle.title = "Could not load background music";
+    });
+    updateBgmButton();
 
     const seekControl = document.getElementById("seekControl");
     const currentTimeLabel = document.getElementById("currentTime");
@@ -2197,6 +2298,7 @@ body.player-bar-hidden .music-player{
     }
 
     function playVideo(videoId, title) {
+      pauseBgm();
       let queueIndex = playQueue.findIndex(track => track.videoId === videoId);
       if (queueIndex < 0) {
         playQueue.push({ videoId, title: title || "Iku Hoshifuri" });
@@ -2287,11 +2389,13 @@ body.player-bar-hidden .music-player{
               return;
             }
             if (event.data === YT.PlayerState.PLAYING) {
+              pauseBgm();
               document.getElementById("togglePlayback").textContent = "Ⅱ";
               setTurntablePlaying(true);
               updatePlayerStatus("Now playing");
               updateSeekbar();
             } else if (event.data === YT.PlayerState.PAUSED) {
+              if (bgmEnabled) resumeBgm();
               document.getElementById("togglePlayback").textContent = "▶";
               setTurntablePlaying(false);
               updatePlayerStatus("Paused");
@@ -2300,6 +2404,7 @@ body.player-bar-hidden .music-player{
               setTurntablePlaying(false);
               updatePlayerStatus("Buffering…");
             } else if (event.data === YT.PlayerState.CUED) {
+              if (bgmEnabled) resumeBgm();
               setTurntablePlaying(false);
               updatePlayerStatus("Ready to play");
             }
