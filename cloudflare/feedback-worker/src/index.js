@@ -68,6 +68,10 @@ export default {
       return json({ error: "Invalid request." }, 400, allowedOrigin);
     }
 
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return json({ error: "Invalid request." }, 400, allowedOrigin);
+    }
+
     const category = cleanText(body.category, 20);
     const subject = cleanText(body.subject, 100);
     const message = cleanText(body.message, 2000);
