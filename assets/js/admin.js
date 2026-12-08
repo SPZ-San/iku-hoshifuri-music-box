@@ -42,7 +42,7 @@
   }
 
   function labelFor(value) {
-    return String(value || "").replace(/_/g, " ").replace(/\\b\\w/g, char => char.toUpperCase());
+    return String(value || "").split("_").map(part => part ? part[0].toUpperCase() + part.slice(1) : "").join(" ");
   }
 
   function renderRows(items) {
