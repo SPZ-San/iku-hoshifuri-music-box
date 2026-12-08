@@ -12,14 +12,14 @@
   };
   const normalizePath = pathname => resolvePagePath(pathname) || "index.html";
   const currentPath = () => normalizePath(window.location.pathname);
-  const getStyles = doc => Array.from(doc.head.querySelectorAll("style"));
+  const getStylesheets = doc => Array.from(doc.head.querySelectorAll('style, link[rel~="stylesheet"]'));
   const getFooter = doc => doc.body.querySelector("footer");
 
   let current = {
     path: currentPath(),
     main: document.body.querySelector("main"),
     footer: getFooter(document),
-    styles: getStyles(document),
+    stylesheets: getStylesheets(document),
     title: document.title,
     scrollY: window.scrollY,
     initialized: true
@@ -39,29 +39,44 @@
     });
   }
 
-  function activateStyles(page) {
-    // Keep stylesheets isolated by page. This also supports pages that later
-    // split their CSS into multiple ordered <style> blocks.
+  async function activateStyles(page) {
+    // Keep page stylesheets isolated while preserving their original DOM order.
+    // Both inline <style> blocks and external <link rel="stylesheet"> nodes
+    // are cached per page and reattached in their original sequence.
     pages.forEach(cachedPage => {
-      (cachedPage.styles || []).forEach(style => {
-        style.disabled = true;
+      (cachedPage.stylesheets || []).forEach(stylesheet => {
+        stylesheet.disabled = true;
       });
     });
 
-    (page.styles || []).forEach(style => {
-      style.disabled = false;
-      document.head.appendChild(style);
+    const pendingLoads = [];
+    (page.stylesheets || []).forEach(stylesheet => {
+      stylesheet.disabled = false;
+
+      if (stylesheet.tagName === "LINK" && !stylesheet.sheet) {
+        const loaded = new Promise((resolve, reject) => {
+          stylesheet.addEventListener("load", resolve, { once: true });
+          stylesheet.addEventListener("error", () => {
+            reject(new Error("Stylesheet failed to load: " + stylesheet.href));
+          }, { once: true });
+        });
+        pendingLoads.push(loaded);
+      }
+
+      document.head.appendChild(stylesheet);
     });
+
+    await Promise.all(pendingLoads);
   }
 
   function storeCurrentPage() {
     current.scrollY = window.scrollY;
     if (current.main && current.main.isConnected) current.main.remove();
     if (current.footer && current.footer.isConnected) current.footer.remove();
-    (current.styles || []).forEach(style => { style.disabled = true; });
+    (current.stylesheets || []).forEach(stylesheet => { stylesheet.disabled = true; });
   }
 
-  function insertPage(page) {
+  async function insertPage(page) {
     const header = document.body.querySelector("header");
     if (page.main) {
       if (header) header.after(page.main);
@@ -73,7 +88,7 @@
       else document.body.appendChild(page.footer);
     }
     document.title = page.title || "Iku Hoshifuri Music Box";
-    activateStyles(page);
+    await activateStyles(page);
     setActiveNavigation(page.path);
     current = page;
     requestAnimationFrame(() => window.scrollTo(0, page.scrollY || 0));
@@ -133,17 +148,20 @@
         const main = parsed.body.querySelector("main");
         if (!main) throw new Error("Page content is missing");
 
-        const styles = getStyles(parsed).map(styleSource => {
-          const style = document.createElement("style");
-          style.textContent = styleSource.textContent;
-          return style;
+        const stylesheets = getStylesheets(parsed).map(source => {
+          const stylesheet = source.cloneNode(true);
+          if (stylesheet.tagName === "LINK") {
+            const href = source.getAttribute("href");
+            if (href) stylesheet.href = new URL(href, url.href).href;
+          }
+          return stylesheet;
         });
 
         target = {
           path: targetPath,
           main: document.importNode(main, true),
           footer: getFooter(parsed) ? document.importNode(getFooter(parsed), true) : null,
-          styles,
+          stylesheets,
           title: parsed.title,
           scrollY: 0,
           initialized: false,
@@ -160,7 +178,12 @@
       importPersistentPlayer(target.parsedBody);
     }
 
-    insertPage(target);
+    try {
+      await insertPage(target);
+    } catch (error) {
+      window.location.href = url.href;
+      return false;
+    }
     if (!target.initialized && target.parsedBody) {
       runPageScripts(target.parsedBody);
       target.initialized = true;
