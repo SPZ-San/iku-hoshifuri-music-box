@@ -1965,6 +1965,12 @@ body.player-bar-hidden .music-player{
     bgmAudio.muted = bgmMuted;
 
     function updateBgmButton() {
+      // The global controller may initialize after Archive on a direct page load.
+      // Always mirror its live state when the prompt successfully starts playback.
+      if (bgmController) {
+        bgmEnabled = bgmController.enabled;
+        bgmMuted = bgmController.muted;
+      }
       const active = bgmEnabled && !bgmMuted;
       bgmToggle.textContent = active ? "♫ BGM On" : "♫ BGM Off";
       bgmToggle.setAttribute("aria-pressed", String(active));
