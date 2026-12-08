@@ -12,15 +12,14 @@
   };
   const normalizePath = pathname => resolvePagePath(pathname) || "index.html";
   const currentPath = () => normalizePath(window.location.pathname);
-  const getStyle = doc => doc.head.querySelector("style");
+  const getStyles = doc => Array.from(doc.head.querySelectorAll("style"));
   const getFooter = doc => doc.body.querySelector("footer");
 
-  let archiveStyle = currentPath() === "archive.html" ? getStyle(document) : null;
   let current = {
     path: currentPath(),
     main: document.body.querySelector("main"),
     footer: getFooter(document),
-    style: getStyle(document),
+    styles: getStyles(document),
     title: document.title,
     scrollY: window.scrollY,
     initialized: true
@@ -40,22 +39,26 @@
     });
   }
 
-  function activateStyle(page) {
-    // Archive CSS must only be active on the Archive page. Its broad selectors
-    // (for example .section-heading) can otherwise override other page layouts.
-    if (archiveStyle) archiveStyle.disabled = page.path !== "archive.html";
+  function activateStyles(page) {
+    // Keep stylesheets isolated by page. This also supports pages that later
+    // split their CSS into multiple ordered <style> blocks.
+    pages.forEach(cachedPage => {
+      (cachedPage.styles || []).forEach(style => {
+        style.disabled = true;
+      });
+    });
 
-    if (page.style) {
-      page.style.disabled = false;
-      document.head.appendChild(page.style);
-    }
+    (page.styles || []).forEach(style => {
+      style.disabled = false;
+      document.head.appendChild(style);
+    });
   }
 
   function storeCurrentPage() {
     current.scrollY = window.scrollY;
     if (current.main && current.main.isConnected) current.main.remove();
     if (current.footer && current.footer.isConnected) current.footer.remove();
-    if (current.style && current.style !== archiveStyle) current.style.disabled = true;
+    (current.styles || []).forEach(style => { style.disabled = true; });
   }
 
   function insertPage(page) {
@@ -70,7 +73,7 @@
       else document.body.appendChild(page.footer);
     }
     document.title = page.title || "Iku Hoshifuri Music Box";
-    activateStyle(page);
+    activateStyles(page);
     setActiveNavigation(page.path);
     current = page;
     requestAnimationFrame(() => window.scrollTo(0, page.scrollY || 0));
@@ -130,21 +133,22 @@
         const main = parsed.body.querySelector("main");
         if (!main) throw new Error("Page content is missing");
 
-        const styleSource = getStyle(parsed);
-        const style = styleSource ? document.createElement("style") : null;
-        if (style) style.textContent = styleSource.textContent;
+        const styles = getStyles(parsed).map(styleSource => {
+          const style = document.createElement("style");
+          style.textContent = styleSource.textContent;
+          return style;
+        });
 
         target = {
           path: targetPath,
           main: document.importNode(main, true),
           footer: getFooter(parsed) ? document.importNode(getFooter(parsed), true) : null,
-          style,
+          styles,
           title: parsed.title,
           scrollY: 0,
           initialized: false,
           parsedBody: parsed.body
         };
-        if (targetPath === "archive.html" && style) archiveStyle = style;
         pages.set(targetPath, target);
       } catch (error) {
         window.location.href = url.href;
