@@ -229,11 +229,14 @@
         borderRadius: "999px",
         background: "linear-gradient(135deg, #8b5cf6, #d946ef)",
         color: "#fff",
-        font: "600 13px/1.2 inherit",
+        fontFamily: "inherit",
+        fontSize: "13px",
+        fontWeight: "600",
+        lineHeight: "1.2",
         boxShadow: "0 6px 22px rgba(80, 35, 130, .35)",
         cursor: "pointer"
       });
-      gesturePrompt.addEventListener("click", () => attemptAutoplay());
+      gesturePrompt.addEventListener("click", event => { event.stopPropagation(); attemptAutoplay(); });
       document.body.appendChild(gesturePrompt);
     }
     async function attemptAutoplay() {
