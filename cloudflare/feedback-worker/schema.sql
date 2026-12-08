@@ -17,3 +17,12 @@ CREATE INDEX IF NOT EXISTS idx_feedback_status_created_at
 
 CREATE INDEX IF NOT EXISTS idx_feedback_ip_hash_created_at
   ON feedback_submissions (ip_hash, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS admin_login_attempts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ip_hash TEXT NOT NULL,
+  attempted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_admin_login_attempts_ip_time
+  ON admin_login_attempts (ip_hash, attempted_at DESC);
