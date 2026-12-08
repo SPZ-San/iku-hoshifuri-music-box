@@ -66,6 +66,8 @@ const { chromium } = require("playwright");
         document.title.includes("Iku Hoshifuri Music Box")
       );
     });
+    const loadingIndicatorVisibleDuringHtml = await page.locator(".iku-navigation-progress.is-active").count();
+    if (loadingIndicatorVisibleDuringHtml !== 1) throw new Error("Navigation loading indicator was not visible during delayed HTML loading");
     if (!previousPageStayedVisible) {
       throw new Error("Current page disappeared before the destination page was ready");
     }
@@ -79,10 +81,14 @@ const { chromium } = require("playwright");
         document.title.includes("Iku Hoshifuri Music Box")
       );
     });
+    const loadingIndicatorVisibleDuringCss = await page.locator(".iku-navigation-progress.is-active").count();
+    if (loadingIndicatorVisibleDuringCss !== 1) throw new Error("Navigation loading indicator was not visible during delayed CSS loading");
     if (!pageStayedVisibleWhileCssLoaded) {
       throw new Error("Current page disappeared while destination CSS was loading");
     }
     await page.waitForFunction(() => document.title.includes("About"));
+    await page.waitForFunction(() => !document.querySelector(".iku-navigation-progress.is-active"));
+
     await checkPage("About", "About");
     const aboutProbe = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--iku-spa-style-probe").trim());
     if (aboutProbe !== "loaded") throw new Error("External page stylesheet did not load on About");
