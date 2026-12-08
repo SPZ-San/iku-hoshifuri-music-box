@@ -33,6 +33,10 @@ const { chromium } = require("playwright");
       await nav(label).click();
       await page.waitForFunction(part => document.title.includes(part), titlePart);
       await page.locator("body main").waitFor();
+      await page.waitForFunction(() => {
+        const links = Array.from(document.querySelectorAll('link[rel~="stylesheet"][href*="assets/css/global.css"]'));
+        return links.length === 1 && !links[0].disabled && Boolean(links[0].sheet);
+      }, null, { timeout: 10000 });
       const state = await page.evaluate(() => ({
         title: document.title,
         navigationInstalled: Boolean(window.__ikuMusicBoxNavigation),
