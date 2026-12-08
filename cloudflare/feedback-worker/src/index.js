@@ -1,5 +1,9 @@
 const ALLOWED_CATEGORIES = new Set(["suggestion", "bug", "correction", "other"]);
+const FEEDBACK_STATUSES = new Set(["new", "reviewed", "in_progress", "resolved", "dismissed"]);
 const MAX_BODY_BYTES = 16_384;
+const ADMIN_SESSION_SECONDS = 8 * 60 * 60;
+const ADMIN_LOGIN_WINDOW_MINUTES = 15;
+const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
 
 function json(data, status, origin) {
   return new Response(JSON.stringify(data), {
@@ -8,8 +12,8 @@ function json(data, status, origin) {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
       "Access-Control-Allow-Origin": origin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
       "Vary": "Origin"
     }
   });
@@ -25,6 +29,194 @@ function cleanText(value, maxLength) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+function base64UrlEncode(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+}
+
+function base64UrlDecode(value) {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(normalized + "=".repeat((4 - normalized.length % 4) % 4));
+  return Uint8Array.from(binary, character => character.charCodeAt(0));
+}
+
+async function hmac(value, secret) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value)));
+}
+
+function safeEqual(left, right) {
+  const a = new TextEncoder().encode(left);
+  const b = new TextEncoder().encode(right);
+  if (a.length !== b.length) return false;
+  let difference = 0;
+  for (let index = 0; index < a.length; index += 1) difference |= a[index] ^ b[index];
+  return difference === 0;
+}
+
+async function createAdminToken(secret) {
+  const payload = base64UrlEncode(new TextEncoder().encode(JSON.stringify({
+    iat: Math.floor(Date.now() / 1000),
+    exp: Math.floor(Date.now() / 1000) + ADMIN_SESSION_SECONDS
+  })));
+  const signature = base64UrlEncode(await hmac(payload, secret));
+  return payload + "." + signature;
+}
+
+async function verifyAdminToken(token, secret) {
+  if (typeof token !== "string" || token.length > 1024) return false;
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+  const expected = base64UrlEncode(await hmac(parts[0], secret));
+  if (!safeEqual(parts[1], expected)) return false;
+  try {
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(parts[0])));
+    const now = Math.floor(Date.now() / 1000);
+    return Number.isInteger(payload.exp) && payload.exp > now && Number.isInteger(payload.iat) && payload.iat <= now + 60;
+  } catch {
+    return false;
+  }
+}
+
+function adminConfigured(env) {
+  return Boolean(env.ADMIN_PASSWORD && env.ADMIN_SESSION_SECRET && env.IP_HASH_SECRET && env.DB);
+}
+
+async function readJson(request, maxBytes = MAX_BODY_BYTES) {
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).length > maxBytes) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+async function authenticateAdmin(request, env) {
+  if (!adminConfigured(env)) return { error: "The admin service is not configured.", status: 503 };
+  const authorization = request.headers.get("Authorization") || "";
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
+  if (!match || !(await verifyAdminToken(match[1], env.ADMIN_SESSION_SECRET))) {
+    return { error: "Your admin session has expired. Please sign in again.", status: 401 };
+  }
+  return { ok: true };
+}
+
+async function handleAdmin(request, env, url, origin) {
+  if (!adminConfigured(env)) return json({ error: "The admin service is not configured." }, 503, origin);
+
+  if (url.pathname === "/api/admin/login" && request.method === "POST") {
+    const ipAddress = request.headers.get("CF-Connecting-IP") || "unknown";
+    const ipHash = await sha256(env.IP_HASH_SECRET + ":" + ipAddress);
+    const attempts = await env.DB.prepare(
+      "SELECT COUNT(*) AS total FROM admin_login_attempts WHERE ip_hash = ? AND attempted_at >= datetime('now', '-15 minutes')"
+    ).bind(ipHash).first();
+
+    if ((attempts?.total || 0) >= ADMIN_LOGIN_MAX_ATTEMPTS) {
+      return json({ error: "Too many sign-in attempts. Please wait 15 minutes before trying again." }, 429, origin);
+    }
+
+    const body = await readJson(request, 2048);
+    const password = cleanText(body?.password, 256);
+    if (!password || !safeEqual(password, env.ADMIN_PASSWORD)) {
+      await env.DB.prepare("INSERT INTO admin_login_attempts (ip_hash) VALUES (?)").bind(ipHash).run();
+      await env.DB.prepare("DELETE FROM admin_login_attempts WHERE attempted_at < datetime('now', '-1 day')").run();
+      return json({ error: "The password is incorrect." }, 401, origin);
+    }
+
+    await env.DB.prepare("DELETE FROM admin_login_attempts WHERE ip_hash = ?").bind(ipHash).run();
+    const token = await createAdminToken(env.ADMIN_SESSION_SECRET);
+    return json({ ok: true, token, expiresIn: ADMIN_SESSION_SECONDS }, 200, origin);
+  }
+
+  const auth = await authenticateAdmin(request, env);
+  if (!auth.ok) return json({ error: auth.error }, auth.status, origin);
+
+  if (url.pathname === "/api/admin/session" && request.method === "GET") {
+    return json({ ok: true }, 200, origin);
+  }
+
+  if (url.pathname === "/api/admin/feedback" && request.method === "GET") {
+    const status = cleanText(url.searchParams.get("status"), 20);
+    const category = cleanText(url.searchParams.get("category"), 20);
+    const search = cleanText(url.searchParams.get("q"), 100);
+    const page = Math.max(1, Math.min(10000, Number.parseInt(url.searchParams.get("page") || "1", 10) || 1));
+    const limit = 25;
+    const conditions = [];
+    const values = [];
+
+    if (status && status !== "all" && FEEDBACK_STATUSES.has(status)) {
+      conditions.push("status = ?");
+      values.push(status);
+    }
+    if (category && category !== "all" && ALLOWED_CATEGORIES.has(category)) {
+      conditions.push("category = ?");
+      values.push(category);
+    }
+    if (search) {
+      conditions.push("(subject LIKE ? OR message LIKE ? OR contact LIKE ?)");
+      const term = "%" + search.replace(/[\\%_]/g, "\\$&") + "%";
+      values.push(term, term, term);
+    }
+
+    const where = conditions.length ? " WHERE " + conditions.join(" AND ") : "";
+    const count = await env.DB.prepare("SELECT COUNT(*) AS total FROM feedback_submissions" + where)
+      .bind(...values).first();
+    const rows = await env.DB.prepare(
+      "SELECT id, category, subject, status, created_at FROM feedback_submissions" +
+      where + " ORDER BY created_at DESC LIMIT ? OFFSET ?"
+    ).bind(...values, limit, (page - 1) * limit).all();
+    const counts = await env.DB.prepare(
+      "SELECT status, COUNT(*) AS total FROM feedback_submissions GROUP BY status"
+    ).all();
+
+    return json({
+      items: rows.results || [],
+      total: count?.total || 0,
+      page,
+      pageSize: limit,
+      counts: Object.fromEntries((counts.results || []).map(row => [row.status, row.total]))
+    }, 200, origin);
+  }
+
+  const detailMatch = url.pathname.match(/^\\/api\\/admin\\/feedback\\/([0-9a-f-]{36})$/i);
+  if (detailMatch) {
+    const id = detailMatch[1];
+    if (request.method === "GET") {
+      const item = await env.DB.prepare(
+        "SELECT id, category, subject, message, contact, status, created_at FROM feedback_submissions WHERE id = ?"
+      ).bind(id).first();
+      return item ? json({ item }, 200, origin) : json({ error: "Feedback not found." }, 404, origin);
+    }
+
+    if (request.method === "PATCH") {
+      const body = await readJson(request, 2048);
+      const status = cleanText(body?.status, 20);
+      if (!FEEDBACK_STATUSES.has(status)) return json({ error: "Invalid feedback status." }, 400, origin);
+      const result = await env.DB.prepare("UPDATE feedback_submissions SET status = ? WHERE id = ?")
+        .bind(status, id).run();
+      if (!result.meta?.changes) return json({ error: "Feedback not found." }, 404, origin);
+      return json({ ok: true, status }, 200, origin);
+    }
+
+    if (request.method === "DELETE") {
+      const result = await env.DB.prepare("DELETE FROM feedback_submissions WHERE id = ?").bind(id).run();
+      if (!result.meta?.changes) return json({ error: "Feedback not found." }, 404, origin);
+      return json({ ok: true }, 200, origin);
+    }
+  }
+
+  return json({ error: "Not found." }, 404, origin);
+}
+
 export default {
   async fetch(request, env) {
     const allowedOrigin = env.ALLOWED_ORIGIN;
@@ -38,8 +230,8 @@ export default {
         status: 204,
         headers: {
           "Access-Control-Allow-Origin": allowedOrigin,
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type",
+          "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type, Authorization",
           "Access-Control-Max-Age": "86400",
           "Vary": "Origin"
         }
@@ -47,6 +239,10 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/admin/")) {
+      return handleAdmin(request, env, url, allowedOrigin);
+    }
+
     if (url.pathname !== "/api/feedback" || request.method !== "POST") {
       return json({ error: "Not found." }, 404, allowedOrigin);
     }
@@ -57,20 +253,8 @@ export default {
     const declaredLength = Number(request.headers.get("Content-Length") || 0);
     if (declaredLength > MAX_BODY_BYTES) return json({ error: "Request is too large." }, 413, allowedOrigin);
 
-    let body;
-    try {
-      const rawBody = await request.text();
-      if (new TextEncoder().encode(rawBody).length > MAX_BODY_BYTES) {
-        return json({ error: "Request is too large." }, 413, allowedOrigin);
-      }
-      body = JSON.parse(rawBody);
-    } catch {
-      return json({ error: "Invalid request." }, 400, allowedOrigin);
-    }
-
-    if (!body || typeof body !== "object" || Array.isArray(body)) {
-      return json({ error: "Invalid request." }, 400, allowedOrigin);
-    }
+    const body = await readJson(request);
+    if (!body) return json({ error: "Invalid request." }, 400, allowedOrigin);
 
     const category = cleanText(body.category, 20);
     const subject = cleanText(body.subject, 100);
@@ -87,13 +271,8 @@ export default {
     try {
       verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          secret: env.TURNSTILE_SECRET_KEY,
-          response: turnstileToken
-        })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: turnstileToken })
       });
     } catch (error) {
       console.error("Turnstile Siteverify request failed.", {
@@ -103,28 +282,20 @@ export default {
     }
 
     const verificationBody = await verification.text();
-    try {
-      verificationResult = JSON.parse(verificationBody);
-    } catch {
-      verificationResult = {};
-    }
+    try { verificationResult = JSON.parse(verificationBody); } catch { verificationResult = {}; }
 
     if (!verification.ok) {
       const errorCodes = Array.isArray(verificationResult?.["error-codes"])
-        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10)
-        : [];
+        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10) : [];
       console.error("Turnstile Siteverify returned a non-2xx response.", {
-        status: verification.status,
-        statusText: verification.statusText,
-        errorCodes
+        status: verification.status, statusText: verification.statusText, errorCodes
       });
       return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
     }
 
     if (!verificationResult.success || verificationResult.hostname !== new URL(allowedOrigin).hostname) {
       const errorCodes = Array.isArray(verificationResult["error-codes"])
-        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10)
-        : [];
+        ? verificationResult["error-codes"].filter(code => typeof code === "string").slice(0, 10) : [];
       console.warn("Turnstile verification was rejected.", {
         success: verificationResult.success === true,
         hostnameMatched: verificationResult.hostname === new URL(allowedOrigin).hostname,
