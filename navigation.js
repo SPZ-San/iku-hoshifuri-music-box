@@ -39,19 +39,12 @@
     });
   }
 
-  async function activateStyles(page) {
-    // Keep page stylesheets isolated while preserving their original DOM order.
-    // Both inline <style> blocks and external <link rel="stylesheet"> nodes
-    // are cached per page and reattached in their original sequence.
-    pages.forEach(cachedPage => {
-      (cachedPage.stylesheets || []).forEach(stylesheet => {
-        stylesheet.disabled = true;
-      });
-    });
-
+  async function prepareStyles(page) {
+    // Load the target page's styles while the current page is still visible.
+    // Prepared styles remain disabled until the page swap is ready.
     const pendingLoads = [];
     (page.stylesheets || []).forEach(stylesheet => {
-      stylesheet.disabled = false;
+      stylesheet.disabled = true;
 
       if (stylesheet.tagName === "LINK" && !stylesheet.sheet) {
         const loaded = new Promise((resolve, reject) => {
@@ -63,10 +56,25 @@
         pendingLoads.push(loaded);
       }
 
-      document.head.appendChild(stylesheet);
+      if (!stylesheet.isConnected) document.head.appendChild(stylesheet);
     });
 
     await Promise.all(pendingLoads);
+  }
+
+  function activateStyles(page) {
+    // Switch styles only after the target page's styles are ready.
+    pages.forEach(cachedPage => {
+      if (cachedPage === page) return;
+      (cachedPage.stylesheets || []).forEach(stylesheet => {
+        stylesheet.disabled = true;
+      });
+    });
+
+    (page.stylesheets || []).forEach(stylesheet => {
+      stylesheet.disabled = false;
+      if (!stylesheet.isConnected) document.head.appendChild(stylesheet);
+    });
   }
 
   function storeCurrentPage() {
@@ -88,7 +96,7 @@
       else document.body.appendChild(page.footer);
     }
     document.title = page.title || "Iku Hoshifuri Music Box";
-    await activateStyles(page);
+    activateStyles(page);
     setActiveNavigation(page.path);
     current = page;
     requestAnimationFrame(() => window.scrollTo(0, page.scrollY || 0));
@@ -133,11 +141,6 @@
       return true;
     }
 
-    if (options.history !== false) {
-      window.history.pushState({}, "", url.pathname + url.search + url.hash);
-    }
-
-    storeCurrentPage();
     let target = pages.get(targetPath);
     if (!target) {
       try {
@@ -169,21 +172,38 @@
         };
         pages.set(targetPath, target);
       } catch (error) {
+        // Keep the current page intact until the browser performs a full navigation.
         window.location.href = url.href;
         return false;
       }
+    }
+
+    try {
+      // Do not remove the current page or change the URL until the destination
+      // content and all of its external stylesheets are ready.
+      await prepareStyles(target);
+    } catch (error) {
+      window.location.href = url.href;
+      return false;
+    }
+
+    if (options.history !== false) {
+      window.history.pushState({}, "", url.pathname + url.search + url.hash);
     }
 
     if (targetPath === "archive.html" && target.parsedBody) {
       importPersistentPlayer(target.parsedBody);
     }
 
+    // The target is now ready: swap content and styles in one short commit phase.
+    storeCurrentPage();
     try {
       await insertPage(target);
     } catch (error) {
       window.location.href = url.href;
       return false;
     }
+
     if (!target.initialized && target.parsedBody) {
       runPageScripts(target.parsedBody);
       target.initialized = true;
