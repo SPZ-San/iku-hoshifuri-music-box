@@ -1764,13 +1764,21 @@ body.player-bar-hidden .music-player{
   background:linear-gradient(110deg,rgba(237,139,201,.42),rgba(152,97,207,.42));
   border-color:#ffc1e4;box-shadow:0 0 12px rgba(237,139,201,.2);
 }
+.bgm-mute{
+  display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+  padding:0;border:1px solid rgba(255,193,228,.48);border-radius:8px;
+  background:rgba(237,139,201,.1);color:#fff3fb;font-size:14px;cursor:pointer;
+}
+.bgm-mute[aria-pressed="true"]{background:rgba(120,72,150,.5);border-color:#ffc1e4;color:#ffc1e4}
 .bgm-volume{width:62px;min-width:48px;flex:0 1 62px;accent-color:#ffc1e4}
 @media(max-width:900px){
   .bgm-toggle{min-height:25px;padding:0 7px;font-size:9px}
+  .bgm-mute{width:26px;height:25px;font-size:12px}
   .bgm-volume{width:65px;flex-basis:65px}
 }
 @media(max-width:480px){
   .bgm-toggle{min-height:24px;padding:0 6px;font-size:8px}
+  .bgm-mute{width:23px;height:24px;font-size:11px}
   .bgm-volume{width:55px;min-width:42px;flex-basis:55px}
 }
 </style>
@@ -1891,6 +1899,7 @@ body.player-bar-hidden .music-player{
       <span aria-hidden="true">♫</span>
       <input id="volumeControl" type="range" min="0" max="100" value="70" aria-label="Main music volume">
       <button id="bgmToggle" class="bgm-toggle" type="button" aria-pressed="false" title="Turn background music on">♫ BGM Off</button>
+      <button id="bgmMute" class="bgm-mute" type="button" aria-pressed="false" title="Mute background music" aria-label="Mute background music">♪</button>
       <input id="bgmVolume" class="bgm-volume" type="range" min="0" max="30" value="15" aria-label="Background music volume" title="Background music volume">
       <audio id="backgroundMusic" preload="none"></audio>
       <button class="player-video-toggle" id="showMiniPlayer" type="button" aria-controls="miniPlayerShell" aria-expanded="false"><svg class="video-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="13" height="14" rx="3"></rect><path d="m16 10 5-3v10l-5-3z"></path><path d="m8.5 10 4 2-4 2z" class="video-toggle-play"></path></svg><span class="video-toggle-label">Show video</span></button>
@@ -1934,6 +1943,7 @@ body.player-bar-hidden .music-player{
     // Persistent background music: two locally hosted tracks, randomized without immediate repeats.
     const bgmAudio = document.getElementById("backgroundMusic");
     const bgmToggle = document.getElementById("bgmToggle");
+    const bgmMute = document.getElementById("bgmMute");
     const bgmVolume = document.getElementById("bgmVolume");
     const bgmTracks = [
       { title: "Starry Night Couple N", src: "assets/audio/starry-night-couple-n.mp3.mp3" },
@@ -1954,9 +1964,13 @@ body.player-bar-hidden .music-player{
 
     function updateBgmButton() {
       const active = bgmEnabled && !bgmAudio.paused;
-      bgmToggle.textContent = bgmMuted ? "♫ BGM Muted" : active ? "♫ BGM On" : "♫ BGM Off";
-      bgmToggle.setAttribute("aria-pressed", String(bgmEnabled && !bgmMuted));
-      bgmToggle.title = bgmMuted ? "Unmute background music" : active ? "Turn background music off" : "Turn background music on";
+      bgmToggle.textContent = active ? "♫ BGM On" : "♫ BGM Off";
+      bgmToggle.setAttribute("aria-pressed", String(bgmEnabled));
+      bgmToggle.title = active ? "Turn background music off" : "Turn background music on";
+      bgmMute.textContent = bgmMuted ? "♪̸" : "♪";
+      bgmMute.setAttribute("aria-pressed", String(bgmMuted));
+      bgmMute.title = bgmMuted ? "Unmute background music" : "Mute background music";
+      bgmMute.setAttribute("aria-label", bgmMute.title);
     }
     function chooseBgmTrack() {
       let next = Math.floor(Math.random() * bgmTracks.length);
@@ -1978,27 +1992,25 @@ body.player-bar-hidden .music-player{
       updateBgmButton();
     }
     bgmToggle.addEventListener("click", async () => {
-      if (bgmEnabled && !bgmAudio.paused) {
-        bgmEnabled = false;
-        pauseBgm();
-        return;
+      bgmEnabled = !bgmEnabled;
+      if (!bgmEnabled) pauseBgm();
+      else {
+        if (bgmAudio.ended || !bgmAudio.src) chooseBgmTrack();
+        await resumeBgm();
       }
-      bgmEnabled = true;
-      if (bgmAudio.ended || !bgmAudio.src) chooseBgmTrack();
-      await resumeBgm();
+      updateBgmButton();
     });
-    bgmVolume.addEventListener("input", () => {
-      bgmAudio.volume = Number(bgmVolume.value) / 100;
-      try { localStorage.setItem("ikuMusicBox.bgmVolume", bgmVolume.value); } catch (error) {}
-    });
-    bgmToggle.addEventListener("contextmenu", event => {
-      event.preventDefault();
+    bgmMute.addEventListener("click", () => {
       bgmMuted = !bgmMuted;
       bgmAudio.muted = bgmMuted;
       try { localStorage.setItem("ikuMusicBox.bgmMuted", String(bgmMuted)); } catch (error) {}
       if (bgmMuted) pauseBgm();
       else if (bgmEnabled) resumeBgm();
       updateBgmButton();
+    });
+    bgmVolume.addEventListener("input", () => {
+      bgmAudio.volume = Number(bgmVolume.value) / 100;
+      try { localStorage.setItem("ikuMusicBox.bgmVolume", bgmVolume.value); } catch (error) {}
     });
     bgmAudio.addEventListener("ended", () => {
       if (bgmEnabled) { chooseBgmTrack(); resumeBgm(); }
@@ -2385,6 +2397,7 @@ body.player-bar-hidden .music-player{
                 document.getElementById("togglePlayback").textContent = "▶";
                 setTurntablePlaying(false);
                 updatePlayerStatus("Queue finished");
+                if (bgmEnabled) resumeBgm();
               }
               return;
             }
