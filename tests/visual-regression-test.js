@@ -59,6 +59,19 @@ async function snapshot(page, url, viewport, screenshotName) {
   await page.setViewportSize({ width: viewport.width, height: viewport.height });
   await page.goto(url, { waitUntil: "domcontentloaded" });
   await page.locator("body main").waitFor({ state: "attached" });
+  // External stylesheets are not guaranteed to finish before DOMContentLoaded.
+  // Wait until every local stylesheet has parsed before sampling computed styles.
+  await page.waitForFunction(() => {
+    const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+    return links.every(link => {
+      if (!link.sheet) return false;
+      try {
+        return link.sheet.cssRules.length > 0;
+      } catch {
+        return true;
+      }
+    });
+  }, null, { timeout: 10000 });
   await page.evaluate(async () => {
     await Promise.race([
       document.fonts.ready,
@@ -126,12 +139,6 @@ async function snapshot(page, url, viewport, screenshotName) {
           }
           for (const property of properties) {
             if (isNavigationContainer && property === "width") continue;
-            // The extracted About stylesheet produces a browser-dependent computed
-            // auto-margin value on the mobile main container (0px vs its equivalent
-            // centered percentage margin). Its width and all other layout properties
-            // remain compared, so keep the regression check focused on actual geometry.
-            if (viewport.name === "mobile" && selector === "main" &&
-                (property === "marginLeft" || property === "marginRight")) continue;
             const before = baseline[selector].values[property];
             const after = candidate[selector].values[property];
             if (before !== after) {
