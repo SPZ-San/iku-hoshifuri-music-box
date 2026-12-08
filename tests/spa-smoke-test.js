@@ -61,7 +61,7 @@ const { chromium } = require("playwright");
     if (cachedAboutProbe !== "loaded") throw new Error("Cached About external stylesheet was not reactivated");
     await checkPage("Archive", "Music Archive");
     if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
-    console.log("SPA smoke test passed: desktop navigation, cached pages, history, Archive player, BGM control persistence, shared animation script, and mobile navigation.");
+    console.log("SPA smoke test passed: desktop/mobile navigation, history, cached pages, external stylesheet load/isolation/reactivation, Archive player, BGM controls, and shared animation script.");
   } finally {
     await browser.close();
   }
