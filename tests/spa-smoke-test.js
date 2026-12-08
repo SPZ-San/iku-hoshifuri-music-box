@@ -64,7 +64,7 @@ const { chromium } = require("playwright");
       throw new Error("Current page disappeared before the destination page was ready");
     }
     await page.waitForFunction(() => document.title.includes("About"));
-    await checkPage("Schedule", "Schedule");
+    await checkPage("About", "About");
     const aboutProbe = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--iku-spa-style-probe").trim());
     if (aboutProbe !== "loaded") throw new Error("External page stylesheet did not load on About");
     await checkPage("Schedule", "Schedule");
