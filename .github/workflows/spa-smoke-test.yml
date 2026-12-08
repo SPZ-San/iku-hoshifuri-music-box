@@ -12,6 +12,7 @@ on:
       - 'navigation.js'
       - 'assets/js/animations.js'
       - 'tests/spa-smoke-test.js'
+      - 'tests/fixtures/spa-style-probe.css'
       - '.github/workflows/spa-smoke-test.yml'
   workflow_dispatch:
 
