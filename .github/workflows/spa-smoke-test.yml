@@ -6,6 +6,7 @@ on:
       - refactor/code-cleanup
       - fix/navigation-transition
       - feature/navigation-loading-indicator
+      - fix/centered-shooting-star
     paths:
       - 'index.html'
       - 'about.html'
