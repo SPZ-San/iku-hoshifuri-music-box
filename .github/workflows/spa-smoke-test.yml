@@ -13,6 +13,7 @@ on:
       - 'assets/js/animations.js'
       - 'assets/css/global.css'
       - 'tests/spa-smoke-test.js'
+      - 'tests/visual-regression-test.js'
       - 'tests/fixtures/spa-style-probe.css'
       - '.github/workflows/spa-smoke-test.yml'
   workflow_dispatch:
@@ -27,6 +28,11 @@ jobs:
     steps:
       - name: Check out refactor branch
         uses: actions/checkout@v5
+      - name: Check out preserved pre-refactor backup
+        uses: actions/checkout@v5
+        with:
+          ref: backup/pre-refactor-2026-12-08
+          path: baseline-backup
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -47,5 +53,22 @@ jobs:
           done
           cat /tmp/iku-http.log
           exit 1
+      - name: Start preserved-backup static server
+        run: |
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory baseline-backup > /tmp/iku-baseline-http.log 2>&1 &
+          echo $! > /tmp/iku-baseline-http.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/iku-baseline-http.log
+          exit 1
       - name: Run SPA browser smoke test
         run: node tests/spa-smoke-test.js
+      - name: Run computed CSS regression test
+        env:
+          BASELINE_URL: http://127.0.0.1:4174
+          CANDIDATE_URL: http://127.0.0.1:4173
+        run: node tests/visual-regression-test.js
