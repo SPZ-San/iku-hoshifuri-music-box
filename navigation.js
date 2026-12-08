@@ -224,7 +224,7 @@
       Object.assign(gesturePrompt.style, {
         position: "fixed",
         right: "16px",
-        bottom: "calc(88px + env(safe-area-inset-bottom, 0px))",
+        bottom: "calc(148px + env(safe-area-inset-bottom, 0px))",
         zIndex: "9999",
         padding: "11px 16px",
         border: "1px solid rgba(255,255,255,.28)",
