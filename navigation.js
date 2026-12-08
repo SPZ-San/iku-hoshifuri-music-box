@@ -242,6 +242,7 @@
         .iku-bgm-volume-panel label{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px;color:#eadcf5;font-size:11px}
         .iku-bgm-volume-panel input{width:100%;accent-color:#ed8bc9;cursor:pointer}
         @media(max-width:700px){
+          header nav{flex-wrap:wrap;justify-content:center;row-gap:7px}
           .iku-bgm-controls{gap:5px;margin-left:0}
           .iku-bgm-toggle,.iku-bgm-volume-trigger{min-height:32px;padding:6px 9px;font-size:10px}
           .iku-bgm-volume-panel{right:0}
