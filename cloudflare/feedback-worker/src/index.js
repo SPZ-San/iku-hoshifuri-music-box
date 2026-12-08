@@ -83,7 +83,7 @@ export default {
     }
 
     let verification;
-    let verificationResult;
+    let verificationResult = {};
     try {
       verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
         method: "POST",
@@ -95,12 +95,18 @@ export default {
           response: turnstileToken
         })
       });
-      verificationResult = await verification.json();
     } catch (error) {
       console.error("Turnstile Siteverify request failed.", {
-        message: error instanceof Error ? error.message : "Unknown fetch or response error."
+        message: error instanceof Error ? error.message : "Unknown fetch error."
       });
       return json({ error: "Spam protection could not be verified." }, 502, allowedOrigin);
+    }
+
+    const verificationBody = await verification.text();
+    try {
+      verificationResult = JSON.parse(verificationBody);
+    } catch {
+      verificationResult = {};
     }
 
     if (!verification.ok) {
