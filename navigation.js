@@ -90,7 +90,7 @@
     const scripts = Array.from(parsedBody.querySelectorAll("script"));
     scripts.forEach(source => {
       const src = source.getAttribute("src") || "";
-      if (src.endsWith("navigation.js")) return;
+      if (src.split("?")[0].endsWith("navigation.js")) return;
       const code = source.textContent || "";
       // The constellation animation is already running in the persistent page shell.
       if (!src && code.includes("constellation-layer") && code.includes("const designs=")) return;
@@ -224,7 +224,7 @@
       Object.assign(gesturePrompt.style, {
         position: "fixed",
         right: "16px",
-        bottom: "calc(148px + env(safe-area-inset-bottom, 0px))",
+        bottom: "calc(220px + env(safe-area-inset-bottom, 0px))",
         zIndex: "9999",
         padding: "11px 16px",
         border: "1px solid rgba(255,255,255,.28)",
