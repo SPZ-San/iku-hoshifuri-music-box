@@ -40,18 +40,54 @@ async function inspectScheduleWorkflow(env) {
   const workflow = await workflowResponse.json();
   const payload = await runsResponse.json();
   const runs = payload.workflow_runs || [];
-  const activeRuns = runs.filter((run) => ACTIVE_STATUSES.has(run.status));
+  const now = Date.now();
+  const activeRuns = [];
+  const orphanedRuns = [];
 
-  return {
-    workflow: { id: workflow.id, name: workflow.name, state: workflow.state },
-    activeRuns: activeRuns.map((run) => ({
+  for (const run of runs.filter((item) => ACTIVE_STATUSES.has(item.status))) {
+    const ageMs = Math.max(0, now - Date.parse(run.created_at));
+
+    // GitHub can leave an orphaned run marked "queued" even though it was
+    // never handed to the job scheduler. Such runs have no jobs and their
+    // updated_at timestamp never advances beyond created_at. They cannot be
+    // cancelled through the API (HTTP 409), and must not block fresh scans.
+    if (run.status === "queued" && ageMs > STALE_QUEUED_MS &&
+        Date.parse(run.updated_at) <= Date.parse(run.created_at)) {
+      const jobsResponse = await githubRequest(
+        `${API}/actions/runs/${run.id}/jobs?per_page=100`,
+        env.GITHUB_TOKEN
+      );
+      const jobsPayload = await jobsResponse.json();
+      if ((jobsPayload.total_count ?? (jobsPayload.jobs || []).length) === 0) {
+        orphanedRuns.push({
+          id: run.id,
+          event: run.event,
+          status: run.status,
+          createdAt: run.created_at,
+          updatedAt: run.updated_at,
+          ageMs,
+          jobs: 0,
+          url: run.html_url
+        });
+        continue;
+      }
+    }
+
+    activeRuns.push({
       id: run.id,
       event: run.event,
       status: run.status,
       createdAt: run.created_at,
-      ageMs: Math.max(0, Date.now() - Date.parse(run.created_at)),
+      updatedAt: run.updated_at,
+      ageMs,
       url: run.html_url
-    })),
+    });
+  }
+
+  return {
+    workflow: { id: workflow.id, name: workflow.name, state: workflow.state },
+    activeRuns,
+    orphanedRuns,
     latestRuns: runs.slice(0, 5).map((run) => ({
       id: run.id,
       event: run.event,
@@ -78,7 +114,12 @@ async function triggerSchedule(env) {
     (run.status === "in_progress" && run.ageMs > STALE_RUNNING_MS)
   );
 
+  if (status.orphanedRuns.length) {
+    console.warn("Ignoring orphaned GitHub Actions runs (queued with zero jobs):", JSON.stringify(status.orphanedRuns));
+  }
+
   if (staleRuns.length) {
+    let cancellationRequested = false;
     for (const run of staleRuns) {
       console.warn("Cancelling stale schedule workflow run:", JSON.stringify(run));
       await githubRequest(
@@ -86,10 +127,13 @@ async function triggerSchedule(env) {
         env.GITHUB_TOKEN,
         { method: "POST" }
       );
+      cancellationRequested = true;
     }
-    // Let GitHub finish cancellation; the next one-minute Cron tick can dispatch.
-    console.log("Stale run cancellation requested. Dispatch will be retried on the next Cron tick.");
-    return;
+    // Give GitHub time to finish normal cancellation before dispatching again.
+    if (cancellationRequested) {
+      console.log("Stale run cancellation requested. Dispatch will be retried on the next Cron tick.");
+      return;
+    }
   }
 
   if (status.activeRuns.length) {
@@ -136,7 +180,7 @@ export default {
           ok: true,
           checkedAt: new Date().toISOString(),
           cron: "Expected every minute (* * * * *)",
-          staleRunPolicy: { queuedCancellationAfterMinutes: 5, runningCancellationAfterMinutes: 20 },
+          staleRunPolicy: { queuedCancellationAfterMinutes: 5, runningCancellationAfterMinutes: 20, orphanedQueuedRuns: "ignored when older than 5 minutes, updated_at equals created_at, and zero jobs exist" },
           ...status
         }, {
           headers: { "Cache-Control": "no-store" }
