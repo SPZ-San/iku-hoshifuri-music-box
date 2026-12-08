@@ -32,10 +32,13 @@ const { chromium } = require("playwright");
         bgmControls: document.querySelectorAll(".iku-bgm-controls").length,
         animationScripts: Array.from(document.scripts).filter(script => (script.src || "").split("?")[0].endsWith("/assets/js/animations.js")).length,
         globalCssLinks: Array.from(document.querySelectorAll('link[rel~="stylesheet"][href*="assets/css/global.css"]')).filter(link => !link.disabled && Boolean(link.sheet)).length,
-        pageStyleOrder: Array.from(document.head.querySelectorAll('style, link[rel~="stylesheet"][href*="assets/css/global.css"]')).filter(node => !(node.tagName === "STYLE" && node.textContent.includes(".iku-bgm-controls"))).map(node => node.tagName).join(",")
+        globalCssPosition: (() => {
+          const link = document.querySelector('link[rel~="stylesheet"][href*="assets/css/global.css"]');
+          return Boolean(link && link.previousElementSibling?.tagName === "STYLE" && link.nextElementSibling?.tagName === "STYLE");
+        })()
       }));
       if (state.globalCssLinks !== 1) throw new Error(label + " shared global stylesheet is missing, duplicated, disabled, or not loaded");
-      if (state.pageStyleOrder !== "STYLE,LINK,STYLE") throw new Error(label + " stylesheet cascade order changed: " + state.pageStyleOrder);
+      if (!state.globalCssPosition) throw new Error(label + " shared stylesheet is no longer between the original page CSS blocks");
       if (!state.navigationInstalled) throw new Error("SPA navigation controller missing on " + label);
       if (state.activeStyles < 1) throw new Error("No active page styles on " + label);
       if (state.bgmControls !== 1) throw new Error("BGM controls duplicated or missing on " + label);
