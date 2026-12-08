@@ -90,10 +90,9 @@
     const scripts = Array.from(parsedBody.querySelectorAll("script"));
     scripts.forEach(source => {
       const src = source.getAttribute("src") || "";
-      if (src.split("?")[0].endsWith("navigation.js")) return;
+      const scriptPath = src.split("?")[0];
+      if (scriptPath.endsWith("navigation.js") || scriptPath.endsWith("assets/js/animations.js")) return;
       const code = source.textContent || "";
-      // The constellation animation is already running in the persistent page shell.
-      if (!src && code.includes("constellation-layer") && code.includes("const designs=")) return;
 
       const script = document.createElement("script");
       Array.from(source.attributes).forEach(attribute => {
