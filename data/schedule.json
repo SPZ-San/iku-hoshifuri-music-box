@@ -113,11 +113,26 @@
     "title": "【Cover】好きですが好きですか？【Mako Sameshima and @rakunpoko 】",
     "startAt": "2026-12-11T23:00:00Z",
     "url": "https://www.youtube.com/watch?v=AwsDGI6oNVQ",
-    "thumbnail": "https://i.ytimg.com/vi/AwsDGI6oNVQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDmNre07LLJILtJCFawB1Oqd6j7RA",
+    "thumbnail": "https://i.ytimg.com/vi/AwsDGI6oNVQ/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLDv4-Hrs_TfS6vYWSRe_yLEgTmFag",
     "description": "",
     "eventType": "premiere",
     "eventStatus": "upcoming",
     "isLiveRoom": false
+  },
+  {
+    "talentId": "rita-kamishiro",
+    "talentName": "Rita Kamishiro",
+    "groupId": "equilibria",
+    "groupName": "EQUILIBRIA",
+    "talentStatus": "independent",
+    "title": "Walking Right Into ENEMY TERRITORY?! | FIRST PLAY: Fire Emblem Fortune's Weave",
+    "startAt": "2026-12-12T00:00:00Z",
+    "url": "https://www.youtube.com/watch?v=H1TupRw9xzs",
+    "thumbnail": "https://i.ytimg.com/vi/H1TupRw9xzs/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAQYbI95PsngqvMcz_-lHsReWF8Ig",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
   },
   {
     "talentId": "non-anon",
