@@ -1,4 +1,4 @@
-// Compare rendered CSS between the preserved pre-refactor backup and the refactor branch.
+// Compare rendered CSS between the pull request base and the candidate branch.
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -166,7 +166,7 @@ async function snapshot(page, url, viewport, screenshotName) {
       if (differences.length > 80) console.error("... and " + (differences.length - 80) + " more differences");
       throw new Error(differences.length + " computed-style difference(s) detected.");
     }
-    console.log("Visual CSS regression check passed: 4 pages × desktop/mobile viewports; sampled computed styles match the preserved backup.");
+    console.log("Visual CSS regression check passed: 4 public pages × desktop/mobile viewports; sampled computed styles match the pull request base.");
     console.log("Baseline and refactor screenshots saved to artifacts/visual-regression/.");
   } finally {
     await browser.close();
