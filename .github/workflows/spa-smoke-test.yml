@@ -95,6 +95,8 @@ jobs:
         run: node tests/spa-smoke-test.js
       - name: Run feedback page browser smoke test
         run: node tests/feedback-page-smoke-test.js
+      - name: Run Admin Dashboard browser smoke test
+        run: node tests/admin-dashboard-smoke-test.js
       - name: Run computed CSS regression test
         env:
           BASELINE_URL: http://127.0.0.1:4174
