@@ -35,7 +35,7 @@ const { chromium } = require("playwright");
     if (await page.locator("#audioCount").innerText() !== "0 files stored") {
       throw new Error("Audio archive empty state did not render");
     }
-    if (!(await page.locator("#audioFile").getAttribute("required"))) {
+    if (!(await page.locator("#audioFile").evaluate(element => element.hasAttribute("required")))) {
       throw new Error("Audio file selection must be required");
     }
     console.log("Admin dashboard smoke test passed: private page, login flow, Audio Archive navigation, upload controls, and empty state.");
