@@ -3,6 +3,9 @@ const FEEDBACK_STATUSES = new Set(["new", "reviewed", "in_progress", "resolved",
 const MAX_BODY_BYTES = 16_384;
 const ADMIN_SESSION_SECONDS = 8 * 60 * 60;
 const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
+const MAX_AUDIO_BYTES = 100 * 1024 * 1024;
+const AUDIO_COLLECTIONS = new Set(["Songs", "Performances", "Miscellaneous", "Other"]);
+const AUDIO_EXTENSIONS = new Set(["mp3", "m4a", "aac", "wav", "ogg", "flac"]);
 
 function json(data, status, origin) {
   return new Response(JSON.stringify(data), {
@@ -109,6 +112,75 @@ async function authenticateAdmin(request, env) {
   return { ok: true };
 }
 
+
+async function handleAudioAdmin(request, env, url, origin) {
+  if (!env.AUDIO_BUCKET) return json({ error: "Audio storage is not configured. Add the AUDIO_BUCKET R2 binding." }, 503, origin);
+  const prefix = "/api/admin/audio";
+  if (url.pathname === prefix && request.method === "GET") {
+    const rows = await env.DB.prepare("SELECT id, filename, title, artist, collection, content_type, size_bytes, is_published, created_at, updated_at FROM audio_archive ORDER BY created_at DESC").all();
+    return json({ items: (rows.results || []).map(item => ({ ...item, is_published: item.is_published === 1 })), total: rows.results?.length || 0 }, 200, origin);
+  }
+  if (url.pathname === prefix && request.method === "POST") {
+    const title = cleanText(url.searchParams.get("title"), 120);
+    const artist = cleanText(url.searchParams.get("artist"), 100);
+    const collection = cleanText(url.searchParams.get("collection"), 30);
+    const filename = cleanText(url.searchParams.get("filename"), 180);
+    const extension = filename.includes(".") ? filename.split(".").pop().toLowerCase() : "";
+    const contentType = cleanText(request.headers.get("Content-Type") || "application/octet-stream", 100).toLowerCase();
+    const size = Number(request.headers.get("Content-Length") || 0);
+    if (!title || !filename || !AUDIO_COLLECTIONS.has(collection) || !AUDIO_EXTENSIONS.has(extension)) return json({ error: "Please provide a title, supported audio filename, and valid collection." }, 400, origin);
+    if (!Number.isSafeInteger(size) || size < 1 || size > MAX_AUDIO_BYTES) return json({ error: "Audio file must be between 1 byte and 100 MB." }, 413, origin);
+    if (!request.body) return json({ error: "Audio file is empty." }, 400, origin);
+    const id = crypto.randomUUID();
+    const objectKey = "audio/" + id + "." + extension;
+    try {
+      await env.AUDIO_BUCKET.put(objectKey, request.body, {
+        httpMetadata: { contentType, contentDisposition: "inline; filename*=UTF-8''" + encodeURIComponent(filename) },
+        customMetadata: { title, artist, collection, originalFilename: filename }
+      });
+      await env.DB.prepare("INSERT INTO audio_archive (id, object_key, filename, title, artist, collection, content_type, size_bytes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(id, objectKey, filename, title, artist || null, collection, contentType, size).run();
+      return json({ ok: true, id }, 201, origin);
+    } catch (error) {
+      await env.AUDIO_BUCKET.delete(objectKey).catch(() => {});
+      console.error("Audio archive upload failed.", { message: error instanceof Error ? error.message : "Unknown error." });
+      return json({ error: "The audio file could not be stored. Please try again." }, 500, origin);
+    }
+  }
+  const match = url.pathname.match(/^\/api\/admin\/audio\/([0-9a-f-]{36})(?:\/(file))?$/i);
+  if (!match) return json({ error: "Not found." }, 404, origin);
+  const id = match[1];
+  const item = await env.DB.prepare("SELECT * FROM audio_archive WHERE id = ?").bind(id).first();
+  if (!item) return json({ error: "Audio file not found." }, 404, origin);
+  if (match[2] === "file" && request.method === "GET") {
+    const object = await env.AUDIO_BUCKET.get(item.object_key);
+    if (!object) return json({ error: "Stored audio file is missing." }, 404, origin);
+    return new Response(object.body, { status: 200, headers: {
+      "Content-Type": item.content_type, "Content-Length": String(object.size),
+      "Content-Disposition": "inline; filename*=UTF-8''" + encodeURIComponent(item.filename),
+      "Cache-Control": "private, no-store", "Access-Control-Allow-Origin": origin, "Vary": "Origin"
+    }});
+  }
+  if (request.method === "PATCH") {
+    const body = await readJson(request, 4096);
+    if (!body) return json({ error: "Invalid update request." }, 400, origin);
+    const title = body.title === undefined ? item.title : cleanText(body.title, 120);
+    const artist = body.artist === undefined ? (item.artist || "") : cleanText(body.artist, 100);
+    const collection = body.collection === undefined ? item.collection : cleanText(body.collection, 30);
+    const isPublished = body.is_published === undefined ? item.is_published : (body.is_published === true ? 1 : body.is_published === false ? 0 : -1);
+    if (!title || !AUDIO_COLLECTIONS.has(collection) || ![0, 1].includes(isPublished)) return json({ error: "Invalid audio metadata." }, 400, origin);
+    await env.DB.prepare("UPDATE audio_archive SET title = ?, artist = ?, collection = ?, is_published = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
+      .bind(title, artist || null, collection, isPublished, id).run();
+    return json({ ok: true }, 200, origin);
+  }
+  if (request.method === "DELETE") {
+    await env.AUDIO_BUCKET.delete(item.object_key);
+    await env.DB.prepare("DELETE FROM audio_archive WHERE id = ?").bind(id).run();
+    return json({ ok: true }, 200, origin);
+  }
+  return json({ error: "Method not allowed." }, 405, origin);
+}
+
 async function handleAdmin(request, env, url, origin) {
   if (!adminConfigured(env)) return json({ error: "The admin service is not configured." }, 503, origin);
 
@@ -138,6 +210,8 @@ async function handleAdmin(request, env, url, origin) {
 
   const auth = await authenticateAdmin(request, env);
   if (!auth.ok) return json({ error: auth.error }, auth.status, origin);
+
+  if (url.pathname.startsWith("/api/admin/audio")) return handleAudioAdmin(request, env, url, origin);
 
   if (url.pathname === "/api/admin/session" && request.method === "GET") {
     return json({ ok: true }, 200, origin);

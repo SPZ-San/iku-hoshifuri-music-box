@@ -8,8 +8,8 @@
   let page = 1;
   let total = 0;
   let selectedId = "";
+  let audioObjectUrl = null;
   const viewDetails = {
-    audio: ["Audio Archive", "Upload, organize, preview, publish, and remove audio files. This module will be connected to Cloudflare R2 in a later phase."],
     video: ["Video Archive", "Manage video archive entries and their source links. This module will be added in a later phase."],
     library: ["Content Library", "Manage Songs, Performances, and Miscellaneous collections from one workspace. This module will be added in a later phase."],
     schedule: ["Schedule", "Review and manage schedule entries. Automated schedule refresh will remain separate from manual content management."]
@@ -18,6 +18,7 @@
   function showView(view) {
     $("overviewView").hidden = view !== "overview";
     $("feedbackView").hidden = view !== "feedback";
+    $("audioView").hidden = view !== "audio";
     $("comingSoonView").hidden = !viewDetails[view];
     if (viewDetails[view]) {
       $("comingSoonTitle").textContent = viewDetails[view][0];
@@ -32,6 +33,7 @@
       }
     });
     if (view === "feedback") loadFeedback();
+    if (view === "audio") loadAudio();
     if (view === "feedback") $("detailPanel").hidden = true;
   }
 
@@ -229,6 +231,133 @@
       button.disabled = false;
     }
   });
+
+
+  function formatBytes(bytes) {
+    const value = Number(bytes);
+    if (!Number.isFinite(value) || value < 0) return "Unknown size";
+    return value < 1048576 ? (value / 1024).toFixed(0) + " KB" : (value / 1048576).toFixed(1) + " MB";
+  }
+
+  async function loadAudio() {
+    setMessage($("audioListStatus"), "Loading audio archive…");
+    try {
+      const data = await api("/api/admin/audio", { method: "GET" });
+      renderAudioRows(data.items || []);
+      $("audioCount").textContent = (data.total || 0) + " file" + (data.total === 1 ? "" : "s") + " stored";
+      setMessage($("audioListStatus"), "");
+    } catch (error) {
+      setMessage($("audioListStatus"), error.message, "error");
+      $("audioList").replaceChildren();
+    }
+  }
+
+  function renderAudioRows(items) {
+    const list = $("audioList");
+    list.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No audio files have been uploaded yet.";
+      list.append(empty);
+      return;
+    }
+    for (const item of items) {
+      const row = document.createElement("article");
+      row.className = "audio-row";
+      const info = document.createElement("div");
+      info.className = "audio-row-info";
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      const meta = document.createElement("p");
+      meta.textContent = [item.artist || "Unknown artist", item.collection, formatBytes(item.size_bytes), formatDate(item.created_at)].join(" · ");
+      const state = document.createElement("span");
+      state.className = "status-pill";
+      state.textContent = item.is_published ? "Prepared for publication" : "Draft";
+      info.append(title, meta, state);
+      const actions = document.createElement("div");
+      actions.className = "audio-row-actions";
+      const preview = document.createElement("button");
+      preview.type = "button"; preview.className = "button-secondary"; preview.textContent = "Preview";
+      preview.addEventListener("click", () => previewAudio(item.id, row, preview));
+      const publish = document.createElement("button");
+      publish.type = "button"; publish.className = "button-secondary"; publish.textContent = item.is_published ? "Unmark" : "Mark ready";
+      publish.addEventListener("click", () => updateAudio(item.id, { is_published: !item.is_published }));
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.className = "button-danger"; remove.textContent = "Delete";
+      remove.addEventListener("click", () => deleteAudio(item.id, item.title));
+      actions.append(preview, publish, remove);
+      row.append(info, actions); list.append(row);
+    }
+  }
+
+  async function previewAudio(id, row, button) {
+    button.disabled = true; button.textContent = "Loading…";
+    try {
+      const response = await fetch(API + "/api/admin/audio/" + encodeURIComponent(id) + "/file", {
+        headers: { Authorization: "Bearer " + token }, cache: "no-store"
+      });
+      if (response.status === 401) { signOut(); throw new Error("Your session has expired. Please sign in again."); }
+      if (!response.ok) { const data = await response.json().catch(() => ({})); throw new Error(data.error || "Audio preview could not be loaded."); }
+      const blob = await response.blob();
+      if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+      audioObjectUrl = URL.createObjectURL(blob);
+      document.querySelectorAll(".audio-preview").forEach(player => player.remove());
+      const player = document.createElement("audio");
+      player.className = "audio-preview"; player.controls = true; player.preload = "metadata"; player.src = audioObjectUrl;
+      row.append(player); await player.play().catch(() => {}); button.textContent = "Preview";
+    } catch (error) { setMessage($("audioListStatus"), error.message, "error"); }
+    finally { button.disabled = false; }
+  }
+
+  async function updateAudio(id, changes) {
+    try {
+      await api("/api/admin/audio/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify(changes) });
+      await loadAudio();
+    } catch (error) { setMessage($("audioListStatus"), error.message, "error"); }
+  }
+
+  async function deleteAudio(id, title) {
+    if (!window.confirm("Delete “" + title + "” permanently? This also removes the stored file.")) return;
+    try {
+      await api("/api/admin/audio/" + encodeURIComponent(id), { method: "DELETE" });
+      if (audioObjectUrl) { URL.revokeObjectURL(audioObjectUrl); audioObjectUrl = null; }
+      await loadAudio();
+    } catch (error) { setMessage($("audioListStatus"), error.message, "error"); }
+  }
+
+  $("audioUploadForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const file = $("audioFile").files[0];
+    if (!file) return;
+    if (!/\.(mp3|m4a|aac|wav|ogg|flac)$/i.test(file.name)) {
+      setMessage($("audioUploadStatus"), "Unsupported file type.", "error"); return;
+    }
+    if (file.size < 1 || file.size > 100 * 1024 * 1024) {
+      setMessage($("audioUploadStatus"), "File must be smaller than 100 MB.", "error"); return;
+    }
+    const button = $("audioUploadButton"); button.disabled = true;
+    setMessage($("audioUploadStatus"), "Uploading file to Cloudflare R2…");
+    try {
+      const params = new URLSearchParams({
+        title: $("audioTitle").value.trim(), artist: $("audioArtist").value.trim(),
+        collection: $("audioCollection").value, filename: file.name
+      });
+      const response = await fetch(API + "/api/admin/audio?" + params.toString(), {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": file.type || "application/octet-stream" },
+        body: file, cache: "no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) { signOut(); throw new Error("Your session has expired. Please sign in again."); }
+      if (!response.ok) throw new Error(data.error || "Upload failed.");
+      $("audioUploadForm").reset();
+      setMessage($("audioUploadStatus"), "Upload completed successfully.", "success");
+      await loadAudio();
+    } catch (error) { setMessage($("audioUploadStatus"), error.message, "error"); }
+    finally { button.disabled = false; }
+  });
+  $("audioRefreshButton").addEventListener("click", loadAudio);
 
   if (token) {
     api("/api/admin/session", { method: "GET" }).then(() => {

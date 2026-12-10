@@ -5,8 +5,9 @@ This Worker receives public feedback and stores it in Cloudflare D1. It is inten
 ## Required Cloudflare resources
 
 1. A D1 database named `iku-music-box-feedback`.
-2. A Turnstile widget allowing the hostname `spz-san.github.io`.
-3. A Worker deployment using the configuration in `wrangler.toml.example`.
+2. An R2 bucket named `iku-music-box-audio` for admin-managed audio files.
+3. A Turnstile widget allowing the hostname `spz-san.github.io`.
+4. A Worker deployment using the configuration in `wrangler.toml.example`.
 
 ## Setup
 
@@ -18,7 +19,9 @@ npx wrangler d1 create iku-music-box-feedback
 
 Copy the returned database ID into a local `wrangler.toml` copied from `wrangler.toml.example`. Do not commit credentials or local secrets.
 
-Initialize the database:
+Create the R2 bucket in Cloudflare Dashboard → R2 → Create bucket, using the name `iku-music-box-audio`. The example Wrangler config includes the `AUDIO_BUCKET` binding.
+
+Initialize the database (the schema adds the audio metadata table without deleting existing rows):
 
 ```sh
 npx wrangler d1 execute iku-music-box-feedback --remote --file=./schema.sql
@@ -49,6 +52,13 @@ Update `assets/js/feedback-config.js` in the website repository:
 - `turnstileSiteKey`: the public Turnstile site key (not the secret key).
 
 The public page remains disabled until both values are configured. Never place `TURNSTILE_SECRET_KEY`, Cloudflare API tokens, or database credentials in frontend files.
+
+## Audio archive
+
+- Audio files are stored in the private R2 bucket; do not enable public access.
+- Accepted formats: MP3, M4A, AAC, WAV, OGG, and FLAC, up to 100 MB per file.
+- Upload, listing, preview, updates, and deletion require the same signed admin session as Feedback.
+- The publication flag is only an internal preparation status. This phase does not expose audio files on the public website.
 
 ## Security and privacy notes
 

@@ -67,3 +67,18 @@ footer{padding:24px 7%;border-top:1px solid var(--line);color:#aa9bbd;text-align
 .coming-soon-panel button{margin-top:22px}
 .feedback-heading{margin:10px 0 20px}
 @media(max-width:700px){.admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-nav-item{justify-content:center;padding:8px 6px}.module-grid{grid-template-columns:1fr}.module-card{min-height:145px}.overview-intro{padding:20px}.coming-soon-panel{padding:24px}}
+
+/* Audio archive management */
+.audio-upload-panel,.audio-library-panel{margin-bottom:16px}
+.audio-upload-form{margin-top:16px}
+.audio-form-grid{display:grid;grid-template-columns:2fr 1.5fr 1fr;gap:12px}
+.audio-upload-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.audio-upload-actions .status{margin:0}
+.audio-note{margin:0 0 12px;color:#bba9cc;font-size:10px;line-height:1.6}
+.audio-list{display:grid;gap:10px;margin-top:12px}
+.audio-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px;border:1px solid rgba(217,194,243,.14);border-radius:12px;background:#100d2055}
+.audio-row h3{margin:0 0 6px;color:#fff0fa;font-size:13px}
+.audio-row p{margin:0 0 8px;color:#aa9bbd;font-size:10px;line-height:1.6}
+.audio-row-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.audio-preview{grid-column:1/-1;width:100%;margin-top:8px}
+@media(max-width:700px){.audio-form-grid{grid-template-columns:1fr}.audio-row{grid-template-columns:1fr}.audio-row-actions{justify-content:flex-start}}

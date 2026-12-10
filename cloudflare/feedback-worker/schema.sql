@@ -26,3 +26,19 @@ CREATE TABLE IF NOT EXISTS admin_login_attempts (
 
 CREATE INDEX IF NOT EXISTS idx_admin_login_attempts_ip_time
   ON admin_login_attempts (ip_hash, attempted_at DESC);
+
+CREATE TABLE IF NOT EXISTS audio_archive (
+  id TEXT PRIMARY KEY,
+  object_key TEXT NOT NULL UNIQUE,
+  filename TEXT NOT NULL,
+  title TEXT NOT NULL,
+  artist TEXT,
+  collection TEXT NOT NULL CHECK (collection IN ('Songs', 'Performances', 'Miscellaneous', 'Other')),
+  content_type TEXT NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  is_published INTEGER NOT NULL DEFAULT 0 CHECK (is_published IN (0, 1)),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_audio_archive_created_at ON audio_archive (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audio_archive_collection ON audio_archive (collection, created_at DESC);
