@@ -54,10 +54,10 @@ jobs:
     steps:
       - name: Check out candidate branch
         uses: actions/checkout@v5
-      - name: Check out pre-cleanup baseline backup
+      - name: Check out pull request base for visual comparison
         uses: actions/checkout@v5
         with:
-          ref: backup/pre-css-cleanup-2026-12-08
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
           path: baseline-backup
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -95,6 +95,8 @@ jobs:
         run: node tests/spa-smoke-test.js
       - name: Run feedback page browser smoke test
         run: node tests/feedback-page-smoke-test.js
+      - name: Run Admin Dashboard browser smoke test
+        run: node tests/admin-dashboard-smoke-test.js
       - name: Run computed CSS regression test
         env:
           BASELINE_URL: http://127.0.0.1:4174

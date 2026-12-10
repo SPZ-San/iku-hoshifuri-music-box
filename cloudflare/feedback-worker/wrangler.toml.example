@@ -9,3 +9,6 @@ ALLOWED_ORIGIN = "https://spz-san.github.io"
 binding = "DB"
 database_name = "iku-music-box-feedback"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
+[[r2_buckets]]
+binding = "AUDIO_BUCKET"
+bucket_name = "iku-music-box-audio"

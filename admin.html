@@ -7,7 +7,7 @@
   <meta name="description" content="Private content management dashboard for Iku Hoshifuri Music Box.">
   <title>Admin Dashboard | Iku Hoshifuri Music Box</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=20261210-1">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=20261210-2">
 </head>
 <body>
   <header class="topbar">
@@ -36,7 +36,7 @@
       <nav class="admin-nav" aria-label="Admin sections">
         <button class="admin-nav-item is-active" type="button" data-view="overview" aria-current="page">Overview</button>
         <button class="admin-nav-item" type="button" data-view="feedback">Feedback</button>
-        <button class="admin-nav-item" type="button" data-view="audio">Audio Archive <span>Planned</span></button>
+        <button class="admin-nav-item" type="button" data-view="audio">Audio Archive</button>
         <button class="admin-nav-item" type="button" data-view="video">Video Archive <span>Planned</span></button>
         <button class="admin-nav-item" type="button" data-view="library">Content Library <span>Planned</span></button>
         <button class="admin-nav-item" type="button" data-view="schedule">Schedule <span>Planned</span></button>
@@ -45,11 +45,31 @@
         <div class="overview-intro"><p class="eyebrow">WELCOME BACK</p><h2>Your website, organized.</h2><p>Choose a section to manage. Each tool has its own workspace, while the public website remains separate.</p></div>
         <div class="module-grid">
           <button class="module-card" type="button" data-view="feedback"><span class="module-icon">✉</span><strong>Feedback Inbox</strong><small>Review suggestions, bug reports, and messages.</small><span class="module-link">Open inbox →</span></button>
-          <button class="module-card" type="button" data-view="audio"><span class="module-icon">♫</span><strong>Audio Archive</strong><small>Upload and organize additional audio collections.</small><span class="module-link">Planned module</span></button>
+          <button class="module-card" type="button" data-view="audio"><span class="module-icon">♫</span><strong>Audio Archive</strong><small>Upload and organize additional audio collections.</small><span class="module-link">Manage audio files →</span></button>
           <button class="module-card" type="button" data-view="video"><span class="module-icon">▷</span><strong>Video Archive</strong><small>Manage video links and archive entries.</small><span class="module-link">Planned module</span></button>
           <button class="module-card" type="button" data-view="library"><span class="module-icon">▤</span><strong>Content Library</strong><small>Manage songs, performances, and miscellaneous entries.</small><span class="module-link">Planned module</span></button>
           <button class="module-card" type="button" data-view="schedule"><span class="module-icon">◷</span><strong>Schedule</strong><small>Review and manage schedule entries.</small><span class="module-link">Planned module</span></button>
         </div>
+      </section>
+      <section id="audioView" class="admin-view" hidden>
+        <div class="page-heading feedback-heading"><div><p class="eyebrow">MEDIA STORAGE · CLOUDFLARE R2</p><h1>Audio Archive</h1><p class="intro-copy">Upload, preview, organize, and prepare audio files for the public archive.</p></div></div>
+        <section class="inbox-panel audio-upload-panel">
+          <div class="toolbar"><div><h2>Add audio file</h2><p>MP3, M4A, AAC, WAV, OGG, or FLAC · Maximum 100 MB per file</p></div></div>
+          <form id="audioUploadForm" class="audio-upload-form">
+            <label>Audio file<input id="audioFile" type="file" accept=".mp3,.m4a,.aac,.wav,.ogg,.flac,audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/flac" required></label>
+            <div class="audio-form-grid">
+              <label>Title<input id="audioTitle" type="text" maxlength="120" placeholder="Audio title" required></label>
+              <label>Artist / performer<input id="audioArtist" type="text" maxlength="100" placeholder="Iku Hoshifuri"></label>
+              <label>Collection<select id="audioCollection"><option value="Songs">Songs</option><option value="Performances">Performances</option><option value="Miscellaneous">Miscellaneous</option><option value="Other">Other</option></select></label>
+            </div>
+            <div class="audio-upload-actions"><button id="audioUploadButton" type="submit">Upload to archive</button><span id="audioUploadStatus" class="status" role="status" aria-live="polite"></span></div>
+          </form>
+        </section>
+        <section class="inbox-panel audio-library-panel">
+          <div class="toolbar"><div><h2>Stored audio</h2><p id="audioCount">Loading archive…</p></div><button id="audioRefreshButton" class="button-secondary" type="button">↻ Refresh</button></div>
+          <p class="audio-note">“Publication status” is an internal preparation flag. Files are not automatically added to the public website in this phase.</p>
+          <p id="audioListStatus" class="status" role="status" aria-live="polite"></p><div id="audioList" class="audio-list" aria-live="polite"></div>
+        </section>
       </section>
       <section id="comingSoonView" class="admin-view coming-soon-panel" hidden>
         <p class="eyebrow">MODULE NOT AVAILABLE YET</p><h2 id="comingSoonTitle">Audio Archive</h2><p id="comingSoonDescription">This management module will be added in a later phase.</p><button class="button-secondary" type="button" data-view="overview">← Back to overview</button>
@@ -108,6 +128,6 @@
     </section>
   </main>
   <footer>Private tools · Iku Hoshifuri Music Box</footer>
-  <script src="assets/js/admin.js?v=20261210-1"></script>
+  <script src="assets/js/admin.js?v=20261210-2"></script>
 </body>
 </html>
