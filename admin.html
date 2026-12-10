@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Private feedback management for Iku Hoshifuri Music Box.">
-  <title>Admin Feedback | Iku Hoshifuri Music Box</title>
+  <meta name="description" content="Private content management dashboard for Iku Hoshifuri Music Box.">
+  <title>Admin Dashboard | Iku Hoshifuri Music Box</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=20261208-1">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=20261210-1">
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +19,7 @@
     <section id="loginPanel" class="login-panel">
       <p class="eyebrow">PRIVATE AREA</p>
       <h1>Welcome back.</h1>
-      <p class="intro-copy">Sign in to review messages sent to Iku Hoshifuri Music Box.</p>
+      <p class="intro-copy">Sign in to manage the content and community tools for Iku Hoshifuri Music Box.</p>
       <form id="loginForm">
         <label for="adminPassword">Admin password</label>
         <input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="256">
@@ -29,11 +29,35 @@
     </section>
 
     <section id="dashboard" hidden>
-      <div class="page-heading">
-        <div><p class="eyebrow">PRIVATE DASHBOARD</p><h1>Feedback inbox</h1><p class="intro-copy">A quiet place to read and manage messages from the community.</p></div>
+      <div class="page-heading admin-top-heading">
+        <div><p class="eyebrow">PRIVATE DASHBOARD</p><h1>Content control center</h1><p class="intro-copy">Manage the collections and community tools behind the public website.</p></div>
         <button id="logoutButton" class="button-secondary" type="button">Sign out</button>
       </div>
-
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button class="admin-nav-item is-active" type="button" data-view="overview" aria-current="page">Overview</button>
+        <button class="admin-nav-item" type="button" data-view="feedback">Feedback</button>
+        <button class="admin-nav-item" type="button" data-view="audio">Audio Archive <span>Planned</span></button>
+        <button class="admin-nav-item" type="button" data-view="video">Video Archive <span>Planned</span></button>
+        <button class="admin-nav-item" type="button" data-view="library">Content Library <span>Planned</span></button>
+        <button class="admin-nav-item" type="button" data-view="schedule">Schedule <span>Planned</span></button>
+      </nav>
+      <section id="overviewView" class="admin-view">
+        <div class="overview-intro"><p class="eyebrow">WELCOME BACK</p><h2>Your website, organized.</h2><p>Choose a section to manage. Each tool has its own workspace, while the public website remains separate.</p></div>
+        <div class="module-grid">
+          <button class="module-card" type="button" data-view="feedback"><span class="module-icon">✉</span><strong>Feedback Inbox</strong><small>Review suggestions, bug reports, and messages.</small><span class="module-link">Open inbox →</span></button>
+          <button class="module-card" type="button" data-view="audio"><span class="module-icon">♫</span><strong>Audio Archive</strong><small>Upload and organize additional audio collections.</small><span class="module-link">Planned module</span></button>
+          <button class="module-card" type="button" data-view="video"><span class="module-icon">▷</span><strong>Video Archive</strong><small>Manage video links and archive entries.</small><span class="module-link">Planned module</span></button>
+          <button class="module-card" type="button" data-view="library"><span class="module-icon">▤</span><strong>Content Library</strong><small>Manage songs, performances, and miscellaneous entries.</small><span class="module-link">Planned module</span></button>
+          <button class="module-card" type="button" data-view="schedule"><span class="module-icon">◷</span><strong>Schedule</strong><small>Review and manage schedule entries.</small><span class="module-link">Planned module</span></button>
+        </div>
+      </section>
+      <section id="comingSoonView" class="admin-view coming-soon-panel" hidden>
+        <p class="eyebrow">MODULE NOT AVAILABLE YET</p><h2 id="comingSoonTitle">Audio Archive</h2><p id="comingSoonDescription">This management module will be added in a later phase.</p><button class="button-secondary" type="button" data-view="overview">← Back to overview</button>
+      </section>
+      <section id="feedbackView" class="admin-view" hidden>
+      <div class="page-heading feedback-heading">
+        <div><p class="eyebrow">COMMUNITY</p><h1>Feedback inbox</h1><p class="intro-copy">A quiet place to read and manage messages from the community.</p></div>
+      </div>
       <div class="stats-grid" aria-label="Feedback summary">
         <article class="stat-card"><span>Total messages</span><strong id="totalCount">0</strong></article>
         <article class="stat-card"><span>New</span><strong id="newCount">0</strong></article>
@@ -80,9 +104,10 @@
         </div>
         <p id="detailStatusMessage" class="status" role="status" aria-live="polite"></p>
       </section>
+      </section>
     </section>
   </main>
   <footer>Private tools · Iku Hoshifuri Music Box</footer>
-  <script src="assets/js/admin.js?v=20261208-1"></script>
+  <script src="assets/js/admin.js?v=20261210-1"></script>
 </body>
 </html>

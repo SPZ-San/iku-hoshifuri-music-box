@@ -8,6 +8,32 @@
   let page = 1;
   let total = 0;
   let selectedId = "";
+  const viewDetails = {
+    audio: ["Audio Archive", "Upload, organize, preview, publish, and remove audio files. This module will be connected to Cloudflare R2 in a later phase."],
+    video: ["Video Archive", "Manage video archive entries and their source links. This module will be added in a later phase."],
+    library: ["Content Library", "Manage Songs, Performances, and Miscellaneous collections from one workspace. This module will be added in a later phase."],
+    schedule: ["Schedule", "Review and manage schedule entries. Automated schedule refresh will remain separate from manual content management."]
+  };
+
+  function showView(view) {
+    $("overviewView").hidden = view !== "overview";
+    $("feedbackView").hidden = view !== "feedback";
+    $("comingSoonView").hidden = !viewDetails[view];
+    if (viewDetails[view]) {
+      $("comingSoonTitle").textContent = viewDetails[view][0];
+      $("comingSoonDescription").textContent = viewDetails[view][1];
+    }
+    document.querySelectorAll("[data-view]").forEach(button => {
+      const active = button.dataset.view === view && button.classList.contains("admin-nav-item");
+      button.classList.toggle("is-active", active);
+      if (button.classList.contains("admin-nav-item")) {
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      }
+    });
+    if (view === "feedback") loadFeedback();
+    if (view === "feedback") $("detailPanel").hidden = true;
+  }
 
   function setMessage(element, message, type = "") {
     element.textContent = message;
@@ -144,12 +170,16 @@
       loginPanel.hidden = true;
       dashboard.hidden = false;
       page = 1;
-      await loadFeedback();
+      showView("overview");
     } catch (error) {
       setMessage($("loginStatus"), error.message, "error");
     } finally {
       button.disabled = false;
     }
+  });
+
+  document.querySelectorAll("[data-view]").forEach(button => {
+    button.addEventListener("click", () => showView(button.dataset.view));
   });
 
   $("logoutButton").addEventListener("click", signOut);
@@ -204,7 +234,7 @@
     api("/api/admin/session", { method: "GET" }).then(() => {
       loginPanel.hidden = true;
       dashboard.hidden = false;
-      loadFeedback();
+      showView("overview");
     }).catch(() => {});
   }
 })();
