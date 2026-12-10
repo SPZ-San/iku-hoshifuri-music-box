@@ -54,10 +54,10 @@ jobs:
     steps:
       - name: Check out candidate branch
         uses: actions/checkout@v5
-      - name: Check out pre-cleanup baseline backup
+      - name: Check out pull request base for visual comparison
         uses: actions/checkout@v5
         with:
-          ref: backup/pre-css-cleanup-2026-12-08
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
           path: baseline-backup
       - name: Set up Node.js
         uses: actions/setup-node@v5
