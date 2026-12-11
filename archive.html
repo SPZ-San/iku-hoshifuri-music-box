@@ -88,14 +88,9 @@
       <button class="filter" data-category="cover" type="button">Solo Covers</button>
       <button class="filter" data-category="collaboration" type="button">Collaborations</button>
       <button class="filter" data-category="misc" type="button">Shorts &amp; Misc.</button>
+      <button class="filter" data-category="twitter-audio" type="button">Twitter Audio Post</button>
     </section>
 
-    <section class="published-audio-section" aria-labelledby="publishedAudioHeading">
-      <div class="section-heading"><h2 id="publishedAudioHeading">Published Audio</h2><span class="count" id="publishedAudioCount">Loading audio...</span></div>
-      <p class="published-audio-intro">Audio selections shared from the community archive.</p>
-      <div class="published-audio-grid" id="publishedAudioGrid" aria-live="polite"></div>
-      <div class="empty-state" id="publishedAudioEmpty" hidden>No published audio is available yet.</div>
-    </section>
 
     <section>
       <div class="section-heading">
@@ -165,6 +160,7 @@
     const resultCount = document.getElementById("resultCount");
     const emptyState = document.getElementById("emptyState");
     let entries = [];
+    let publishedAudioItems = [];
     let activeCategory = "all";
     let playQueue = [];
     let currentTrackIndex = -1;
@@ -389,6 +385,7 @@
       const categories = entry.categories || [entry.category];
       if (activeCategory === "all") return true;
       if (activeCategory === "misc") return categories.includes("misc");
+      if (activeCategory === "twitter-audio") return false;
       if (activeCategory === "original") return categories.some(category => ["original", "original_remix"].includes(category));
       if (activeCategory === "cover") return categories.includes("cover");
       if (activeCategory === "collaboration") return categories.some(category => ["collaboration", "group_collaboration"].includes(category));
@@ -413,6 +410,12 @@
           ...(entry.performers || [])].join(" ").toLowerCase();
         return matchesCategory(entry) && searchable.includes(query);
       });
+
+      const showPublishedAudio = activeCategory === "all" || activeCategory === "twitter-audio";
+      const filteredAudio = showPublishedAudio ? publishedAudioItems.filter(item => {
+        const searchable = [item.title, item.artist, item.collection].join(" ").toLowerCase();
+        return searchable.includes(query);
+      }) : [];
 
       songGrid.innerHTML = filtered.map(entry => {
         const related = entry.performances || [];
@@ -458,14 +461,27 @@
           '<span class="status ' + (verified ? 'verified' : 'review') + '">' + statusText + '</span>' +
           videoLinks + performanceHTML +
           '</div>' + thumbnailHTML + '</div></article>';
+      }).join("") + filteredAudio.map(item => {
+        const title = escapeHTML(item.title || "Untitled audio");
+        const artist = escapeHTML(item.artist || "Unknown artist");
+        const collection = escapeHTML(item.collection || "Twitter Audio Post");
+        const source = "https://iku-music-box-feedback.arilvergil777.workers.dev" +
+          (item.file_url || ("/api/public/audio/" + encodeURIComponent(item.id) + "/file"));
+        return '<article class="song-card published-audio-card"><div class="song-card-layout"><div class="song-card-content">' +
+          '<div class="song-top"><h3>' + title + '</h3><span class="song-id">AUDIO</span></div>' +
+          '<p class="song-meta">' + artist + " · " + collection + '</p>' +
+          '<span class="status verified">Published audio</span><audio controls preload="metadata" crossorigin="anonymous" src="' + escapeHTML(source) + '" aria-label="Play ' + title + '" ></audio>' +
+          '</div></div></article>';
       }).join("");
 
-      resultCount.textContent = filtered.length + " of " + entries.length + " entries";
+      resultCount.textContent = (filtered.length + filteredAudio.length) + " of " + (entries.length + publishedAudioItems.length) + " entries";
       songGrid.querySelectorAll(".play-in-player, .play-thumbnail").forEach(button => {
         button.addEventListener("click", () => playSelectedVideo(button.dataset.videoId, button.dataset.title));
       });
-      emptyState.style.display = filtered.length ? "none" : "block";
-      songGrid.style.display = filtered.length ? "grid" : "none";
+      const visibleCount = filtered.length + filteredAudio.length;
+      emptyState.style.display = visibleCount ? "none" : "block";
+      emptyState.textContent = activeCategory === "twitter-audio" ? "No Twitter Audio Posts have been published yet." : "No entries found. Try another title or category.";
+      songGrid.style.display = visibleCount ? "grid" : "none";
     }
 
     async function loadCatalog() {
@@ -838,38 +854,17 @@
     document.head.appendChild(youtubeApi);
 
 
-    // Public audio uploaded and published through the private Admin Dashboard.
+    // Load published audio into the same category-filtered Music Collection grid.
     (async function loadPublishedAudio() {
       const apiBase = "https://iku-music-box-feedback.arilvergil777.workers.dev";
-      const grid = document.getElementById("publishedAudioGrid");
-      const count = document.getElementById("publishedAudioCount");
-      const empty = document.getElementById("publishedAudioEmpty");
       try {
         const response = await fetch(apiBase + "/api/public/audio", { cache: "no-store" });
         if (!response.ok) throw new Error("Could not load published audio.");
         const data = await response.json();
-        const items = Array.isArray(data.items) ? data.items : [];
-        count.textContent = items.length + " track" + (items.length === 1 ? "" : "s");
-        empty.hidden = items.length > 0;
-        for (const item of items) {
-          const card = document.createElement("article");
-          card.className = "published-audio-card";
-          const title = document.createElement("h3");
-          title.textContent = item.title || "Untitled audio";
-          const meta = document.createElement("p");
-          meta.textContent = [item.artist || "Unknown artist", item.collection || "Audio"].join(" · ");
-          const player = document.createElement("audio");
-          player.controls = true;
-          player.preload = "none";
-          player.src = apiBase + (item.file_url || ("/api/public/audio/" + encodeURIComponent(item.id) + "/file"));
-          player.setAttribute("aria-label", "Play " + (item.title || "audio"));
-          card.append(title, meta, player);
-          grid.append(card);
-        }
+        publishedAudioItems = Array.isArray(data.items) ? data.items : [];
+        render();
       } catch (error) {
-        count.textContent = "Audio temporarily unavailable";
-        empty.hidden = false;
-        empty.textContent = "Published audio could not be loaded right now. Please try again later.";
+        console.error("Published audio could not be loaded.", error);
       }
     })();
 
