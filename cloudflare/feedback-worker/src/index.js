@@ -4,7 +4,7 @@ const MAX_BODY_BYTES = 16_384;
 const ADMIN_SESSION_SECONDS = 8 * 60 * 60;
 const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
 const MAX_AUDIO_BYTES = 100 * 1024 * 1024;
-const AUDIO_COLLECTIONS = new Set(["Songs", "Performances", "Miscellaneous", "Other"]);
+const AUDIO_COLLECTIONS = new Set(["Songs", "Performances", "Miscellaneous", "Twitter Audio Post", "Other"]);
 const AUDIO_EXTENSIONS = new Set(["mp3", "m4a", "aac", "wav", "ogg", "flac"]);
 
 function json(data, status, origin) {
@@ -117,8 +117,8 @@ async function handleAudioAdmin(request, env, url, origin) {
   if (!env.AUDIO_BUCKET) return json({ error: "Audio storage is not configured. Add the AUDIO_BUCKET R2 binding." }, 503, origin);
   const prefix = "/api/admin/audio";
   if (url.pathname === prefix && request.method === "GET") {
-    const rows = await env.DB.prepare("SELECT id, filename, title, artist, collection, content_type, size_bytes, is_published, created_at, updated_at FROM audio_archive ORDER BY created_at DESC").all();
-    return json({ items: (rows.results || []).map(item => ({ ...item, is_published: item.is_published === 1 })), total: rows.results?.length || 0 }, 200, origin);
+    const rows = await env.DB.prepare("SELECT id, filename, title, artist, collection, content_type, size_bytes, is_ready, is_published, created_at, updated_at FROM audio_archive ORDER BY created_at DESC").all();
+    return json({ items: (rows.results || []).map(item => ({ ...item, is_ready: item.is_ready === 1, is_published: item.is_published === 1 })), total: rows.results?.length || 0 }, 200, origin);
   }
   if (url.pathname === prefix && request.method === "POST") {
     const title = cleanText(url.searchParams.get("title"), 120);
@@ -167,10 +167,11 @@ async function handleAudioAdmin(request, env, url, origin) {
     const title = body.title === undefined ? item.title : cleanText(body.title, 120);
     const artist = body.artist === undefined ? (item.artist || "") : cleanText(body.artist, 100);
     const collection = body.collection === undefined ? item.collection : cleanText(body.collection, 30);
+    const isReady = body.is_ready === undefined ? item.is_ready : (body.is_ready === true ? 1 : body.is_ready === false ? 0 : -1);
     const isPublished = body.is_published === undefined ? item.is_published : (body.is_published === true ? 1 : body.is_published === false ? 0 : -1);
-    if (!title || !AUDIO_COLLECTIONS.has(collection) || ![0, 1].includes(isPublished)) return json({ error: "Invalid audio metadata." }, 400, origin);
-    await env.DB.prepare("UPDATE audio_archive SET title = ?, artist = ?, collection = ?, is_published = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
-      .bind(title, artist || null, collection, isPublished, id).run();
+    if (!title || !AUDIO_COLLECTIONS.has(collection) || ![0, 1].includes(isReady) || ![0, 1].includes(isPublished) || (isPublished && !isReady)) return json({ error: "Audio must be marked ready before it can be published." }, 400, origin);
+    await env.DB.prepare("UPDATE audio_archive SET title = ?, artist = ?, collection = ?, is_ready = ?, is_published = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?")
+      .bind(title, artist || null, collection, isReady, isPublished, id).run();
     return json({ ok: true }, 200, origin);
   }
   if (request.method === "DELETE") {
@@ -179,6 +180,49 @@ async function handleAudioAdmin(request, env, url, origin) {
     return json({ ok: true }, 200, origin);
   }
   return json({ error: "Method not allowed." }, 405, origin);
+}
+
+
+async function handlePublicAudio(request, env, url, origin) {
+  if (!env.DB || !env.AUDIO_BUCKET) return json({ error: "Public audio is not configured." }, 503, origin);
+  if (url.pathname === "/api/public/audio" && request.method === "GET") {
+    const rows = await env.DB.prepare("SELECT id, title, artist, collection, content_type, size_bytes FROM audio_archive WHERE is_published = 1 ORDER BY created_at DESC").all();
+    return json({ items: (rows.results || []).map(item => ({ ...item, file_url: "/api/public/audio/" + item.id + "/file" })), total: rows.results?.length || 0 }, 200, origin);
+  }
+  const match = url.pathname.match(/^\/api\/public\/audio\/([0-9a-f-]{36})\/file$/i);
+  if (!match || request.method !== "GET") return json({ error: "Not found." }, 404, origin);
+  const item = await env.DB.prepare("SELECT object_key, filename, content_type, size_bytes FROM audio_archive WHERE id = ? AND is_published = 1").bind(match[1]).first();
+  if (!item) return json({ error: "Published audio not found." }, 404, origin);
+  const rangeHeader = request.headers.get("Range");
+  const headers = {
+    "Content-Type": item.content_type || "application/octet-stream",
+    "Accept-Ranges": "bytes",
+    "Content-Disposition": "inline; filename*=UTF-8''" + encodeURIComponent(item.filename),
+    "Cache-Control": "public, max-age=300",
+    "Access-Control-Allow-Origin": origin,
+    "Vary": "Origin"
+  };
+  let object;
+  let status = 200;
+  if (rangeHeader) {
+    const range = rangeHeader.match(/^bytes=(\d*)-(\d*)$/);
+    if (!range) return new Response(null, { status: 416, headers: { ...headers, "Content-Range": "bytes */" + item.size_bytes } });
+    const start = range[1] ? Number(range[1]) : Math.max(0, item.size_bytes - Number(range[2] || 0));
+    const end = range[2] && range[1] ? Math.min(item.size_bytes - 1, Number(range[2])) : item.size_bytes - 1;
+    if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end < start || start >= item.size_bytes) {
+      return new Response(null, { status: 416, headers: { ...headers, "Content-Range": "bytes */" + item.size_bytes } });
+    }
+    object = await env.AUDIO_BUCKET.get(item.object_key, { range: { offset: start, length: end - start + 1 } });
+    if (!object) return json({ error: "Stored audio file is missing." }, 404, origin);
+    status = 206;
+    headers["Content-Range"] = "bytes " + start + "-" + end + "/" + item.size_bytes;
+    headers["Content-Length"] = String(end - start + 1);
+  } else {
+    object = await env.AUDIO_BUCKET.get(item.object_key);
+    if (!object) return json({ error: "Stored audio file is missing." }, 404, origin);
+    headers["Content-Length"] = String(object.size);
+  }
+  return new Response(object.body, { status, headers });
 }
 
 async function handleAdmin(request, env, url, origin) {
@@ -317,6 +361,7 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/public/audio")) return handlePublicAudio(request, env, url, allowedOrigin);
     if (url.pathname.startsWith("/api/admin/")) {
       return handleAdmin(request, env, url, allowedOrigin);
     }
