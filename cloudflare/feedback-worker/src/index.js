@@ -6,6 +6,14 @@ const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
 const MAX_AUDIO_BYTES = 100 * 1024 * 1024;
 const AUDIO_COLLECTIONS = new Set(["Songs", "Performances", "Miscellaneous", "Twitter Audio Post", "Other"]);
 const AUDIO_EXTENSIONS = new Set(["mp3", "m4a", "aac", "wav", "ogg", "flac"]);
+const AUDIO_CONTENT_TYPES = new Map([
+  ["mp3", "audio/mpeg"],
+  ["m4a", "audio/mp4"],
+  ["aac", "audio/aac"],
+  ["wav", "audio/wav"],
+  ["ogg", "audio/ogg"],
+  ["flac", "audio/flac"]
+]);
 
 function json(data, status, origin) {
   return new Response(JSON.stringify(data), {
@@ -92,13 +100,35 @@ function adminConfigured(env) {
 }
 
 async function readJson(request, maxBytes = MAX_BODY_BYTES) {
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).length > maxBytes) return null;
+  if (!request.body) return null;
+  const reader = request.body.getReader();
+  const chunks = [];
+  let totalBytes = 0;
   try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+    const body = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      body.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    const raw = new TextDecoder("utf-8", { fatal: true }).decode(body);
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
   } catch {
+    try { await reader.cancel(); } catch {}
     return null;
+  } finally {
+    try { reader.releaseLock(); } catch {}
   }
 }
 
@@ -126,7 +156,7 @@ async function handleAudioAdmin(request, env, url, origin) {
     const collection = cleanText(url.searchParams.get("collection"), 30);
     const filename = cleanText(url.searchParams.get("filename"), 180);
     const extension = filename.includes(".") ? filename.split(".").pop().toLowerCase() : "";
-    const contentType = cleanText(request.headers.get("Content-Type") || "application/octet-stream", 100).toLowerCase();
+    const contentType = AUDIO_CONTENT_TYPES.get(extension) || "application/octet-stream";
     const size = Number(request.headers.get("Content-Length") || 0);
     if (!title || !filename || !AUDIO_COLLECTIONS.has(collection) || !AUDIO_EXTENSIONS.has(extension)) return json({ error: "Please provide a title, supported audio filename, and valid collection." }, 400, origin);
     if (!Number.isSafeInteger(size) || size < 1 || size > MAX_AUDIO_BYTES) return json({ error: "Audio file must be between 1 byte and 100 MB." }, 413, origin);
@@ -156,7 +186,7 @@ async function handleAudioAdmin(request, env, url, origin) {
     const object = await env.AUDIO_BUCKET.get(item.object_key);
     if (!object) return json({ error: "Stored audio file is missing." }, 404, origin);
     return new Response(object.body, { status: 200, headers: {
-      "Content-Type": item.content_type, "Content-Length": String(object.size),
+      "Content-Type": item.content_type, "Content-Length": String(object.size), "X-Content-Type-Options": "nosniff",
       "Content-Disposition": "inline; filename*=UTF-8''" + encodeURIComponent(item.filename),
       "Cache-Control": "private, no-store", "Access-Control-Allow-Origin": origin, "Vary": "Origin"
     }});
@@ -196,6 +226,7 @@ async function handlePublicAudio(request, env, url, origin) {
   const rangeHeader = request.headers.get("Range");
   const headers = {
     "Content-Type": item.content_type || "application/octet-stream",
+    "X-Content-Type-Options": "nosniff",
     "Accept-Ranges": "bytes",
     "Content-Disposition": "inline; filename*=UTF-8''" + encodeURIComponent(item.filename),
     "Cache-Control": "public, max-age=300",
@@ -429,18 +460,16 @@ export default {
 
     const ipAddress = request.headers.get("CF-Connecting-IP") || "unknown";
     const ipHash = await sha256(env.IP_HASH_SECRET + ":" + ipAddress);
-    const recent = await env.DB.prepare(
-      "SELECT COUNT(*) AS total FROM feedback_submissions WHERE ip_hash = ? AND created_at >= datetime('now', '-10 minutes')"
-    ).bind(ipHash).first();
+    const id = crypto.randomUUID();
+    const insert = await env.DB.prepare(
+      "INSERT INTO feedback_submissions (id, category, subject, message, contact, status, ip_hash) " +
+      "SELECT ?, ?, ?, ?, ?, 'new', ? " +
+      "WHERE (SELECT COUNT(*) FROM feedback_submissions WHERE ip_hash = ? AND created_at >= datetime('now', '-10 minutes')) < 3"
+    ).bind(id, category, subject, message, contact || null, ipHash, ipHash).run();
 
-    if ((recent?.total || 0) >= 3) {
+    if (!insert.meta?.changes) {
       return json({ error: "Too many submissions. Please wait a few minutes before trying again." }, 429, allowedOrigin);
     }
-
-    const id = crypto.randomUUID();
-    await env.DB.prepare(
-      "INSERT INTO feedback_submissions (id, category, subject, message, contact, status, ip_hash) VALUES (?, ?, ?, ?, ?, 'new', ?)"
-    ).bind(id, category, subject, message, contact || null, ipHash).run();
 
     return json({ ok: true, id }, 201, allowedOrigin);
   }
