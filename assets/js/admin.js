@@ -273,7 +273,7 @@
       meta.textContent = [item.artist || "Unknown artist", item.collection, formatBytes(item.size_bytes), formatDate(item.created_at)].join(" · ");
       const state = document.createElement("span");
       state.className = "status-pill";
-      state.textContent = item.is_published ? "Prepared for publication" : "Draft";
+      state.textContent = item.is_published ? "Published" : item.is_ready ? "Ready to publish" : "Draft";
       info.append(title, meta, state);
       const actions = document.createElement("div");
       actions.className = "audio-row-actions";
@@ -281,12 +281,19 @@
       preview.type = "button"; preview.className = "button-secondary"; preview.textContent = "Preview";
       preview.addEventListener("click", () => previewAudio(item.id, row, preview));
       const publish = document.createElement("button");
-      publish.type = "button"; publish.className = "button-secondary"; publish.textContent = item.is_published ? "Unmark" : "Mark ready";
-      publish.addEventListener("click", () => updateAudio(item.id, { is_published: !item.is_published }));
+      publish.type = "button"; publish.className = "button-secondary"; publish.textContent = item.is_ready ? "Unmark ready" : "Mark ready";
+      publish.disabled = item.is_published;
+      publish.addEventListener("click", () => updateAudio(item.id, { is_ready: !item.is_ready }));
+      const publishLive = document.createElement("button");
+      publishLive.type = "button"; publishLive.className = item.is_published ? "button-danger" : "button-secondary";
+      publishLive.textContent = item.is_published ? "Unpublish" : "Publish";
+      publishLive.disabled = !item.is_ready && !item.is_published;
+      publishLive.title = publishLive.disabled ? "Mark this audio ready before publishing." : "";
+      publishLive.addEventListener("click", () => updateAudio(item.id, { is_published: !item.is_published }));
       const remove = document.createElement("button");
       remove.type = "button"; remove.className = "button-danger"; remove.textContent = "Delete";
       remove.addEventListener("click", () => deleteAudio(item.id, item.title));
-      actions.append(preview, publish, remove);
+      actions.append(preview, publish, publishLive, remove);
       row.append(info, actions); list.append(row);
     }
   }
