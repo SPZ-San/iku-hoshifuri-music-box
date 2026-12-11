@@ -87,6 +87,7 @@
       <button class="filter" data-category="original" type="button">Original Songs</button>
       <button class="filter" data-category="cover" type="button">Solo Covers</button>
       <button class="filter" data-category="collaboration" type="button">Collaborations</button>
+      <button class="filter" data-category="karaoke" type="button">Karaoke</button>
       <button class="filter" data-category="misc" type="button">Shorts &amp; Misc.</button>
       <button class="filter" data-category="twitter-audio" type="button">Twitter Audio Post</button>
     </section>
@@ -161,6 +162,7 @@
     const emptyState = document.getElementById("emptyState");
     let entries = [];
     let publishedAudioItems = [];
+    let karaokeStreams = [];
     let activeCategory = "all";
     let playQueue = [];
     let currentTrackIndex = -1;
@@ -385,7 +387,7 @@
       const categories = entry.categories || [entry.category];
       if (activeCategory === "all") return true;
       if (activeCategory === "misc") return categories.includes("misc");
-      if (activeCategory === "twitter-audio") return false;
+      if (activeCategory === "twitter-audio" || activeCategory === "karaoke") return false;
       if (activeCategory === "original") return categories.some(category => ["original", "original_remix"].includes(category));
       if (activeCategory === "cover") return categories.includes("cover");
       if (activeCategory === "collaboration") return categories.some(category => ["collaboration", "group_collaboration"].includes(category));
@@ -412,6 +414,9 @@
       });
 
       const showPublishedAudio = activeCategory === "all" || activeCategory === "twitter-audio";
+      const filteredKaraoke = (activeCategory === "all" || activeCategory === "karaoke") ? karaokeStreams.filter(item =>
+        [item.title, item.platform, item.year, item.description].join(" ").toLowerCase().includes(query)
+      ) : [];
       const filteredAudio = showPublishedAudio ? publishedAudioItems.filter(item => {
         const searchable = [item.title, item.artist, item.collection].join(" ").toLowerCase();
         return searchable.includes(query);
@@ -472,15 +477,23 @@
           '<p class="song-meta">' + artist + " · " + collection + '</p>' +
           '<span class="status verified">Published audio</span><audio controls preload="metadata" crossorigin="anonymous" src="' + escapeHTML(source) + '" aria-label="Play ' + title + '" ></audio>' +
           '</div></div></article>';
+      }).join("") + filteredKaraoke.map(item => {
+        const title = escapeHTML(item.title);
+        const date = escapeHTML(item.date || "Date unavailable");
+        const platform = escapeHTML(item.platform || "YouTube");
+        const url = escapeHTML(item.url);
+        const videoId = escapeHTML(item.videoId || "");
+        const thumb = videoId ? '<img src="https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">' : '<div class="song-thumbnail-placeholder">✦</div>';
+        return '<article class="song-card karaoke-card"><div class="song-card-layout"><div class="song-card-content"><div class="song-top"><h3>' + title + '</h3><span class="song-id">KARAOKE</span></div><p class="song-meta">' + date + " · " + platform + '</p><div class="video-links"><a class="video-link" href="' + url + '" target="_blank" rel="noopener noreferrer">Watch stream ↗</a></div></div><a class="song-thumbnail karaoke-thumbnail" href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + title + '">' + thumb + '</a></div></article>';
       }).join("");
 
-      resultCount.textContent = (filtered.length + filteredAudio.length) + " of " + (entries.length + publishedAudioItems.length) + " entries";
+      resultCount.textContent = (filtered.length + filteredAudio.length + filteredKaraoke.length) + " of " + (entries.length + publishedAudioItems.length + karaokeStreams.length) + " entries";
       songGrid.querySelectorAll(".play-in-player, .play-thumbnail").forEach(button => {
         button.addEventListener("click", () => playSelectedVideo(button.dataset.videoId, button.dataset.title));
       });
-      const visibleCount = filtered.length + filteredAudio.length;
+      const visibleCount = filtered.length + filteredAudio.length + filteredKaraoke.length;
       emptyState.style.display = visibleCount ? "none" : "block";
-      emptyState.textContent = activeCategory === "twitter-audio" ? "No Twitter Audio Posts have been published yet." : "No entries found. Try another title or category.";
+      emptyState.textContent = activeCategory === "twitter-audio" ? "No Twitter Audio Posts have been published yet." : activeCategory === "karaoke" ? "No karaoke streams found." : "No entries found. Try another title or category.";
       songGrid.style.display = visibleCount ? "grid" : "none";
     }
 
@@ -853,6 +866,18 @@
     };
     document.head.appendChild(youtubeApi);
 
+
+    // Load verified public karaoke VODs into the archive filter.
+    (async function loadKaraokeStreams() {
+      try {
+        const response = await fetch("data/karaoke.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("Could not load karaoke archive.");
+        karaokeStreams = await response.json();
+        render();
+      } catch (error) {
+        console.error("Karaoke archive could not be loaded.", error);
+      }
+    })();
 
     // Load published audio into the same category-filtered Music Collection grid.
     (async function loadPublishedAudio() {
