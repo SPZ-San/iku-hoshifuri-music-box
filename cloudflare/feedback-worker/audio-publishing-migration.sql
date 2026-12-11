@@ -1,7 +1,9 @@
 -- Audio publishing migration for the existing Audio Archive.
 -- Run once in the iku-music-box-feedback D1 database before deploying the new Worker.
 -- Existing is_published values represented the old "Mark Ready" flag.
-PRAGMA foreign_keys=OFF;
+-- D1 enforces foreign keys and ignores PRAGMA foreign_keys=OFF.
+-- Defer foreign-key checks until the migration batch completes.
+PRAGMA defer_foreign_keys=ON;
 ALTER TABLE audio_archive RENAME TO audio_archive_legacy;
 CREATE TABLE audio_archive (
   id TEXT PRIMARY KEY,
@@ -23,4 +25,3 @@ FROM audio_archive_legacy;
 DROP TABLE audio_archive_legacy;
 CREATE INDEX IF NOT EXISTS idx_audio_archive_created_at ON audio_archive (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_audio_archive_collection ON audio_archive (collection, created_at DESC);
-PRAGMA foreign_keys=ON;
