@@ -82,3 +82,5 @@ footer{padding:24px 7%;border-top:1px solid var(--line);color:#aa9bbd;text-align
 .audio-row-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .audio-preview{grid-column:1/-1;width:100%;margin-top:8px}
 @media(max-width:700px){.audio-form-grid{grid-template-columns:1fr}.audio-row{grid-template-columns:1fr}.audio-row-actions{justify-content:flex-start}}
+
+.audio-row-actions button:disabled{opacity:.45;cursor:not-allowed}

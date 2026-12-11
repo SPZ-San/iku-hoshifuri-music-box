@@ -7,7 +7,7 @@
   <meta name="description" content="Private content management dashboard for Iku Hoshifuri Music Box.">
   <title>Admin Dashboard | Iku Hoshifuri Music Box</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/pages/admin.css?v=20261210-2">
+  <link rel="stylesheet" href="assets/css/pages/admin.css?v=20261212-1">
 </head>
 <body>
   <header class="topbar">
@@ -60,14 +60,14 @@
             <div class="audio-form-grid">
               <label>Title<input id="audioTitle" type="text" maxlength="120" placeholder="Audio title" required></label>
               <label>Artist / performer<input id="audioArtist" type="text" maxlength="100" placeholder="Iku Hoshifuri"></label>
-              <label>Collection<select id="audioCollection"><option value="Songs">Songs</option><option value="Performances">Performances</option><option value="Miscellaneous">Miscellaneous</option><option value="Other">Other</option></select></label>
+              <label>Collection<select id="audioCollection"><option value="Songs">Songs</option><option value="Performances">Performances</option><option value="Miscellaneous">Miscellaneous / Shorts</option><option value="Twitter Audio Post">Twitter Audio Post</option><option value="Other">Other</option></select></label>
             </div>
             <div class="audio-upload-actions"><button id="audioUploadButton" type="submit">Upload to archive</button><span id="audioUploadStatus" class="status" role="status" aria-live="polite"></span></div>
           </form>
         </section>
         <section class="inbox-panel audio-library-panel">
           <div class="toolbar"><div><h2>Stored audio</h2><p id="audioCount">Loading archive…</p></div><button id="audioRefreshButton" class="button-secondary" type="button">↻ Refresh</button></div>
-          <p class="audio-note">“Publication status” is an internal preparation flag. Files are not automatically added to the public website in this phase.</p>
+          <p class="audio-note">Mark Ready indicates that an audio file has been reviewed. Publish makes it available to visitors in the public Music Archive; Unpublish removes it from public playback without deleting the stored file.</p>
           <p id="audioListStatus" class="status" role="status" aria-live="polite"></p><div id="audioList" class="audio-list" aria-live="polite"></div>
         </section>
       </section>
@@ -128,6 +128,6 @@
     </section>
   </main>
   <footer>Private tools · Iku Hoshifuri Music Box</footer>
-  <script src="assets/js/admin.js?v=20261210-2"></script>
+  <script src="assets/js/admin.js?v=20261212-1"></script>
 </body>
 </html>
