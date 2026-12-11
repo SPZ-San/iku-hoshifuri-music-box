@@ -14,7 +14,16 @@
     "year": 2021,
     "platform": "YouTube",
     "videoId": "IdzLq6eMWr0",
-    "url": "https://www.youtube.com/watch?v=IdzLq6eMWr0"
+    "url": "https://www.youtube.com/watch?v=IdzLq6eMWr0",
+    "description": "Highlights archive; not a full standalone stream VOD."
+  },
+  {
+    "title": "I wanna sing!!!!",
+    "date": "2021-04-24",
+    "year": 2021,
+    "platform": "YouTube",
+    "videoId": "8nklaoxbfvE",
+    "url": "https://www.youtube.com/watch?v=8nklaoxbfvE"
   },
   {
     "title": "ドラえもん好き集合だー！！Singing Doraemon songs!!!",
@@ -49,11 +58,27 @@
     "url": "https://www.youtube.com/watch?v=TIrURo-6A6c"
   },
   {
+    "title": "Ballads only~! Let's slow dance UuU",
+    "date": "2026-11-26",
+    "year": 2026,
+    "platform": "YouTube",
+    "videoId": "Zsam0XV221o",
+    "url": "https://www.youtube.com/watch?v=Zsam0XV221o"
+  },
+  {
     "title": "Travel through time through songs with me!",
     "date": "2026-11-27",
     "year": 2026,
     "platform": "YouTube",
     "videoId": "mQIrCMErZSE",
     "url": "https://www.youtube.com/watch?v=mQIrCMErZSE"
+  },
+  {
+    "title": "Singing dark and emo songs only ooohhh I'm so edgy",
+    "date": "2026-12-12",
+    "year": 2026,
+    "platform": "YouTube",
+    "videoId": "V_6UHAmFc10",
+    "url": "https://www.youtube.com/watch?v=V_6UHAmFc10"
   }
 ]
