@@ -61,6 +61,13 @@
       transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1),visibility 0s linear .36s
     }
     .player-video-shell.dragging{transition:none!important;transform:none!important}
+    /* The floating YouTube mini-player is only shown on the Archive page. */
+    body.iku-non-archive-page #miniPlayerShell{
+      display:none!important;
+      visibility:hidden!important;
+      opacity:0!important;
+      pointer-events:none!important
+    }
     .player-video-toolbar{
       height:34px;display:flex;align-items:center;justify-content:space-between;
       padding:0 9px;background:linear-gradient(90deg,#211735,#50306e 60%,#713b70);
@@ -175,6 +182,7 @@
       else document.body.appendChild(page.footer);
     }
     document.title = page.title || "Iku Hoshifuri Music Box";
+    document.body.classList.toggle("iku-non-archive-page", page.path !== "archive.html");
     activateStyles(page);
     setActiveNavigation(page.path);
     current = page;
