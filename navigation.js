@@ -41,6 +41,9 @@
   const persistentMiniPlayerStyle = document.createElement("style");
   persistentMiniPlayerStyle.id = "iku-persistent-mini-player-style";
   persistentMiniPlayerStyle.textContent = `
+    body.iku-non-archive-page #miniPlayerShell{
+      display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important
+    }
     .player-video-shell{
       display:block;visibility:hidden;opacity:0;pointer-events:none;
       transform:translateY(24px) scale(.97);
@@ -83,6 +86,7 @@
     }
   `;
   document.head.appendChild(persistentMiniPlayerStyle);
+  document.body.classList.toggle("iku-non-archive-page", current.path !== "archive.html");
 
   function showNavigationProgress() {
     navigationProgress.classList.add("is-active");
@@ -176,6 +180,7 @@
     }
     document.title = page.title || "Iku Hoshifuri Music Box";
     activateStyles(page);
+    document.body.classList.toggle("iku-non-archive-page", page.path !== "archive.html");
     setActiveNavigation(page.path);
     current = page;
     requestAnimationFrame(() => window.scrollTo(0, page.scrollY || 0));
