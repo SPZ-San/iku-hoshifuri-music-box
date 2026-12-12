@@ -69,6 +69,10 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: Check Feedback Worker syntax
+        run: node --check cloudflare/feedback-worker/src/index.js
+      - name: Run Feedback Worker security tests
+        run: node tests/feedback-worker-security-test.js
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
