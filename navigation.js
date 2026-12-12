@@ -41,7 +41,8 @@
   const persistentMiniPlayerStyle = document.createElement("style");
   persistentMiniPlayerStyle.id = "iku-persistent-mini-player-style";
   persistentMiniPlayerStyle.textContent = `
-    body.iku-non-archive-page #miniPlayerShell{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+    body.iku-non-archive-page #persistentMusicPlayer,
+    body.iku-non-archive-page #restorePlayerBar{display:none!important}
     .player-video-shell{
       display:block;visibility:hidden;opacity:0;pointer-events:none;
       transform:translateY(24px) scale(.97);
