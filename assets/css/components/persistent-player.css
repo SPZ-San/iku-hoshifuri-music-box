@@ -1,9 +1,10 @@
 /* Shared persistent player styles — loaded on every page. */
-
 body{transition:padding-bottom .38s cubic-bezier(.2,.75,.25,1);padding-bottom:118px}
 
+/* Hideable persistent player bar — animated cosmic controls */
+body{transition:padding-bottom .38s cubic-bezier(.2,.75,.25,1)}
 body.player-bar-hidden{padding-bottom:0!important}
-
+.player-bar-restore{
   display:none;position:fixed;z-index:70;right:18px;bottom:18px;
   align-items:center;gap:9px;padding:11px 17px;
   border:1px solid rgba(246,197,226,.72);border-radius:18px;
@@ -44,7 +45,11 @@ body.player-bar-hidden .player-bar-restore{display:inline-flex;animation:restore
 @media(prefers-reduced-motion:reduce){
   body{transition:none!important}
   .player-bar-restore,.player-bar-hide{animation:none!important;transition:none!important}
+  .player-bar-restore::before{animation:none!important}
+}
 
+/* Persistent music player */
+body{padding-bottom:118px}
 .music-player{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(180px,1.2fr) minmax(130px,.8fr);align-items:center;gap:18px;padding:13px max(4%,calc((100% - 1120px)/2));border-top:1px solid #f18bc877;background:linear-gradient(105deg,#171326f5,#321747f5 60%,#54204df5);backdrop-filter:blur(18px);box-shadow:0 -12px 35px #09051288}
 .player-track{display:flex;align-items:center;gap:12px;min-width:0}
 .player-art{width:48px;height:48px;flex:0 0 48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#d9c2f3,#8b35bd 58%,#f18bc8);color:#fff;font-size:25px;box-shadow:0 0 20px #f18bc833}
@@ -188,4 +193,5 @@ body.player-bar-hidden .player-bar-restore{display:inline-flex;animation:restore
   .player-controls{gap:2px}
   .player-controls .playback-mode-button{min-width:48px;height:27px;padding:0 4px;font-size:8px}
 }
+
 
