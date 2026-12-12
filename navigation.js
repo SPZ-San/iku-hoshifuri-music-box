@@ -25,6 +25,7 @@
     initialized: true
   };
   const pages = new Map([[current.path, current]]);
+  document.body.classList.toggle("iku-non-archive-page", current.path !== "archive.html");
 
   // Lightweight top-edge progress indicator for SPA page transitions.
   const navigationProgress = document.createElement("div");
@@ -41,6 +42,8 @@
   const persistentMiniPlayerStyle = document.createElement("style");
   persistentMiniPlayerStyle.id = "iku-persistent-mini-player-style";
   persistentMiniPlayerStyle.textContent = `
+    body.iku-non-archive-page #persistentMusicPlayer,
+    body.iku-non-archive-page #restorePlayerBar{display:none!important}
     .player-video-shell{
       display:block;visibility:hidden;opacity:0;pointer-events:none;
       transform:translateY(24px) scale(.97);
@@ -177,6 +180,7 @@
     document.title = page.title || "Iku Hoshifuri Music Box";
     activateStyles(page);
     setActiveNavigation(page.path);
+    document.body.classList.toggle("iku-non-archive-page", page.path !== "archive.html");
     current = page;
     requestAnimationFrame(() => window.scrollTo(0, page.scrollY || 0));
   }
