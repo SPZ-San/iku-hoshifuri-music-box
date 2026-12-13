@@ -371,13 +371,46 @@
     "songId": "S022",
     "title": "Say It",
     "performers": [
-      "Iku"
+      "Iku Hoshifuri"
     ],
     "type": "Solo cover",
     "videoId": "yCTTd6TeujQ",
     "url": "https://www.youtube.com/watch?v=yCTTd6TeujQ",
     "publishedAt": "2021-08-29",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Yorushika (ヨルシカ)"
+        ]
+      },
+      {
+        "role": "Karaoke / Instrumental",
+        "people": [
+          "蒼井BLUE"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Nekoruto"
+        ]
+      },
+      {
+        "role": "Animation",
+        "people": [
+          "Wet Floor"
+        ]
+      },
+      {
+        "role": "Vocals, Animation & Video",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   },
   {
     "id": "P029",
