@@ -1286,5 +1286,41 @@
       }
     ],
     "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
+  },
+  {
+    "id": "P082",
+    "songId": "S029",
+    "title": "Lucky",
+    "performers": [
+      "Aoi Tokimori",
+      "Iku Hoshifuri"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "-Q0Y8duv8UE",
+    "url": "https://www.youtube.com/watch?v=-Q0Y8duv8UE",
+    "publishedAt": "2022-11-27",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artists",
+        "people": [
+          "Jason Mraz",
+          "Colbie Caillat"
+        ]
+      },
+      {
+        "role": "Art",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "KuroKi"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   }
 ]
