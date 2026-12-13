@@ -923,7 +923,44 @@
     "videoId": "BkYKdLGRPzg",
     "url": "https://www.youtube.com/watch?v=BkYKdLGRPzg",
     "publishedAt": "2025-08-30",
-    "status": "needs_review"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "LE SSERAFIM"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Iku Hoshifuri",
+          "Lua Asuka",
+          "Nene Amano",
+          "Reina Sun",
+          "Shiki Miyoshino"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "afrowander"
+        ]
+      },
+      {
+        "role": "Art",
+        "people": [
+          "Yura Rikudou"
+        ]
+      },
+      {
+        "role": "MV",
+        "people": [
+          "Allayucaneat"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-13."
   },
   {
     "id": "P062",
@@ -1385,7 +1422,48 @@
     "type": "Original song",
     "videoId": "sszuhOE1o6o",
     "url": "https://www.youtube.com/watch?v=sszuhOE1o6o",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Production & Master",
+        "people": [
+          "Lost"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Inverse"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Hoshifuri Iku",
+          "Aoi Tokimori",
+          "Ibuki Meno"
+        ]
+      },
+      {
+        "role": "Lyrics",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "雨村れもん"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "SkyAkame"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-13."
   },
   {
     "id": "P078",
