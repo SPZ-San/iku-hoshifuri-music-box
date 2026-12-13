@@ -260,11 +260,14 @@
   {
     "id": "M029",
     "title": "My favorite comfort anime is back!",
-    "type": "Short / music clip — needs review",
+    "type": "Short / music clip",
     "videoId": "jfEKIRYL-_4",
     "url": "https://www.youtube.com/watch?v=jfEKIRYL-_4",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "Video URL supplied by the user; performer confirmed by the user as Iku Hoshifuri.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M030",
