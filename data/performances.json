@@ -1201,5 +1201,49 @@
       }
     ],
     "sourceNote": "Performance details transcribed from the YouTube description supplied by the user."
+  },
+  {
+    "id": "P080",
+    "songId": "S015",
+    "title": "Kimi ga Iru",
+    "performers": [
+      "Isla Coleman",
+      "Kaya Nishikino",
+      "Ran Tsukiha",
+      "Yuno Hanaki",
+      "Iku Hoshifuri",
+      "Shiki Miyoshino",
+      "Ami Amami",
+      "Raki Kazuki",
+      "Miuna Usako",
+      "Kou Mariya"
+    ],
+    "type": "Group cover",
+    "videoId": "cOr5YlZn_Iw",
+    "url": "https://www.youtube.com/watch?v=cOr5YlZn_Iw",
+    "publishedAt": "2024-03-09",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Mix & Master",
+        "people": [
+          "PliXoR"
+        ]
+      },
+      {
+        "role": "MV",
+        "people": [
+          "Ran Tsukiha",
+          "Miuna Usako"
+        ]
+      },
+      {
+        "role": "Planning, Illustration, Tuning & Timing",
+        "people": [
+          "Kaya Nishikino"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user. Cross-agency collaboration: Production kawaii, PRISM Project, PixelLink, and V4Mirai."
   }
 ]
