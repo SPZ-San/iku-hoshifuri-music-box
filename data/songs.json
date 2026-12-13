@@ -308,7 +308,11 @@
       "I_h5YGS2NqA"
     ],
     "status": "verified",
-    "sourceNote": "YouTube video URL(s) supplied by the user on 2026-12-05."
+    "sourceNote": "YouTube video URL and performer list verified against the description supplied by the user on 2026-12-13.",
+    "performers": [
+      "Aoi Tokimori",
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "S029",
