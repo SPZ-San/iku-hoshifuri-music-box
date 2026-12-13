@@ -195,11 +195,14 @@
   {
     "id": "M022",
     "title": "So...did you survive TADC episode 8?",
-    "type": "Short / commentary — needs review",
+    "type": "Short cover",
     "videoId": "3EnBNuO6H-w",
-    "url": "https://www.youtube.com/watch?v=3EnBNuO6H-w",
+    "url": "https://youtu.be/3EnBNuO6H-w",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M023",
