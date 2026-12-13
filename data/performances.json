@@ -1767,5 +1767,18 @@
       }
     ],
     "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
+  },
+  {
+    "id": "P085",
+    "songId": "S007",
+    "title": "A parasocial bubble, if you pop then you'll see...",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Original short",
+    "videoId": "tAW4ZUyAf8w",
+    "url": "https://www.youtube.com/shorts/tAW4ZUyAf8w",
+    "status": "verified",
+    "sourceNote": "Short video URL supplied directly by the user; associated with the existing Artificial entry."
   }
 ]
