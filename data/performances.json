@@ -1187,7 +1187,40 @@
     "videoId": "8U-ooqmOrI8",
     "url": "https://www.youtube.com/watch?v=8U-ooqmOrI8",
     "publishedAt": "2021-05-30",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Lyrics & Vocals",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      },
+      {
+        "role": "Composition & Music Production",
+        "people": [
+          "KODOMOi"
+        ]
+      },
+      {
+        "role": "Mastering",
+        "people": [
+          "PLEEG"
+        ]
+      },
+      {
+        "role": "Artwork",
+        "people": [
+          "Harrychou"
+        ]
+      },
+      {
+        "role": "Lyrics Video",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   },
   {
     "id": "P074",
