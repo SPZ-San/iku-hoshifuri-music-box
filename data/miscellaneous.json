@@ -240,11 +240,14 @@
   {
     "id": "M027",
     "title": "Replicant – Yorushika",
-    "type": "Cover clip — needs review",
+    "type": "Cover clip",
     "videoId": "QJh7JD2LxQA",
     "url": "https://www.youtube.com/watch?v=QJh7JD2LxQA",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "Video URL supplied by the user; performer confirmed by the user as Iku Hoshifuri.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M028",
