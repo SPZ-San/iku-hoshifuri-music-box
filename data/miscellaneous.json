@@ -26,7 +26,10 @@
     "videoId": "tAW4ZUyAf8w",
     "url": "https://www.youtube.com/shorts/tAW4ZUyAf8w",
     "status": "verified",
-    "sourceNote": "Video URL supplied directly by the user."
+    "sourceNote": "Performer matched to the existing verified performance record P085 for the same video ID (tAW4ZUyAf8w).",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M004",
