@@ -231,11 +231,14 @@
   {
     "id": "M025",
     "title": "My favorite NTR song",
-    "type": "Short / commentary — needs review",
+    "type": "Short cover",
     "videoId": "3twTTgQBlXc",
     "url": "https://www.youtube.com/watch?v=3twTTgQBlXc",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "Classified as music/cover under the user's rule: Iku's content is not commentary unless explicitly identified by the user.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M026",
