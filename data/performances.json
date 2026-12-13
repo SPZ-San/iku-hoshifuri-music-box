@@ -1350,5 +1350,45 @@
       }
     ],
     "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user. The video title is 'DARE MO GA ME WO'; the description identifies the song as 'Idol' by YOASOBI from Oshi no Ko."
+  },
+  {
+    "id": "P084",
+    "songId": "S040",
+    "title": "Nippon Egao Hyakkei",
+    "performers": [
+      "Iku Hoshifuri",
+      "GX Aura",
+      "Mozumi Pichi",
+      "Airi Viridis"
+    ],
+    "type": "Group cover",
+    "videoId": "WucO30-FWww",
+    "url": "https://www.youtube.com/watch?v=WucO30-FWww",
+    "publishedAt": "2025-08-02",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Momoiro Clover Z"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Iku Hoshifuri",
+          "GX Aura",
+          "Mozumi Pichi",
+          "Airi Viridis"
+        ]
+      },
+      {
+        "role": "Mix & Video",
+        "people": [
+          "Kuroki and team"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   }
 ]
