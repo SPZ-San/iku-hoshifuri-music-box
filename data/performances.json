@@ -802,7 +802,41 @@
     "videoId": "jtXnLpTTdJU",
     "url": "https://www.youtube.com/watch?v=jtXnLpTTdJU",
     "publishedAt": "2021-10-23",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Song",
+        "people": [
+          "Hitoshizuku-P",
+          "Yama△"
+        ]
+      },
+      {
+        "role": "Character Art",
+        "people": [
+          "Wuuwungan_"
+        ]
+      },
+      {
+        "role": "Movie",
+        "people": [
+          "Risymian"
+        ]
+      },
+      {
+        "role": "Background Art",
+        "people": [
+          "Lure_in_Wish"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   },
   {
     "id": "P056",
