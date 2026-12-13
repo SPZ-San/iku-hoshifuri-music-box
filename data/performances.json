@@ -956,7 +956,7 @@
   {
     "id": "P064",
     "songId": "S072",
-    "title": "僕は依存症 (I am Addicted) / by MikitoP & Eshikara〖Iku Hoshifuri & Non Anon Cover〗",
+    "title": "僕は依存症 (I am Addicted)",
     "performers": [
       "Iku Hoshifuri",
       "Non Anon"
@@ -966,7 +966,41 @@
     "url": "https://www.youtube.com/watch?v=A5_2pq3mXRI",
     "publishedAt": "2023-10-14",
     "status": "verified",
-    "sourceNote": "Video URL supplied by the user; full duet cover. Iku's channel short description points viewers to this full video."
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user.",
+    "credits": [
+      {
+        "role": "Original Song & Text Animations",
+        "people": [
+          "MikitoP",
+          "Eshikara"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Suponjiii"
+        ]
+      },
+      {
+        "role": "Harm Guides",
+        "people": [
+          "Miori Celesta"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Iku Hoshifuri",
+          "Non Anon"
+        ]
+      },
+      {
+        "role": "Art & Video",
+        "people": [
+          "Non Anon"
+        ]
+      }
+    ]
   },
   {
     "id": "P065",
