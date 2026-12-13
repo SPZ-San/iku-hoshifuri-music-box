@@ -19,9 +19,9 @@
 <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="archive.html">Archive</a><a class="active" href="schedule.html">Schedule</a><a href="about.html">About</a><a href="feedback.html">Feedback</a></nav>
 </header>
 <main>
-<p class="eyebrow">A Weekly Lineup</p>
+<p class="eyebrow">A Monthly Lineup</p>
 <h1>PRIMA Project<br>Schedule</h1>
-<p class="intro">A little space filled with familiar faces and exciting moments. Discover upcoming livestreams and Premieres, catch up with PRIMA Project talents, and see what each week has in store.</p>
+<p class="intro">A little space filled with familiar faces and exciting moments. Discover upcoming livestreams and Premieres, catch up with PRIMA Project talents, and see what each month has in store.</p>
 <p class="section-label">01 · Select a group</p>
 <div id="groupGrid" class="group-grid" aria-label="Talent groups"></div>
 <section class="talent-panel" aria-label="Select a talent">
@@ -100,27 +100,25 @@ function renderSchedule(){
  const nyoriTalentIds=allNyori?talents.filter(item=>item.groupId==="nyori-sisters"||item.id==="iku-hoshifuri").map(item=>item.id):[];
  const primaTalentIds=allPrima?talents.filter(item=>groups.find(group=>group.id===item.groupId)?.section!=="special").map(item=>item.id):allNyori?nyoriTalentIds:[selectedTalent];
  const now=new Date();
- // Show the current Monday–Sunday week, including the six days before today.
- const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- const daysSinceMonday=(weekStart.getDay()+6)%7;
- weekStart.setDate(weekStart.getDate()-daysSinceMonday);
- const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+7);
+ // Show the full current calendar month, from its first day to the first day of next month.
+ const monthStart=new Date(now.getFullYear(),now.getMonth(),1);
+ const monthEnd=new Date(now.getFullYear(),now.getMonth()+1,1);
  const upcoming=events.filter(event=>{
   const date=eventDate(event);
   const isLive=event.eventStatus==="live"||event.isLiveNow===true;
   const lateWaitingRoom=event.eventType==="livestream"&&event.eventStatus==="upcoming"&&date&&date<=now&&now-date<=12*60*60*1000;
-  return primaTalentIds.includes(event.talentId)&&event.url&&date&&((isLive)||(date>=weekStart&&date<weekEnd&&date>now)||lateWaitingRoom);
+  return primaTalentIds.includes(event.talentId)&&event.url&&date&&((isLive)||(date>=monthStart&&date<monthEnd&&date>now)||lateWaitingRoom);
  }).sort((a,b)=>{
   const aLive=a.eventStatus==="live"||a.isLiveNow===true;
   const bLive=b.eventStatus==="live"||b.isLiveNow===true;
   return aLive!==bLive?(aLive?-1:1):eventDate(a)-eventDate(b);
  });
- const weekLabel=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short"}).format(weekStart)+" – "+new Intl.DateTimeFormat(undefined,{day:"numeric",month:"long",year:"numeric"}).format(new Date(weekEnd.getTime()-1));
+ const monthLabel=new Intl.DateTimeFormat(undefined,{day:"numeric",month:"long"}).format(monthStart)+" – "+new Intl.DateTimeFormat(undefined,{day:"numeric",month:"long",year:"numeric"}).format(new Date(monthEnd.getTime()-1));
  const activeCount=upcoming.filter(event=>event.eventStatus==="live"||event.isLiveNow===true).length;const futureEvents=upcoming.length-activeCount;
  const liveCount=upcoming.filter(event=>(event.eventType||"livestream")==="livestream").length;const premiereCount=upcoming.filter(event=>event.eventType==="premiere").length;
  const scheduleName=allPrima?"All PRIMA Project talents":allNyori?"All Nyori Sisters talents":talent.name;
- rangeLabel.textContent=scheduleName+" · "+(activeCount?activeCount+" live now · ":"")+futureEvents+" upcoming event(s) ("+liveCount+" livestream, "+premiereCount+" Premiere) · "+weekLabel;
- if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams or Premieres have been announced for <strong>"+escapeHTML(scheduleName)+"</strong> for the current Monday–Sunday week ("+escapeHTML(weekLabel)+").";return;}
+ rangeLabel.textContent=scheduleName+" · "+(activeCount?activeCount+" live now · ":"")+futureEvents+" upcoming event(s) ("+liveCount+" livestream, "+premiereCount+" Premiere) · "+monthLabel;
+ if(!upcoming.length){content.className="no-events";content.innerHTML="No upcoming livestreams or Premieres have been announced for <strong>"+escapeHTML(scheduleName)+"</strong> for the current month ("+escapeHTML(monthLabel)+").";return;}
  const dayGroups=[];
  upcoming.forEach(event=>{
   const date=eventDate(event);
