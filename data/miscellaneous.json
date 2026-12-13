@@ -272,11 +272,14 @@
   {
     "id": "M030",
     "title": "The sudden switch up mid song",
-    "type": "Short / music clip — needs review",
+    "type": "Short / music clip",
     "videoId": "SO3EeKu-2L8",
     "url": "https://www.youtube.com/watch?v=SO3EeKu-2L8",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "Video URL supplied by the user; performer confirmed by the user as Iku Hoshifuri.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M031",
