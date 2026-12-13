@@ -175,7 +175,10 @@
     "videoId": "jAcAPCzaKng",
     "url": "https://www.youtube.com/watch?v=jAcAPCzaKng",
     "status": "verified",
-    "sourceNote": "Video ID and exact title verified against the official Iku Hoshifuri YouTube channel."
+    "sourceNote": "Video ID and title matched to the official Iku Hoshifuri YouTube channel Shorts listing; performer identified as Iku Hoshifuri.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M021",
