@@ -397,10 +397,13 @@
   {
     "id": "M042",
     "title": "# Yoasobi's Idol is great but...Queen bee's MEPHISTO stole my heart [#oshinoko]",
-    "type": "Short / commentary",
+    "type": "Short cover",
     "videoId": "YWIWE5GbeDg",
     "url": "https://www.youtube.com/watch?v=YWIWE5GbeDg",
     "status": "verified",
-    "sourceNote": "YouTube video URL and title supplied by the user on 2026-12-05."
+    "sourceNote": "Classified as music/cover under the user's rule: Iku's content is not commentary unless explicitly identified by the user.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   }
 ]
