@@ -1237,7 +1237,38 @@
     "videoId": "3I-E7LcHaSw",
     "url": "https://www.youtube.com/watch?v=3I-E7LcHaSw",
     "publishedAt": "2021-05-28",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Vocals",
+        "people": [
+          "Luto Araka",
+          "Iku Hoshifuri",
+          "Aoi Tokimori",
+          "Rita Kamishiro",
+          "Meno Ibuki"
+        ]
+      },
+      {
+        "role": "Artwork",
+        "people": [
+          "プリンアラモード"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Keinoaza"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "楠木桂馬"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   },
   {
     "id": "P075",
