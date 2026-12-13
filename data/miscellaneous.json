@@ -201,11 +201,14 @@
   {
     "id": "M023",
     "title": "Panic! In static! Out manic!",
-    "type": "Short — needs review",
+    "type": "Short cover",
     "videoId": "KCPEsFZWgDY",
     "url": "https://www.youtube.com/watch?v=KCPEsFZWgDY",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "Video URL supplied by the user; performer confirmed by the user as Iku Hoshifuri.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M024",
