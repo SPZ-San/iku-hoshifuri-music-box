@@ -1312,13 +1312,54 @@
     "songId": "S082",
     "title": "NATSU☆Shiyouze! (NATSU☆しようぜ!)",
     "performers": [
-      "PRISM Project Gen 1–2"
+      "Rita Kamishiro",
+      "Luto Araka",
+      "Aoi Tokimori",
+      "Iku Hoshifuri",
+      "Meno Ibuki"
     ],
     "type": "Group cover",
     "videoId": "NAT1EOgsR44",
     "url": "https://www.youtube.com/watch?v=NAT1EOgsR44",
     "publishedAt": "2021-06-20",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "IDOLiSH7"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Rita Kamishiro",
+          "Luto Araka",
+          "Aoi Tokimori",
+          "Iku Hoshifuri",
+          "Meno Ibuki"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "工藤える"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "Tokyo Terrace Music Production"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "Rita Kamishiro"
+        ]
+      }
+    ],
+    "sourceNote": "Credits transcribed from the YouTube description supplied by the user. Original song: NATSUしようぜ！ by IDOLiSH7; instrumental by Tokyo Terrace Music Production; illustration by 工藤える; video by Rita Kamishiro."
   },
   {
     "id": "P076",
