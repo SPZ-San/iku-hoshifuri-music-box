@@ -1128,5 +1128,56 @@
     "videoId": "sszuhOE1o6o",
     "url": "https://www.youtube.com/watch?v=sszuhOE1o6o",
     "status": "verified"
+  },
+  {
+    "id": "P078",
+    "songId": "S003",
+    "title": "PRISM no youni (2.0 version)",
+    "performers": [
+      "All PRISM Project agents"
+    ],
+    "type": "Original song",
+    "videoId": "uv-3PJDGnNQ",
+    "url": "https://www.youtube.com/watch?v=uv-3PJDGnNQ",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Producer",
+        "people": [
+          "Lost"
+        ]
+      },
+      {
+        "role": "Lyrics",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "KenForce Music"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "All PRISM Project agents"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "ENVATO elements"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Credits transcribed from the YouTube video description supplied by the user. The description's 11/4 edit corrects the mixer credit to KenForce Music."
   }
 ]
