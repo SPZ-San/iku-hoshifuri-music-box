@@ -1143,7 +1143,7 @@
   {
     "id": "P071",
     "songId": "S078",
-    "title": "[Cover] 思想犯 (Thought Crime) – Yorushika [Iku Hoshifuri]",
+    "title": "Thought Crime - Yorushika 🔪",
     "performers": [
       "Iku Hoshifuri"
     ],
@@ -1151,7 +1151,16 @@
     "videoId": "Cv4soFBRdxA",
     "url": "https://www.youtube.com/watch?v=Cv4soFBRdxA",
     "status": "verified",
-    "publishedAt": "2026-01-28"
+    "publishedAt": "2026-01-28",
+    "credits": [
+      {
+        "role": "All production",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance title and production credit transcribed from the YouTube description supplied by the user."
   },
   {
     "id": "P072",
