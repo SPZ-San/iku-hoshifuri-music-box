@@ -1005,7 +1005,7 @@
   {
     "id": "P065",
     "songId": "S073",
-    "title": "High School Musical - We're All In This Together〖Iku Hoshifuri x Non Anon Cover〗",
+    "title": "We're All In This Together",
     "performers": [
       "Iku Hoshifuri",
       "Non Anon"
@@ -1015,7 +1015,40 @@
     "url": "https://www.youtube.com/watch?v=lVCzSALZrHY",
     "publishedAt": "2023-05-29",
     "status": "verified",
-    "sourceNote": "Video URL supplied by the user."
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user.",
+    "credits": [
+      {
+        "role": "Vocals",
+        "people": [
+          "Iku Hoshifuri",
+          "Non Anon"
+        ]
+      },
+      {
+        "role": "Tune / Time",
+        "people": [
+          "esther.exe"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Timothy Alv (東京テラス Music Production)"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "niqte"
+        ]
+      },
+      {
+        "role": "Scuff Art",
+        "people": [
+          "Non Anon"
+        ]
+      }
+    ]
   },
   {
     "id": "P066",
