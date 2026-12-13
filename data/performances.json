@@ -1179,5 +1179,27 @@
       }
     ],
     "sourceNote": "Credits transcribed from the YouTube video description supplied by the user. The description's 11/4 edit corrects the mixer credit to KenForce Music."
+  },
+  {
+    "id": "P079",
+    "songId": "S014",
+    "title": "Fly-Day China Town",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "bIJj0e9srzo",
+    "url": "https://www.youtube.com/watch?v=bIJj0e9srzo",
+    "publishedAt": "2024-12-18",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details transcribed from the YouTube description supplied by the user."
   }
 ]
