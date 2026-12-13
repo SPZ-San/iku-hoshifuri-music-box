@@ -1286,7 +1286,7 @@
   {
     "id": "P076",
     "songId": "S083",
-    "title": "[Project: Phantasia II] 曼珠沙華 (feat. @IkuHoshifuri)",
+    "title": "[Project: Phantasia II] 暁の姫 (feat. @IkuHoshifuri)",
     "performers": [
       "Iku Hoshifuri"
     ],
@@ -1336,9 +1336,39 @@
         "people": [
           "Marcus Ho"
         ]
+      },
+      {
+        "role": "Album Art",
+        "people": [
+          "나팔 NapaL"
+        ]
+      },
+      {
+        "role": "Logo/Jacket Design",
+        "people": [
+          "yy_artwork"
+        ]
+      },
+      {
+        "role": "Mastering",
+        "people": [
+          "plixormusic"
+        ]
+      },
+      {
+        "role": "Video Editing",
+        "people": [
+          "Len_licht"
+        ]
+      },
+      {
+        "role": "Project Organized by",
+        "people": [
+          "SpiralFlip"
+        ]
       }
     ],
-    "sourceNote": "Musical credits transcribed from the YouTube video description supplied by the user on 2026-12-05. Album: Project: Phantasia II -Blinding Dawn-.",
+    "sourceNote": "Title and credits transcribed from the YouTube video description supplied by the user on 2026-12-13. Album: Project: Phantasia II -Blinding Dawn-.",
     "displayPerformers": [
       "Iku"
     ]
