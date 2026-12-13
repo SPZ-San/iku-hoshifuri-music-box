@@ -308,11 +308,14 @@
   {
     "id": "M033",
     "title": "It's my birthday so I'm singing the best song ever heard!",
-    "type": "Short / music clip — needs review",
+    "type": "Short / music clip",
     "videoId": "9vcCam8sPRM",
     "url": "https://www.youtube.com/watch?v=9vcCam8sPRM",
     "status": "verified",
-    "sourceNote": "Video ID verified through VMedia's Iku Hoshifuri song listing; exact title and channel match."
+    "sourceNote": "Video URL supplied by the user; performer follows the user's standing instruction that Iku Hoshifuri is the default singer unless another singer is explicitly identified.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M035",
