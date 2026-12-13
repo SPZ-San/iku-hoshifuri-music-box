@@ -356,7 +356,10 @@
     "videoId": "TnprgvpHHhc",
     "url": "https://www.youtube.com/watch?v=TnprgvpHHhc",
     "status": "verified",
-    "sourceNote": "Video ID verified through VMedia's Iku Hoshifuri song listing; exact title and channel match."
+    "sourceNote": "Video URL supplied by the user; performer follows the user's standing instruction that Iku Hoshifuri is the default singer unless another singer is explicitly identified.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M040",
