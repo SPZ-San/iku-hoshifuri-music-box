@@ -1780,5 +1780,20 @@
     "url": "https://www.youtube.com/shorts/tAW4ZUyAf8w",
     "status": "verified",
     "sourceNote": "Short video URL supplied directly by the user; associated with the existing Artificial entry."
+  },
+  {
+    "id": "P086",
+    "songId": "S031",
+    "title": "Serenading you with the Kapp'n Song",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "empstudio13"
+    ],
+    "type": "Short cover",
+    "videoId": "lM08x6GQ7zM",
+    "url": "https://www.youtube.com/watch?v=lM08x6GQ7zM",
+    "status": "verified",
+    "publishedAt": "2024-05-15"
   }
 ]
