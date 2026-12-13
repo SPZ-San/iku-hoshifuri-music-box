@@ -219,11 +219,14 @@
   {
     "id": "M024",
     "title": "What Aiscream flavor are you?",
-    "type": "Short / commentary — needs review",
+    "type": "Short cover",
     "videoId": "mUsDepQwbco",
     "url": "https://www.youtube.com/watch?v=mUsDepQwbco",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "User confirmed the default classification rule: Iku's content is music/cover unless the user explicitly identifies it as commentary.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M025",
