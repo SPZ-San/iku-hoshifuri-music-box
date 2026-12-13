@@ -107,7 +107,10 @@
     "videoId": "g_RQMyaKBis",
     "url": "https://www.youtube.com/watch?v=g_RQMyaKBis",
     "status": "verified",
-    "sourceNote": "Video ID matched to the indexed video titled 'My coconuts' with Iku Hoshifuri channel description; cross-checked against public video metadata."
+    "sourceNote": "Video ID matched to the indexed video titled 'My coconuts' with Iku Hoshifuri channel description; cross-checked against public video metadata.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M013",
