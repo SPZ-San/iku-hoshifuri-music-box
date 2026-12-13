@@ -120,8 +120,17 @@ async function snapshot(page, url, viewport, screenshotName) {
         const candidate = await snapshot(candidatePage, candidateUrl + path, viewport, `refactor-${pageName}-${viewport.name}.png`);
         for (const selector of selectors) {
           if (!baseline[selector] && !candidate[selector]) continue;
+          // Schedule event cards and paragraph counts are data-dependent:
+          // the candidate intentionally displays the full month while the baseline
+          // displays only the current week. Keep CSS comparisons for shared elements,
+          // but do not treat these expected content-count/presence changes as layout regressions.
+          const monthlyScheduleContent =
+            path === "/schedule.html" &&
+            (selector === "main p" || selector === ".event");
           if (!baseline[selector] || !candidate[selector]) {
-            differences.push({ viewport: viewport.name, path, selector, issue: "element exists in only one version" });
+            if (!monthlyScheduleContent) {
+              differences.push({ viewport: viewport.name, path, selector, issue: "element exists in only one version" });
+            }
             continue;
           }
           // The Feedback link is an intentional navigation addition in this PR.
@@ -129,7 +138,7 @@ async function snapshot(page, url, viewport, screenshotName) {
           // anchor count or the nav's naturally expanded desktop width as regressions.
           const isNavigationLinks = selector === "header nav a";
           const isNavigationContainer = selector === "header nav";
-          if (!isNavigationLinks && baseline[selector].count !== candidate[selector].count) {
+          if (!isNavigationLinks && !monthlyScheduleContent && baseline[selector].count !== candidate[selector].count) {
             differences.push({
               viewport: viewport.name, path, selector,
               issue: "element count differs",
