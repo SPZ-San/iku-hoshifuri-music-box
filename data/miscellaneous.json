@@ -243,11 +243,14 @@
   {
     "id": "M026",
     "title": "What the Chiikawa lyrics actually mean!",
-    "type": "Short / commentary — needs review",
+    "type": "Short cover",
     "videoId": "cusaYrK7kiM",
     "url": "https://www.youtube.com/watch?v=cusaYrK7kiM",
     "status": "verified",
-    "sourceNote": "YouTube video URL supplied by the user on 2026-12-05; mapped in the same order as the 12 titles requested for verification."
+    "sourceNote": "Classified as music/cover under the user's rule: Iku's content is not commentary unless explicitly identified by the user.",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M027",
