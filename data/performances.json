@@ -1245,5 +1245,46 @@
       }
     ],
     "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user. Cross-agency collaboration: Production kawaii, PRISM Project, PixelLink, and V4Mirai."
+  },
+  {
+    "id": "P081",
+    "songId": "S028",
+    "title": "Love me do!!",
+    "performers": [
+      "Aoi Tokimori",
+      "Iku Hoshifuri"
+    ],
+    "type": "Collaboration cover",
+    "videoId": "I_h5YGS2NqA",
+    "url": "https://www.youtube.com/watch?v=I_h5YGS2NqA",
+    "publishedAt": "2026-09-12",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Mellowcle"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Adhiew"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "雨街"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "AkiraMV"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   }
 ]
