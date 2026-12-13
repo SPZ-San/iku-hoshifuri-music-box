@@ -1322,5 +1322,33 @@
       }
     ],
     "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
+  },
+  {
+    "id": "P083",
+    "songId": "S039",
+    "title": "Idol",
+    "performers": [
+      "Iku Hoshifuri"
+    ],
+    "type": "Solo cover",
+    "videoId": "FLKXY_peSU0",
+    "url": "https://www.youtube.com/watch?v=FLKXY_peSU0",
+    "publishedAt": "2023-06-14",
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      },
+      {
+        "role": "Assets",
+        "people": [
+          "うさねこメモリー (Usanekomemory)"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user. The video title is 'DARE MO GA ME WO'; the description identifies the song as 'Idol' by YOASOBI from Oshi no Ko."
   }
 ]
