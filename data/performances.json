@@ -1117,7 +1117,28 @@
     "videoId": "bj9-qj7GASs",
     "url": "https://www.youtube.com/watch?v=bj9-qj7GASs",
     "publishedAt": "2022-07-07",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Mix & Vocals",
+        "people": [
+          "Pina Pengin"
+        ]
+      },
+      {
+        "role": "Art & Video",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "たなばたさま カラオケ（F Major）"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user."
   },
   {
     "id": "P071",
