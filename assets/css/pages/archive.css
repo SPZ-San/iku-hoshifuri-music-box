@@ -1003,3 +1003,23 @@ body.player-bar-hidden .music-player{
 /* Published audio collection */
 .published-audio-card audio{display:block;width:100%;max-width:420px;height:40px;margin-top:14px}
 
+
+
+/* Individual performance entries: one card per published video */
+.performance-card{min-width:0}
+.performance-card .song-card-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,34%);gap:18px;align-items:center}
+.performance-card .song-card-content{min-width:0}
+.performance-card .song-top{align-items:flex-start;gap:12px}
+.performance-card .song-top h3{overflow-wrap:anywhere}
+.performance-card .song-meta{margin:7px 0;color:#cfc0df;font-size:12px;line-height:1.55}
+.parent-song-label{color:#f3b8dc;font-weight:700}
+.performance-meta{margin:5px 0;color:#f1d8eb;font-size:12px;line-height:1.5}
+.performance-duration{margin:7px 0;color:#bfaecf;font-size:11px}
+.performance-thumbnail{width:100%;max-width:none;aspect-ratio:16/9;overflow:hidden}
+.performance-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
+.performance-card .video-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.performance-card .performance-missing-link{font-size:11px;color:#c7b5d5}
+@media(max-width:700px){
+  .performance-card .song-card-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .performance-card .performance-thumbnail{width:100%;max-width:none}
+}
