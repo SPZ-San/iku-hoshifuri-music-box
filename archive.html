@@ -427,13 +427,12 @@
       songGrid.innerHTML = filtered.map(entry => {
         const related = entry.performances || [];
         const categoryText = (entry.categories || [entry.category || "misc"]).map(categoryLabel).join(" · ");
-        const renderedIds = new Set();
+        const relatedVideoIds = new Set(related.map(performance => performance.videoId).filter(Boolean));
         const performanceCards = related.filter(performance =>
           !query || [performance.title, performance.type, ...(performance.performers || []), entry.title, entry.id]
             .join(" ").toLowerCase().includes(query)
         ).map(performance => {
           const videoId = performance.videoId || "";
-          if (videoId) renderedIds.add(videoId);
           const title = performance.title || entry.title || "Untitled performance";
           const people = (performance.displayPerformers || performance.performers || []).join(", ");
           const verified = performance.status === "verified" && Boolean(videoId);
@@ -462,7 +461,7 @@
             links + '</div>' + thumb + '</div></article>';
         }).join("");
 
-        const orphanIds = getEntryVideoIds(entry).filter(videoId => !renderedIds.has(videoId));
+        const orphanIds = getEntryVideoIds(entry).filter(videoId => !relatedVideoIds.has(videoId));
         const orphanCards = orphanIds.map(videoId => {
           const title = entry.title || "Untitled video";
           const verified = entry.status === "verified";
