@@ -1014,7 +1014,6 @@ body.player-bar-hidden .music-player{
 .performance-card .song-meta{margin:7px 0;color:#cfc0df;font-size:12px;line-height:1.55}
 .parent-song-label{color:#f3b8dc;font-weight:700}
 .performance-meta{margin:5px 0;color:#f1d8eb;font-size:12px;line-height:1.5}
-.performance-duration{margin:7px 0;color:#bfaecf;font-size:11px}
 .performance-thumbnail{width:100%;max-width:none;aspect-ratio:16/9;overflow:hidden}
 .performance-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
 .performance-card .video-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
