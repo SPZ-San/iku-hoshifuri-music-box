@@ -61,10 +61,15 @@
   {
     "id": "M006",
     "title": "I'll be counting sheep...",
-    "type": "Original short",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "type": "Short Cover",
+    "videoId": "5D9M2JWKsUw",
+    "url": "https://youtu.be/5D9M2JWKsUw",
+    "status": "verified",
+    "performers": [
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Ibuki Meno"
+    ]
   },
   {
     "id": "M007",
