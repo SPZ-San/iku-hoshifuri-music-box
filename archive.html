@@ -436,8 +436,6 @@
           const title = performance.title || entry.title || "Untitled performance";
           const people = (performance.displayPerformers || performance.performers || []).join(", ");
           const verified = performance.status === "verified" && Boolean(videoId);
-          const duration = performance.duration || (Number.isFinite(performance.durationSeconds)
-            ? formatPlayerTime(performance.durationSeconds) : "");
           const thumb = videoId
             ? '<button class="song-thumbnail performance-thumbnail play-thumbnail" type="button" data-video-id="' + escapeHTML(videoId) +
               '" data-title="' + escapeHTML(title) + '" aria-label="Play ' + escapeHTML(title) + '">' +
@@ -455,7 +453,6 @@
             '<div class="song-top"><h3>' + escapeHTML(title) + '</h3><span class="song-id">' + escapeHTML(performance.id || entry.id) + '</span></div>' +
             '<p class="song-meta"><span class="parent-song-label">Song:</span> ' + escapeHTML(entry.title) + ' · ' + escapeHTML(categoryText) + '</p>' +
             (details ? '<p class="performance-meta">' + details + '</p>' : '') +
-            '<p class="performance-duration">Duration: ' + (duration ? escapeHTML(duration) : 'Not recorded') + '</p>' +
             '<span class="status ' + (verified ? 'verified' : 'review') + '">' +
             (verified ? 'Video verified' : (videoId ? 'Video needs review' : 'Video link not recorded')) + '</span>' +
             links + '</div>' + thumb + '</div></article>';
@@ -465,34 +462,43 @@
         const orphanCards = orphanIds.map(videoId => {
           const title = entry.title || "Untitled video";
           const verified = entry.status === "verified";
+          const details = [entry.type, ...(entry.displayPerformers || entry.performers || [])].filter(Boolean).join(" · ");
           return '<article class="song-card performance-card"><div class="song-card-layout"><div class="song-card-content">' +
             '<div class="song-top"><h3>' + escapeHTML(title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
-            '<p class="song-meta">' + escapeHTML(categoryText) + '</p><p class="performance-duration">Duration: Not recorded</p>' +
-            '<span class="status ' + (verified ? 'verified' : 'review') + '">' + (verified ? 'Video verified' : 'Video needs review') + '</span>' +
-            '<div class="video-links"><button class="play-in-player" type="button" data-video-id="' + escapeHTML(videoId) +
+            '<p class="song-meta">' + escapeHTML(categoryText) + '</p>' +
+            (details ? '<p class="performance-meta">' + escapeHTML(details) + '</p>' : '<p class="performance-meta">Performance details not recorded</p>') +
+            '<span class="status ' + (verified ? 'verified' : 'review') + '">' + (verified ? 'Video verified' : (videoId ? 'Video needs review' : 'Video link not recorded')) + '</span>' +
+            (videoId ? '<div class="video-links"><button class="play-in-player" type="button" data-video-id="' + escapeHTML(videoId) +
             '" data-title="' + escapeHTML(title) + '">Play here ▶</button><a class="video-link" href="https://www.youtube.com/watch?v=' +
-            encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div>' +
-            '<button class="song-thumbnail performance-thumbnail play-thumbnail" type="button" data-video-id="' + escapeHTML(videoId) +
+            encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>' : '<div class="video-links"><span class="performance-missing-link">Video link not recorded</span></div>') +
+            '</div>' + (videoId ? '<button class="song-thumbnail performance-thumbnail play-thumbnail" type="button" data-video-id="' + escapeHTML(videoId) +
             '" data-title="' + escapeHTML(title) + '" aria-label="Play ' + escapeHTML(title) + '">' +
-            '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button></div></article>';
+            '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button>' : '<div class="song-thumbnail-placeholder">✦<span>No preview</span></div>') +
+            '</div></article>';
         }).join("");
         if (related.length) return performanceCards + orphanCards;
         const videoIds = getEntryVideoIds(entry);
-        const videoId = videoIds[0] || "";
-        const verified = entry.status === "verified" && Boolean(videoId);
-        const links = videoId ? '<div class="video-links"><button class="play-in-player" type="button" data-video-id="' +
-          escapeHTML(videoId) + '" data-title="' + escapeHTML(entry.title) + '">Play here ▶</button><a class="video-link" href="https://www.youtube.com/watch?v=' +
-          encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>' : "";
-        const thumb = videoId ? '<button class="song-thumbnail performance-thumbnail play-thumbnail" type="button" data-video-id="' +
-          escapeHTML(videoId) + '" data-title="' + escapeHTML(entry.title) + '"><img src="https://i.ytimg.com/vi/' +
-          encodeURIComponent(videoId) + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button>' :
-          '<div class="song-thumbnail-placeholder">✦<span>No preview</span></div>';
-        return '<article class="song-card performance-card"><div class="song-card-layout"><div class="song-card-content">' +
-          '<div class="song-top"><h3>' + escapeHTML(entry.title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
-          '<p class="song-meta">' + escapeHTML(categoryText) + '</p><p class="performance-duration">Duration: Not recorded</p>' +
-          '<span class="status ' + (verified ? 'verified' : 'review') + '">' +
-          (verified ? 'Video verified' : (videoId ? 'Video needs review' : 'Video link not recorded')) + '</span>' +
-          links + '</div>' + thumb + '</div></article>';
+        const fallbackIds = videoIds.length ? videoIds : [""];
+        return fallbackIds.map(videoId => {
+          const verified = entry.status === "verified" && Boolean(videoId);
+          const title = entry.title || "Untitled video";
+          const details = [entry.type, ...(entry.displayPerformers || entry.performers || [])].filter(Boolean).join(" · ");
+          const links = videoId ? '<div class="video-links"><button class="play-in-player" type="button" data-video-id="' +
+            escapeHTML(videoId) + '" data-title="' + escapeHTML(title) + '">Play here ▶</button><a class="video-link" href="https://www.youtube.com/watch?v=' +
+            encodeURIComponent(videoId) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>' :
+            '<div class="video-links"><span class="performance-missing-link">Video link not recorded</span></div>';
+          const thumb = videoId ? '<button class="song-thumbnail performance-thumbnail play-thumbnail" type="button" data-video-id="' +
+            escapeHTML(videoId) + '" data-title="' + escapeHTML(title) + '"><img src="https://i.ytimg.com/vi/' +
+            encodeURIComponent(videoId) + '/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"></button>' :
+            '<div class="song-thumbnail-placeholder">✦<span>No preview</span></div>';
+          return '<article class="song-card performance-card"><div class="song-card-layout"><div class="song-card-content">' +
+            '<div class="song-top"><h3>' + escapeHTML(title) + '</h3><span class="song-id">' + escapeHTML(entry.id) + '</span></div>' +
+            '<p class="song-meta">' + escapeHTML(categoryText) + '</p>' +
+            (details ? '<p class="performance-meta">' + escapeHTML(details) + '</p>' : '<p class="performance-meta">Performance details not recorded</p>') +
+            '<span class="status ' + (verified ? 'verified' : 'review') + '">' +
+            (verified ? 'Video verified' : (videoId ? 'Video needs review' : 'Video link not recorded')) + '</span>' +
+            links + '</div>' + thumb + '</div></article>';
+        }).join("");
       }).join("") + filteredAudio.map(item => {
         const title = escapeHTML(item.title || "Untitled audio");
         const artist = escapeHTML(item.artist || "Unknown artist");
