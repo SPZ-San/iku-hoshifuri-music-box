@@ -548,9 +548,16 @@
           if (!performanceMap[performance.songId]) performanceMap[performance.songId] = [];
           performanceMap[performance.songId].push(performance);
         });
+        const catalogVideoIds = new Set([
+          ...songs.flatMap(song => Array.isArray(song.videoIds) ? song.videoIds : []),
+          ...performances.map(performance => performance.videoId).filter(Boolean)
+        ]);
+        const uniqueMiscellaneous = miscellaneous.filter(item =>
+          !item.videoId || !catalogVideoIds.has(item.videoId)
+        );
         entries = [
           ...songs.map(song => ({ ...song, performances: performanceMap[song.id] || [] })),
-          ...miscellaneous.map(item => ({ ...item, category: "misc" }))
+          ...uniqueMiscellaneous.map(item => ({ ...item, category: "misc" }))
         ].sort((a, b) => (a.title || "").localeCompare(b.title || "", "en", {
           sensitivity: "base",
           numeric: true
