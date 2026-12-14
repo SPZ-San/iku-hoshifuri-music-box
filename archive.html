@@ -409,7 +409,9 @@
       const query = searchInput.value.trim().toLowerCase();
       const filtered = entries.filter(entry => {
         const searchable = [entry.title, entry.id, categoryLabel(entry.category), entry.type,
-          ...(entry.performers || [])].join(" ").toLowerCase();
+          ...(entry.performers || []), ...(entry.performances || []).flatMap(performance =>
+            [performance.title, performance.type, ...(performance.performers || [])]
+          )].join(" ").toLowerCase();
         return matchesCategory(entry) && searchable.includes(query);
       });
 
