@@ -74,11 +74,14 @@
   },
   {
     "id": "M007",
-    "title": "Stay With Me",
+    "title": "Stay With Me ✨",
     "type": "Short Cover",
-    "videoId": null,
-    "url": null,
-    "status": "needs_review"
+    "videoId": "BFIUG80DkMY",
+    "url": "https://youtu.be/BFIUG80DkMY",
+    "status": "verified",
+    "performers": [
+      "Iku Hoshifuri"
+    ]
   },
   {
     "id": "M008",
