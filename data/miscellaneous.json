@@ -61,7 +61,7 @@
   {
     "id": "M006",
     "title": "I'll be counting sheep...",
-    "type": "Short Cover",
+    "type": "Original short",
     "videoId": "5D9M2JWKsUw",
     "url": "https://youtu.be/5D9M2JWKsUw",
     "status": "verified",
@@ -69,7 +69,8 @@
       "Iku Hoshifuri",
       "Aoi Tokimori",
       "Ibuki Meno"
-    ]
+    ],
+    "publishedAt": "2024-03-21"
   },
   {
     "id": "M007",
