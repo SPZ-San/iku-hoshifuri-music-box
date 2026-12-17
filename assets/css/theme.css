@@ -364,3 +364,12 @@ body[data-theme="light"] main .archive-hero .archive-hero-copy>p:last-child{
   text-shadow:none!important;
   font-weight:500!important;
 }
+
+/* LIGHT MODE — keep the five-layer star field drifting at the same pace as dark mode. */
+body[data-theme="light"] .cosmic-atmosphere{
+  animation:cosmic-stars-drift-light 95s linear infinite!important;
+}
+@keyframes cosmic-stars-drift-light{
+  from{background-position:0 0,0 0,0 0,0 0,0 0}
+  to{background-position:310px 280px,-390px 340px,460px -420px,-350px 390px,270px -310px}
+}
