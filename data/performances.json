@@ -496,7 +496,7 @@
   {
     "id": "P033",
     "songId": "S019",
-    "title": "Next Color Planet",
+    "title": "NEXT COLOR PLANET",
     "performers": [
       "Iku Hoshifuri"
     ],
@@ -504,7 +504,46 @@
     "videoId": "4kE7vesfhR4",
     "url": "https://www.youtube.com/watch?v=4kE7vesfhR4",
     "publishedAt": "2026-10-12",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Hoshimachi Suisei"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "empstudio13"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Tsukkun"
+        ]
+      },
+      {
+        "role": "3D Model / Animation",
+        "people": [
+          "ふくろういつき (Fukurou Itsuki)"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "AkiraMV"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P034",
