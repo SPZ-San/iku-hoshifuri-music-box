@@ -773,7 +773,11 @@
     ],
     "status": "verified",
     "publishedAt": "2023-07-04",
-    "originalArtist": "TeddyLoid"
+    "originalArtist": "TeddyLoid",
+    "categories": [
+      "original",
+      "collaboration"
+    ]
   },
   {
     "id": "S067",
