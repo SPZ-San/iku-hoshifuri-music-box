@@ -557,7 +557,41 @@
     "videoId": "etKIeK7DMwI",
     "url": "https://www.youtube.com/watch?v=etKIeK7DMwI",
     "publishedAt": "2025-04-20",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Mellowcle"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Hoshifuri Iku",
+          "Aoi Tokimori"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kururu"
+        ]
+      },
+      {
+        "role": "Animation",
+        "people": [
+          "Rikku-chan"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P035",
