@@ -1228,13 +1228,68 @@
     "songId": "S059",
     "title": "The Chipmunk Song (Christmas Don't Be Late)",
     "performers": [
-      "Cosmia"
+      "Iku Hoshifuri",
+      "Aoi Tokimori",
+      "Meno Ibuki"
     ],
     "type": "Group cover",
     "videoId": "daYfMBJOP9U",
     "url": "https://www.youtube.com/watch?v=daYfMBJOP9U",
     "publishedAt": "2024-12-22",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Alvin and the Chipmunks"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "empstudio13"
+        ]
+      },
+      {
+        "role": "Harm Guides",
+        "people": [
+          "Miori"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Hoshifuri Iku",
+          "Aoi Tokimori",
+          "Meno Ibuki"
+        ]
+      },
+      {
+        "role": "Dave",
+        "people": [
+          "Non Anon"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "Mio"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "Naki Kamizuki"
+        ]
+      }
+    ],
+    "sourceNote": "Credits and vocal performers transcribed from the YouTube description supplied by the user on 2026-12-17. Full/Short/Half classification not yet confirmed."
   },
   {
     "id": "P048",
