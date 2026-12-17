@@ -1115,7 +1115,55 @@
     "videoId": "PEe7ycl83Pc",
     "url": "https://www.youtube.com/watch?v=PEe7ycl83Pc",
     "publishedAt": "2025-02-10",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "IDOLiSH7 — Urashima Kenta/KoTa; Izumi Iori (CV: Masuda Toshiki) & Nanase Riku (CV: Ono Kensho)"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "empstudio13"
+        ]
+      },
+      {
+        "role": "Harmony Guides",
+        "people": [
+          "Miori"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Iku Hoshifuri",
+          "Aoi Tokimori",
+          "Ibuki Meno"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "arisuke",
+          "hrhr_rin_ta"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "Vermillion"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P068",
