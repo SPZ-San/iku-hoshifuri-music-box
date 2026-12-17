@@ -658,7 +658,43 @@
     "videoId": "4ZsLKz7Hxwk",
     "url": "https://www.youtube.com/watch?v=4ZsLKz7Hxwk",
     "publishedAt": "2023-10-22",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "GIGA"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      },
+      {
+        "role": "Guest Vocals",
+        "people": [
+          "Shiki Miyoshino",
+          "Nia Suzune"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "SUNARI VFX",
+          "Gam OI",
+          "LOOPY LAD"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Credits transcribed from the YouTube description supplied by the user on 2026-12-17. Content format still requires confirmation."
   },
   {
     "id": "P037",
