@@ -611,7 +611,49 @@
     "videoId": "voD0Cdecp7s",
     "url": "https://www.youtube.com/watch?v=voD0Cdecp7s",
     "publishedAt": "2023-10-09",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "TRIGGER (IDOLiSH7)"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "thecryax96"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Tsukkun"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Iku Hoshifuri",
+          "Rita Kamishiro",
+          "Ying Verse"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "Free Motion Background Loop",
+          "footageisland"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P043",
