@@ -758,7 +758,49 @@
     "videoId": "CJYV0vPMkBY",
     "url": "https://www.youtube.com/watch?v=CJYV0vPMkBY",
     "publishedAt": "2023-10-29",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Mitchie M"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "KenForce Music"
+        ]
+      },
+      {
+        "role": "Guest Vocals",
+        "people": [
+          "Natooji",
+          "Uten Hiyori",
+          "Amau Meiko"
+        ]
+      },
+      {
+        "role": "Assets",
+        "people": [
+          "okumono",
+          "aomaterial"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "heart video (P0bYkd4jwfY)"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Credits transcribed from the YouTube description supplied by the user on 2026-12-17, including the correction that KenForce Music is the mixer."
   },
   {
     "id": "P039",
