@@ -74,7 +74,11 @@
     ],
     "status": "verified",
     "publishedAt": "2022-09-18",
-    "originalArtist": "CircusP"
+    "originalArtist": "CircusP",
+    "categories": [
+      "original",
+      "misc"
+    ]
   },
   {
     "id": "S008",
