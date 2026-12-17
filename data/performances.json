@@ -600,14 +600,50 @@
     "performers": [
       "Iku Hoshifuri",
       "Oumiya Emma",
-      "Mako Sameshima",
-      "Nana Asteria"
+      "Nana Asteria",
+      "Mako Sameshima"
     ],
     "type": "Short Cover",
     "videoId": "YY6A4E1LuQA",
     "url": "https://www.youtube.com/watch?v=YY6A4E1LuQA",
     "publishedAt": "2023-10-08",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "KIRA"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      },
+      {
+        "role": "Guest Vocals",
+        "people": [
+          "Oumiya Emma",
+          "Nana Asteria",
+          "Mako Sameshima"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "Free Motion Background Loop",
+          "Ask Stock"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P036",
