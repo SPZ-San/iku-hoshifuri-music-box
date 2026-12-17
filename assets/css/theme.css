@@ -1,46 +1,111 @@
-/* Iku Music Box — persistent light/dark theme */
+/* Iku Music Box — refined light theme with the same celestial identity */
 html{color-scheme:dark}
 html[data-theme="light"]{color-scheme:light}
 body[data-theme="light"]{
-  color:#34243f!important;
+  --light-ink:#382348;
+  --light-ink-strong:#2d183d;
+  --light-muted:#665274;
+  --light-soft:#826c91;
+  --light-line:rgba(127,75,157,.22);
+  --light-panel:rgba(255,251,255,.88);
+  --light-panel-strong:rgba(255,255,255,.96);
+  color:var(--light-ink)!important;
   background:
-    radial-gradient(ellipse at 82% 8%,rgba(228,184,239,.38) 0,transparent 36%),
-    radial-gradient(ellipse at 10% 78%,rgba(255,204,231,.42) 0,transparent 38%),
-    linear-gradient(145deg,#fffaff 0%,#f8efff 52%,#fff4fa 100%)!important;
+    radial-gradient(ellipse at 78% 12%,rgba(190,139,226,.34) 0,transparent 34%),
+    radial-gradient(ellipse at 14% 78%,rgba(244,170,215,.3) 0,transparent 36%),
+    radial-gradient(ellipse at 52% 48%,rgba(226,205,246,.28) 0,transparent 54%),
+    linear-gradient(145deg,#fffaff 0%,#f4eaff 52%,#fff0f8 100%)!important;
+  background-attachment:fixed!important;
 }
-body[data-theme="light"]::before{opacity:.16!important}
-body[data-theme="light"] .cosmic-atmosphere{opacity:.13!important}
-body[data-theme="light"] .constellation-layer{opacity:.2!important}
+/* Keep the stars, constellations, nebula and orbit details visible in light mode. */
+body[data-theme="light"]::before{opacity:.52!important}
+body[data-theme="light"] .cosmic-atmosphere{opacity:.68!important;filter:saturate(.9)}
+body[data-theme="light"] .cosmic-atmosphere::before{opacity:.72!important}
+body[data-theme="light"] .cosmic-atmosphere::after{opacity:.58!important}
+body[data-theme="light"] .constellation-layer{opacity:.78!important}
+body[data-theme="light"] .constellation-figure{opacity:.72!important}
+body[data-theme="light"] .constellation-figure .constellation-lines{stroke:rgba(132,81,174,.58)!important}
+body[data-theme="light"] .constellation-figure .constellation-stars circle{fill:#b36acb!important;filter:drop-shadow(0 0 4px rgba(203,119,204,.6))}
+body[data-theme="light"] .moon,
+body[data-theme="light"] .artwork-nebula,
+body[data-theme="light"] .record-glow,
+body[data-theme="light"] .hero-art .orbit,
+body[data-theme="light"] .archive-hero-orbit,
+body[data-theme="light"] .archive-orbit-ring,
+body[data-theme="light"] .archive-orbit-star{opacity:.82!important}
+body[data-theme="light"] .art-star,
+body[data-theme="light"] .eyebrow-star{filter:drop-shadow(0 0 5px rgba(179,102,197,.45))}
+/* Header and navigation */
 body[data-theme="light"] header{
-  background:rgba(255,249,255,.9)!important;
-  border-bottom:1px solid rgba(164,105,190,.2)!important;
-  box-shadow:0 7px 25px rgba(104,67,125,.08)!important;
+  color:var(--light-ink-strong)!important;
+  background:linear-gradient(100deg,rgba(255,249,255,.96),rgba(247,233,255,.94) 48%,rgba(255,241,249,.96))!important;
+  border-bottom:1px solid rgba(164,105,190,.34)!important;
+  box-shadow:0 7px 25px rgba(104,67,125,.12),0 1px 0 rgba(237,139,201,.18)!important;
 }
 body[data-theme="light"] .logo,
 body[data-theme="light"] .brand-copy,
+body[data-theme="light"] .brand-copy small,
 body[data-theme="light"] nav a{color:#51345f!important}
+body[data-theme="light"] .logo span{color:#a64f91!important}
 body[data-theme="light"] nav a:hover,
-body[data-theme="light"] nav a.active{color:#b34f99!important}
+body[data-theme="light"] nav a.active{color:#a43f91!important;text-shadow:0 0 12px rgba(207,111,190,.22)!important}
+body[data-theme="light"] nav a::after{box-shadow:0 0 10px rgba(196,111,192,.42)!important}
+/* Main typography: explicit high-contrast colors for all content levels. */
 body[data-theme="light"] h1,
 body[data-theme="light"] h2,
 body[data-theme="light"] h3,
-body[data-theme="light"] .section-heading h2{color:#482c59!important;text-shadow:none!important}
+body[data-theme="light"] h4,
+body[data-theme="light"] h5,
+body[data-theme="light"] .section-heading h2,
+body[data-theme="light"] .hero h1,
+body[data-theme="light"] .archive-hero h1,
+body[data-theme="light"] .featured-copy h2,
+body[data-theme="light"] .discover-card-title,
+body[data-theme="light"] .recent-card strong,
+body[data-theme="light"] .song-card h3,
+body[data-theme="light"] .event h3,
+body[data-theme="light"] .turntable-title,
+body[data-theme="light"] .playlist-panel h2{color:#40234f!important;text-shadow:none!important}
 body[data-theme="light"] p,
+body[data-theme="light"] li,
+body[data-theme="light"] label,
+body[data-theme="light"] small,
+body[data-theme="light"] figcaption,
+body[data-theme="light"] blockquote,
 body[data-theme="light"] .description,
 body[data-theme="light"] .lead,
-body[data-theme="light"] .intro p:last-child,
+body[data-theme="light"] .intro p,
+body[data-theme="light"] .hero .description,
 body[data-theme="light"] .event-meta,
 body[data-theme="light"] .song-meta,
-body[data-theme="light"] .player-panel p{color:#695a73!important}
+body[data-theme="light"] .song-card-content,
+body[data-theme="light"] .player-panel p,
+body[data-theme="light"] .discover-card-copy,
+body[data-theme="light"] .featured-copy>p:not(.featured-kicker),
+body[data-theme="light"] .recent-heading>p,
+body[data-theme="light"] .archive-hero p:last-child,
+body[data-theme="light"] .timeline-item p,
+body[data-theme="light"] .message p,
+body[data-theme="light"] .outfit-card figcaption small,
+body[data-theme="light"] .fact small,
+body[data-theme="light"] .field-hint,
+body[data-theme="light"] .privacy-note p,
+body[data-theme="light"] .count,
+body[data-theme="light"] .song-id,
+body[data-theme="light"] .schedule-toolbar{color:#655273!important}
+body[data-theme="light"] a:not(.archive-button):not(.primary-button):not(.button):not(.video-link):not(.play-in-player):not(.open-link){color:#814a9d}
 body[data-theme="light"] .eyebrow,
 body[data-theme="light"] .section-label,
+body[data-theme="light"] .coming-soon,
 body[data-theme="light"] .day-heading,
 body[data-theme="light"] .timeline-year,
-body[data-theme="light"] .coming-soon{color:#a64f91!important;text-shadow:none!important}
-body[data-theme="light"] footer{
-  color:#776783!important;background:rgba(255,249,255,.76)!important;
-  border-top-color:rgba(164,105,190,.18)!important;
-}
+body[data-theme="light"] .featured-kicker,
+body[data-theme="light"] .discover-heading .section-label,
+body[data-theme="light"] .recent-heading .section-label,
+body[data-theme="light"] .turntable-kicker,
+body[data-theme="light"] .playlist-kicker,
+body[data-theme="light"] .panel-heading .eyebrow{color:#a04491!important;text-shadow:0 0 14px rgba(214,126,194,.2)!important}
+/* Panels and cards — soft glass with a visible lavender/pink edge. */
 body[data-theme="light"] .panel,
 body[data-theme="light"] .feature,
 body[data-theme="light"] .talent-panel,
@@ -53,50 +118,140 @@ body[data-theme="light"] .fact,
 body[data-theme="light"] .privacy-note,
 body[data-theme="light"] .no-events,
 body[data-theme="light"] .loading,
-body[data-theme="light"] .error{
-  color:#493653!important;
-  background:rgba(255,255,255,.76)!important;
-  border-color:rgba(160,111,184,.22)!important;
-  box-shadow:0 12px 32px rgba(103,69,125,.07)!important;
+body[data-theme="light"] .error,
+body[data-theme="light"] .discover-card,
+body[data-theme="light"] .featured-song,
+body[data-theme="light"] .recent-card,
+body[data-theme="light"] .home-note,
+body[data-theme="light"] .message,
+body[data-theme="light"] .note,
+body[data-theme="light"] .creator,
+body[data-theme="light"] .turntable-panel,
+body[data-theme="light"] .playlist-panel{
+  color:var(--light-ink)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(250,240,255,.86))!important;
+  border-color:rgba(157,104,184,.3)!important;
+  box-shadow:0 12px 32px rgba(103,69,125,.1),inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+body[data-theme="light"] .song-card:hover,
+body[data-theme="light"] .event:hover,
+body[data-theme="light"] .panel:hover,
+body[data-theme="light"] .outfit-card:hover,
+body[data-theme="light"] .discover-card:hover,
+body[data-theme="light"] .recent-card:hover{
+  border-color:rgba(205,105,180,.55)!important;
+  box-shadow:0 17px 38px rgba(132,78,157,.16),0 0 20px rgba(235,153,211,.13)!important;
 }
 body[data-theme="light"] .outfit-card figcaption,
 body[data-theme="light"] .fact strong,
 body[data-theme="light"] .feature h3,
 body[data-theme="light"] .panel h2,
-body[data-theme="light"] .feedback-panel h2{color:#51345f!important}
-body[data-theme="light"] .outfit-card figcaption small,
-body[data-theme="light"] .fact small,
-body[data-theme="light"] .field-hint,
-body[data-theme="light"] .privacy-note p,
-body[data-theme="light"] .count,
-body[data-theme="light"] .song-id,
-body[data-theme="light"] .schedule-toolbar{color:#796987!important}
+body[data-theme="light"] .feedback-panel h2,
+body[data-theme="light"] .song-card strong,
+body[data-theme="light"] .event strong{color:#4d2d60!important}
+body[data-theme="light"] .all-talents-note{
+  color:#88447f!important;background:rgba(250,224,243,.78)!important;
+  border-color:rgba(196,112,179,.32)!important;
+}
+/* Inputs and filter controls */
 body[data-theme="light"] input,
 body[data-theme="light"] select,
 body[data-theme="light"] textarea,
 body[data-theme="light"] .search{
-  color:#493653!important;background:#fff!important;
-  border-color:rgba(150,105,174,.3)!important;
+  color:#40234f!important;background:rgba(255,255,255,.94)!important;
+  border-color:rgba(150,105,174,.38)!important;
+  box-shadow:inset 0 1px 3px rgba(91,56,112,.04)!important;
 }
 body[data-theme="light"] input::placeholder,
 body[data-theme="light"] textarea::placeholder,
-body[data-theme="light"] .search::placeholder{color:#a294ae!important}
+body[data-theme="light"] .search::placeholder{color:#877493!important;opacity:1!important}
 body[data-theme="light"] .filter,
 body[data-theme="light"] .group-button,
 body[data-theme="light"] .talent-button,
 body[data-theme="light"] .timezone,
-body[data-theme="light"] .range-pill{
-  color:#634b70!important;background:rgba(255,255,255,.78)!important;
-  border-color:rgba(160,111,184,.28)!important;
+body[data-theme="light"] .range-pill,
+body[data-theme="light"] .video-link,
+body[data-theme="light"] .play-in-player,
+body[data-theme="light"] .open-link{
+  color:#674274!important;background:rgba(255,255,255,.88)!important;
+  border-color:rgba(160,111,184,.34)!important;
 }
 body[data-theme="light"] .filter.active,
 body[data-theme="light"] .group-button.active,
-body[data-theme="light"] .talent-button.active{
-  color:#fff!important;background:linear-gradient(110deg,#8b55bd,#d568ad)!important;
+body[data-theme="light"] .talent-button.active,
+body[data-theme="light"] .playback-modes button.active,
+body[data-theme="light"] .player-controls .playback-mode-button.active{
+  color:#fff!important;background:linear-gradient(110deg,#7548b4,#bd5ba8)!important;
+  border-color:rgba(255,255,255,.65)!important;
 }
-body[data-theme="light"] .timeline-item{border-bottom-color:rgba(150,105,174,.2)!important}
+body[data-theme="light"] .filter:hover,
+body[data-theme="light"] .group-button:hover,
+body[data-theme="light"] .talent-button:hover,
+body[data-theme="light"] .video-link:hover,
+body[data-theme="light"] .open-link:hover{color:#7d3e91!important;border-color:#cf83c4!important;background:#fff7fd!important}
+/* Distinct labels and status chips */
+body[data-theme="light"] .status.verified{color:#236b50!important;background:#e4f6ed!important;border-color:#a9ddc2!important}
+body[data-theme="light"] .status.review{color:#8a5a18!important;background:#fff2d9!important;border-color:#e8c98d!important}
+body[data-theme="light"] .event-type,
+body[data-theme="light"] .schedule-legend,
+body[data-theme="light"] .schedule-legend small{color:#654674!important}
+body[data-theme="light"] .event-type.livestream,
+body[data-theme="light"] .event-type.live{color:#9a397f!important}
+body[data-theme="light"] .timeline-item{border-bottom-color:rgba(150,105,174,.24)!important}
 body[data-theme="light"] .outfit-placeholder{background:linear-gradient(135deg,#ead8f4,#f9ddec)!important;color:#684775!important}
-body[data-theme="light"] .all-talents-note{color:#98558d!important;background:#fbeaf5!important}
+body[data-theme="light"] .about-pillars span{color:#694579!important}
+body[data-theme="light"] .about-pillars i{color:#a44c9a!important}
+body[data-theme="light"] .archive-ribbon,
+body[data-theme="light"] .archive-ribbon-mark,
+body[data-theme="light"] .archive-ribbon-moon{color:#8b4c9f!important}
+/* Archive player keeps its signature pink-magenta gradient and gains legible controls. */
+body[data-theme="light"] .music-player{
+  background:linear-gradient(100deg,#e99acb 0%,#d16caf 36%,#9b69b4 72%,#65518d 100%)!important;
+  border-color:#f7b7dc!important;
+  box-shadow:0 -10px 34px rgba(103,69,125,.2),0 -2px 16px rgba(247,160,213,.2)!important;
+}
+body[data-theme="light"] .music-player,
+body[data-theme="light"] .music-player strong,
+body[data-theme="light"] .music-player span,
+body[data-theme="light"] .music-player button{color:#fff!important}
+body[data-theme="light"] .player-controls button:not(.play-toggle){background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important}
+body[data-theme="light"] .player-controls .play-toggle{background:#fff!important;color:#8e4d91!important}
+body[data-theme="light"] .player-track-copy span,
+body[data-theme="light"] .player-status,
+body[data-theme="light"] .seek-time{color:#fff4fb!important}
+body[data-theme="light"] .player-seekbar input,
+body[data-theme="light"] .player-volume input{accent-color:#fff!important}
+/* Preserve footer and decorative detail */
+body[data-theme="light"] footer{
+  color:#655273!important;background:rgba(255,249,255,.78)!important;
+  border-top:1px solid rgba(164,105,190,.22)!important;
+}
+body[data-theme="light"] footer a{color:#814a9d!important}
+body[data-theme="light"] .hero-tags span,
+body[data-theme="light"] .featured-meta span,
+body[data-theme="light"] .turntable-chip,
+body[data-theme="light"] .vinyl-state{
+  color:#74447f!important;background:rgba(250,226,245,.78)!important;
+  border-color:rgba(192,119,185,.3)!important;
+}
+body[data-theme="light"] .vinyl-record,
+body[data-theme="light"] .mini-vinyl{box-shadow:0 0 34px rgba(171,105,194,.25)!important}
+body[data-theme="light"] .vinyl-record{background:radial-gradient(circle,#f9e9fa 0 12%,#b86bb2 13% 17%,#322344 18% 19%,#21172f 20% 62%,#8d5b9c 63% 65%,#21172f 66%)!important}
+body[data-theme="light"] .record-grooves{border-color:rgba(255,255,255,.18)!important}
+body[data-theme="light"] .record-label{background:linear-gradient(135deg,#f7c6e7,#b98bdd)!important;color:#48264f!important}
+body[data-theme="light"] .record-label span,
+body[data-theme="light"] .record-label small,
+body[data-theme="light"] .record-label i{color:#48264f!important}
+body[data-theme="light"] .art-caption,
+body[data-theme="light"] .art-credit{color:#60436e!important}
+body[data-theme="light"] .artwork-frame{box-shadow:0 0 0 1px rgba(178,111,194,.28),0 18px 48px rgba(110,69,137,.16),0 0 48px rgba(218,139,208,.16)!important}
+body[data-theme="light"] .home-note::before{background:linear-gradient(90deg,#9a61cf,#ed8bc9,#ffc1e4)!important}
+body[data-theme="light"] .archive-hero::before{opacity:.72!important}
+body[data-theme="light"] .archive-orbit-ring{border-color:rgba(159,101,190,.55)!important}
+body[data-theme="light"] .archive-orbit-note{color:#795087!important}
+body[data-theme="light"] .cosmic-atmosphere,
+body[data-theme="light"] .constellation-layer{mix-blend-mode:multiply}
+body[data-theme="light"] ::selection{color:#40234f;background:#f3c9e8}
 .theme-toggle{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:34px;padding:7px 11px;margin-left:4px;
@@ -108,7 +263,8 @@ body[data-theme="light"] .all-talents-note{color:#98558d!important;background:#f
 .theme-toggle:hover{transform:translateY(-1px);border-color:#ed8bc9;background:rgba(237,139,201,.22)}
 .theme-toggle:focus-visible{outline:2px solid #ed8bc9;outline-offset:3px}
 body[data-theme="light"] .theme-toggle{
-  color:#70426f;background:#fff;border-color:rgba(169,91,157,.32);
+  color:#70426f!important;background:rgba(255,255,255,.92)!important;
+  border-color:rgba(169,91,157,.4)!important;box-shadow:0 3px 12px rgba(103,69,125,.08)!important;
 }
 @media(max-width:700px){.theme-toggle{margin:2px 0 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
