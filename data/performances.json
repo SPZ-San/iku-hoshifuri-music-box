@@ -815,7 +815,54 @@
     "videoId": "U0CJjjGVr68",
     "url": "https://www.youtube.com/watch?v=U0CJjjGVr68",
     "publishedAt": "2023-10-28",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Official HIGE DANDism"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "Utacchaou"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Tsukkun"
+        ]
+      },
+      {
+        "role": "Guest Vocals",
+        "people": [
+          "Ami Amami",
+          "Kou Tsubame"
+        ]
+      },
+      {
+        "role": "Assets",
+        "people": [
+          "okumono",
+          "aomaterial"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "footage island"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P040",
