@@ -334,3 +334,33 @@ body[data-theme="light"] .actions .button.secondary:hover{
   border-color:rgba(198,105,167,.72)!important;
   box-shadow:0 10px 27px rgba(132,78,157,.17)!important;
 }
+
+
+/* ARCHIVE HERO — stronger light-mode text contrast */
+body[data-theme="light"] main .archive-hero{
+  background:
+    radial-gradient(ellipse at 86% 48%,rgba(221,174,235,.34),transparent 42%),
+    linear-gradient(112deg,rgba(255,250,255,.97),rgba(250,237,251,.96) 58%,rgba(250,229,244,.94))!important;
+  border-color:rgba(143,91,164,.28)!important;
+  box-shadow:0 14px 36px rgba(104,65,125,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+body[data-theme="light"] main .archive-hero .archive-hero-copy .eyebrow{
+  color:#71327f!important;
+  -webkit-text-fill-color:#71327f!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  font-weight:800!important;
+}
+body[data-theme="light"] main .archive-hero .archive-hero-copy h1{
+  color:#351744!important;
+  -webkit-text-fill-color:#351744!important;
+  opacity:1!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.85)!important;
+}
+body[data-theme="light"] main .archive-hero .archive-hero-copy>p:last-child{
+  color:#493354!important;
+  -webkit-text-fill-color:#493354!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  font-weight:500!important;
+}
