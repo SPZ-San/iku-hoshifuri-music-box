@@ -268,3 +268,69 @@ body[data-theme="light"] .theme-toggle{
 }
 @media(max-width:700px){.theme-toggle{margin:2px 0 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+/* LIGHT MODE — targeted contrast fixes from visual review (2026-12-17) */
+/* Keep the home title's gradient rich enough to read against the pastel background. */
+body[data-theme="light"] .hero h1 span{
+  background:linear-gradient(100deg,#74449d 0%,#a34791 48%,#7545b0 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  filter:drop-shadow(0 2px 9px rgba(145,76,157,.12));
+}
+/* The artwork should feel like a floating illustration, not a boxed image. */
+body[data-theme="light"] .artwork-frame::before{
+  border-color:transparent!important;box-shadow:none!important;
+}
+body[data-theme="light"] .artwork-frame{
+  border:0!important;outline:0!important;
+  box-shadow:none!important;background:transparent!important;
+}
+body[data-theme="light"] .artwork-glow{
+  background:radial-gradient(ellipse,rgba(218,153,224,.22),rgba(245,190,224,.1) 42%,transparent 72%)!important;
+}
+/* Make the animated drifting star field visible independently of the constellations. */
+body[data-theme="light"] .cosmic-atmosphere{
+  opacity:.9!important;
+  background:
+    radial-gradient(2px 2px at 12% 22%,rgba(126,73,164,.72) 98%,transparent 100%),
+    radial-gradient(1.7px 1.7px at 68% 14%,rgba(190,83,155,.78) 98%,transparent 100%),
+    radial-gradient(2.2px 2.2px at 86% 72%,rgba(127,83,177,.68) 98%,transparent 100%),
+    radial-gradient(1.6px 1.6px at 38% 88%,rgba(174,91,157,.72) 98%,transparent 100%),
+    radial-gradient(1.4px 1.4px at 25% 56%,rgba(132,91,181,.55) 98%,transparent 100%)!important;
+  background-size:310px 280px,390px 340px,460px 420px,350px 390px,270px 310px!important;
+  mix-blend-mode:normal!important;
+  filter:drop-shadow(0 0 2px rgba(180,111,190,.25));
+}
+body[data-theme="light"] .cosmic-atmosphere::before{
+  border-color:rgba(143,91,181,.2)!important;
+  box-shadow:0 0 0 28px rgba(143,91,181,.035),0 0 0 74px rgba(143,91,181,.025),inset 0 0 80px rgba(158,104,211,.11)!important;
+}
+body[data-theme="light"] .cosmic-atmosphere::after{
+  border-color:rgba(198,105,167,.22)!important;
+  box-shadow:0 0 0 18px rgba(198,105,167,.035),0 0 52px rgba(177,111,221,.13),inset -18px -18px 55px rgba(241,139,200,.12)!important;
+}
+/* Archive introduction: preserve the hierarchy while darkening its supporting copy. */
+body[data-theme="light"] .archive-hero .eyebrow{color:#98458f!important}
+body[data-theme="light"] .archive-hero h1{color:#382047!important}
+body[data-theme="light"] .archive-hero-copy>p:last-child{
+  color:#584365!important;text-shadow:none!important;
+}
+/* Schedule group headings are section labels, not muted body copy. */
+body[data-theme="light"] .group-section-heading{
+  color:#91458f!important;font-weight:800!important;
+  text-shadow:0 1px 8px rgba(197,112,180,.14)!important;
+}
+body[data-theme="light"] .group-button small{color:#70577d!important}
+body[data-theme="light"] .talent-status{color:#984783!important}
+/* The secondary About-page action needs a defined foreground, surface and border. */
+body[data-theme="light"] .actions .button.secondary{
+  color:#663b82!important;background:linear-gradient(115deg,#fffaff,#f5e7fb)!important;
+  border:1px solid rgba(143,85,169,.48)!important;
+  box-shadow:0 7px 22px rgba(103,69,125,.12),inset 0 1px 0 #fff!important;
+}
+body[data-theme="light"] .actions .button.secondary:hover{
+  color:#8d3f87!important;background:#fff7fd!important;
+  border-color:rgba(198,105,167,.72)!important;
+  box-shadow:0 10px 27px rgba(132,78,157,.17)!important;
+}
