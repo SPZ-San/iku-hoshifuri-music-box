@@ -756,11 +756,32 @@
     "performers": [
       "Iku Hoshifuri"
     ],
-    "type": "Solo cover",
+    "type": "Short Cover",
     "videoId": "VU_M61rCZN0",
     "url": "https://www.youtube.com/watch?v=VU_M61rCZN0",
     "publishedAt": "2023-06-18",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Queen Bee"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P051",
