@@ -1090,7 +1090,40 @@
     "videoId": "PpGLS4GNAv0",
     "url": "https://www.youtube.com/watch?v=PpGLS4GNAv0",
     "publishedAt": "2024-03-30",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Wanuka"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kururu"
+        ]
+      },
+      {
+        "role": "Animation",
+        "people": [
+          "Rikkuchan"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "kalʞk"
+        ]
+      }
+    ],
+    "sourceNote": "Full-cover classification confirmed by the user; performance details and credits transcribed from the YouTube description supplied on 2026-12-17."
   },
   {
     "id": "P045",
