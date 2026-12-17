@@ -1188,7 +1188,40 @@
     "videoId": "opvCuTqJynY",
     "url": "https://www.youtube.com/watch?v=opvCuTqJynY",
     "publishedAt": "2024-03-09",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Kim Petras"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "SuperDarkAqua"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kururu"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "冬村明"
+        ]
+      },
+      {
+        "role": "Vocals / Video",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      }
+    ],
+    "sourceNote": "Full-cover classification confirmed by the user and supported by the YouTube description; performance details and credits transcribed from the description supplied by the user on 2026-12-17."
   },
   {
     "id": "P047",
