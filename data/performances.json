@@ -1035,7 +1035,49 @@
     "videoId": "kczQ9ndBPJ4",
     "url": "https://www.youtube.com/watch?v=kczQ9ndBPJ4",
     "publishedAt": "2023-10-14",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Perfume"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "Utacchaou"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Tsukkun"
+        ]
+      },
+      {
+        "role": "Guest Vocals",
+        "people": [
+          "Pina Pengin",
+          "Sara Nagare"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "Free Motion Background Loop",
+          "All Background Videos",
+          "SUNARI VFX"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P044",
