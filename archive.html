@@ -412,7 +412,7 @@
       const filtered = entries.filter(entry => {
         const searchable = [entry.title, entry.id, categoryLabel(entry.category), entry.type,
           ...(entry.performers || []), ...(entry.performances || []).flatMap(performance =>
-            [performance.title, performance.type, ...(performance.performers || [])]
+            [performance.title, performance.type, performance.version, ...(performance.performers || [])]
           )].join(" ").toLowerCase();
         return matchesCategory(entry) && searchable.includes(query);
       });
@@ -450,7 +450,7 @@
               escapeHTML(performance.url || ('https://www.youtube.com/watch?v=' + encodeURIComponent(videoId))) +
               '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>'
             : '<div class="video-links"><span class="performance-missing-link">Video link not recorded</span></div>';
-          const details = [performance.type, people].filter(Boolean).map(escapeHTML).join(" · ");
+          const details = [performance.type, performance.version, people].filter(Boolean).map(escapeHTML).join(" · ");
           return '<article class="song-card performance-card"><div class="song-card-layout"><div class="song-card-content">' +
             '<div class="song-top"><h3>' + escapeHTML(title) + '</h3><span class="song-id">' + escapeHTML(performance.id || entry.id) + '</span></div>' +
             '<p class="song-meta"><span class="parent-song-label">Song:</span> ' + escapeHTML(entry.title) + ' · ' + escapeHTML(categoryText) + '</p>' +
