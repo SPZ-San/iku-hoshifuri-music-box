@@ -708,7 +708,41 @@
     "videoId": "SxHViR6hn8k",
     "url": "https://www.youtube.com/watch?v=SxHViR6hn8k",
     "publishedAt": "2023-10-23",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "MikitoP"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Tsukkun"
+        ]
+      },
+      {
+        "role": "Guest Vocals",
+        "people": [
+          "Aoi Tokimori"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "All Background Videos",
+          "For Film Creation"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Credits transcribed from the YouTube description supplied by the user on 2026-12-17; content type retained as Short Cover."
   },
   {
     "id": "P038",
