@@ -450,7 +450,8 @@
               escapeHTML(performance.url || ('https://www.youtube.com/watch?v=' + encodeURIComponent(videoId))) +
               '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>'
             : '<div class="video-links"><span class="performance-missing-link">Video link not recorded</span></div>';
-          const details = [performance.type, performance.version, people].filter(Boolean).map(escapeHTML).join(" · ");
+          const displayType = performance.version === "Full Cover" ? "Cover" : performance.type;
+          const details = [displayType, people].filter(Boolean).map(escapeHTML).join(" · ");
           return '<article class="song-card performance-card"><div class="song-card-layout"><div class="song-card-content">' +
             '<div class="song-top"><h3>' + escapeHTML(title) + '</h3><span class="song-id">' + escapeHTML(performance.id || entry.id) + '</span></div>' +
             '<p class="song-meta"><span class="parent-song-label">Song:</span> ' + escapeHTML(entry.title) + ' · ' + escapeHTML(categoryText) + '</p>' +
