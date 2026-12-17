@@ -936,7 +936,34 @@
     "videoId": "J8WhOzEx3Hs",
     "url": "https://www.youtube.com/watch?v=J8WhOzEx3Hs",
     "publishedAt": "2023-10-15",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "DATEKEN"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Kuroki"
+        ]
+      },
+      {
+        "role": "Assets",
+        "people": [
+          "Usaneko Memory"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P042",
