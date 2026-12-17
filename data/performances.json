@@ -458,14 +458,40 @@
     "songId": "S007",
     "title": "Artificial",
     "performers": [
-      "Iku Hoshifuri",
-      "CircusP"
+      "Iku Hoshifuri"
     ],
     "type": "Original song",
     "videoId": "Hn0sj-jAScY",
     "url": "https://www.youtube.com/watch?v=Hn0sj-jAScY",
     "publishedAt": "2022-09-18",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Song / Mix & Master",
+        "people": [
+          "CircusP"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "Cyberpyunk"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "rice"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P033",
