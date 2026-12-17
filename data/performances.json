@@ -877,7 +877,53 @@
     "videoId": "U1rm8M8m5vs",
     "url": "https://www.youtube.com/watch?v=U1rm8M8m5vs",
     "publishedAt": "2023-10-16",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Black Biscuits"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "Utacchaou"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Tsukkun"
+        ]
+      },
+      {
+        "role": "Guest Vocals",
+        "people": [
+          "Non Anon",
+          "Akane Jun"
+        ]
+      },
+      {
+        "role": "Assets",
+        "people": [
+          "illust-ya"
+        ]
+      },
+      {
+        "role": "Background Video",
+        "people": [
+          "All Background Videos"
+        ]
+      },
+      {
+        "role": "Video Edit",
+        "people": [
+          "Iku Hoshifuri"
+        ]
+      }
+    ],
+    "sourceNote": "Performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P041",
