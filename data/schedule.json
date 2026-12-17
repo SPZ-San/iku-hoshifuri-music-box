@@ -105,6 +105,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "yura-rikudou",
+    "talentName": "Yura Rikudou",
+    "groupId": "requiem",
+    "groupName": "REQUIEM",
+    "talentStatus": "independent",
+    "title": "【GTA VI】I miss Lucia and Jason! It's been too long!!!!",
+    "startAt": "2026-12-18T14:00:00Z",
+    "url": "https://www.youtube.com/watch?v=-mAophF7YdE",
+    "thumbnail": "https://i.ytimg.com/vi/-mAophF7YdE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCBtjifFFRWiLV59-to2HFwe-B9KQ",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "rita-kamishiro",
     "talentName": "Rita Kamishiro",
     "groupId": "equilibria",
@@ -308,7 +323,7 @@
     "title": "☔Free chat! Weekly Schedule🐣",
     "startAt": "2027-02-21T14:45:00Z",
     "url": "https://www.youtube.com/watch?v=Vsis8jTQK_Y",
-    "thumbnail": "https://i.ytimg.com/vi/Vsis8jTQK_Y/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLAY9NbiOJWNEU6VI5Uy75E2dDELWQ",
+    "thumbnail": "https://i.ytimg.com/vi/Vsis8jTQK_Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAV060hsyL-gy039LGzirunDEXViQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
