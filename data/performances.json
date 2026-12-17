@@ -1136,7 +1136,46 @@
     "videoId": "m7y124O5fgs",
     "url": "https://www.youtube.com/watch?v=m7y124O5fgs",
     "publishedAt": "2024-03-19",
-    "status": "verified"
+    "status": "verified",
+    "credits": [
+      {
+        "role": "Original Artist",
+        "people": [
+          "Yorushika"
+        ]
+      },
+      {
+        "role": "Vocals",
+        "people": [
+          "Hoshifuri Iku"
+        ]
+      },
+      {
+        "role": "Mix",
+        "people": [
+          "Lyrel"
+        ]
+      },
+      {
+        "role": "Instrumental",
+        "people": [
+          "蒼井BLUE"
+        ]
+      },
+      {
+        "role": "Illustration",
+        "people": [
+          "Meyo"
+        ]
+      },
+      {
+        "role": "Video",
+        "people": [
+          "AkiraMV"
+        ]
+      }
+    ],
+    "sourceNote": "Full-cover classification confirmed by the user; performance details and credits transcribed from the YouTube description supplied by the user on 2026-12-17."
   },
   {
     "id": "P046",
