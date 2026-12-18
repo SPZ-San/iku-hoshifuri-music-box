@@ -120,6 +120,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "rita-kamishiro",
+    "talentName": "Rita Kamishiro",
+    "groupId": "equilibria",
+    "groupName": "EQUILIBRIA",
+    "talentStatus": "independent",
+    "title": "lucid Multimedia KARAOKE RELAY!",
+    "startAt": "2026-12-20T01:30:00Z",
+    "url": "https://www.youtube.com/watch?v=HZQbSBwI-Pc",
+    "thumbnail": "https://i.ytimg.com/vi/HZQbSBwI-Pc/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBVCcFjPUVYTsLlCKSQpPsg_bjZyg",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "luto-araka",
     "talentName": "Luto Araka",
     "groupId": "equilibria",
