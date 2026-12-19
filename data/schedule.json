@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "iku-hoshifuri",
-    "talentName": "Iku Hoshifuri",
-    "groupId": "cosmia",
-    "groupName": "COSMIA",
-    "talentStatus": "independent",
-    "title": "【１９日はいくちゃんの日】ダイスを拾ってしまうだけのゲームやるよ【Cosmia】",
-    "startAt": "2026-12-19T13:01:42Z",
-    "url": "https://www.youtube.com/watch?v=U5WqaKup4IE",
-    "thumbnail": "https://i.ytimg.com/vi/U5WqaKup4IE/hq720.jpg?v=6b25e4bb&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC32nMXIf_hoOCuyvbgP1TkH-DHyQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "amau-meiko",
     "talentName": "Amau Meiko",
     "groupId": "nyori-sisters",
@@ -308,7 +293,7 @@
     "title": "【SAVE POINT】",
     "startAt": "2028-04-29T18:20:00Z",
     "url": "https://www.youtube.com/watch?v=NWZt11LYBlI",
-    "thumbnail": "https://i.ytimg.com/vi/NWZt11LYBlI/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLApBgcCh-lLhM9p-9kxagOTa7xwIg",
+    "thumbnail": "https://i.ytimg.com/vi/NWZt11LYBlI/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD2lccpfLO4fMtso9q3v-m0FtRUWA",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
