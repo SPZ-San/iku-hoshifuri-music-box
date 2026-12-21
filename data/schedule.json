@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "luto-araka",
-    "talentName": "Luto Araka",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "Oh Waifu Dearest... You Lost All Our Money And Now We Work For Black Company....😈",
-    "startAt": "2026-12-21T12:05:33Z",
-    "url": "https://www.youtube.com/watch?v=MEGKoOrrQqY",
-    "thumbnail": "https://i.ytimg.com/vi/MEGKoOrrQqY/hq720.jpg?v=6b28cb80&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAc5Iqlir2tLnUgsVaEViOgn-WACQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "yura-rikudou",
     "talentName": "Yura Rikudou",
     "groupId": "requiem",
@@ -23,7 +8,7 @@
     "title": "【GTA VI】AHHHHH",
     "startAt": "2026-12-21T14:28:03Z",
     "url": "https://www.youtube.com/watch?v=PoJNDuoD4TI",
-    "thumbnail": "https://i.ytimg.com/vi/PoJNDuoD4TI/hq720.jpg?v=6b293644&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCKByXJH16QMxJHrHfOzSLKB3i-ZA",
+    "thumbnail": "https://i.ytimg.com/vi/PoJNDuoD4TI/hq720.jpg?v=6b293644&sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLD9xjJ_ec2aJzmo-3UMtqj6w8V0wA",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "live",
