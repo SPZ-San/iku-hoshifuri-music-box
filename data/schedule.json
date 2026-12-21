@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "iku-hoshifuri",
-    "talentName": "Iku Hoshifuri",
-    "groupId": "cosmia",
-    "groupName": "COSMIA",
-    "talentStatus": "independent",
-    "title": "【Lethal Company】I'm in some interesting company alright....【Cosmia】",
-    "startAt": "2026-12-21T12:00:00Z",
-    "url": "https://www.youtube.com/watch?v=1_hocnVg6Js",
-    "thumbnail": "https://i.ytimg.com/vi/1_hocnVg6Js/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCssSMq3vStDmGsTCn96oV4BHycNQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "upcoming",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "tsukinami-nato",
     "talentName": "Tsukinami Nato",
     "groupId": "nyori-sisters",
@@ -39,6 +24,21 @@
     "startAt": "2026-12-21T12:05:33Z",
     "url": "https://www.youtube.com/watch?v=MEGKoOrrQqY",
     "thumbnail": "https://i.ytimg.com/vi/MEGKoOrrQqY/hq720.jpg?v=6b28cb80&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAc5Iqlir2tLnUgsVaEViOgn-WACQ",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "live",
+    "isLiveRoom": true
+  },
+  {
+    "talentId": "iku-hoshifuri",
+    "talentName": "Iku Hoshifuri",
+    "groupId": "cosmia",
+    "groupName": "COSMIA",
+    "talentStatus": "independent",
+    "title": "【Lethal Company】I'm in some interesting company alright....【Cosmia】",
+    "startAt": "2026-12-21T12:06:31Z",
+    "url": "https://www.youtube.com/watch?v=1_hocnVg6Js",
+    "thumbnail": "https://i.ytimg.com/vi/1_hocnVg6Js/hq720.jpg?v=6b289959&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCssSMq3vStDmGsTCn96oV4BHycNQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "live",
