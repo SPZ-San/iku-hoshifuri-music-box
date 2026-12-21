@@ -15,21 +15,6 @@
     "isLiveRoom": true
   },
   {
-    "talentId": "luto-araka",
-    "talentName": "Luto Araka",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "Oh Waifu Dearest... You Lost All Our Money And Now We Work For Black Company....😈",
-    "startAt": "2026-12-21T12:00:00Z",
-    "url": "https://www.youtube.com/watch?v=MEGKoOrrQqY",
-    "thumbnail": "https://i.ytimg.com/vi/MEGKoOrrQqY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAc5Iqlir2tLnUgsVaEViOgn-WACQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "upcoming",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "yura-rikudou",
     "talentName": "Yura Rikudou",
     "groupId": "requiem",
@@ -39,6 +24,21 @@
     "startAt": "2026-12-21T12:00:00Z",
     "url": "https://www.youtube.com/watch?v=-mAophF7YdE",
     "thumbnail": "https://i.ytimg.com/vi/-mAophF7YdE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCBtjifFFRWiLV59-to2HFwe-B9KQ",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
+    "talentId": "luto-araka",
+    "talentName": "Luto Araka",
+    "groupId": "equilibria",
+    "groupName": "EQUILIBRIA",
+    "talentStatus": "independent",
+    "title": "Oh Waifu Dearest... You Lost All Our Money And Now We Work For Black Company....😈",
+    "startAt": "2026-12-21T12:00:00Z",
+    "url": "https://www.youtube.com/watch?v=MEGKoOrrQqY",
+    "thumbnail": "https://i.ytimg.com/vi/MEGKoOrrQqY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAc5Iqlir2tLnUgsVaEViOgn-WACQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
