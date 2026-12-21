@@ -135,6 +135,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "iku-hoshifuri",
+    "talentName": "Iku Hoshifuri",
+    "groupId": "cosmia",
+    "groupName": "COSMIA",
+    "talentStatus": "independent",
+    "title": "VIP ARCHIVE: November 2026",
+    "startAt": "2026-12-27T04:00:00Z",
+    "url": "https://www.youtube.com/watch?v=_Rgez4TvdEE",
+    "thumbnail": "https://i.ytimg.com/vi/_Rgez4TvdEE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC_fWdXJA7y1eQ37tSLYEUNAPoBMw",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "luto-araka",
     "talentName": "Luto Araka",
     "groupId": "equilibria",
