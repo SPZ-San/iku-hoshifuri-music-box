@@ -45,21 +45,6 @@
     "isLiveRoom": true
   },
   {
-    "talentId": "luto-araka",
-    "talentName": "Luto Araka",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "REPO w/ Iku and Nato 😈",
-    "startAt": "2026-12-21T12:00:00Z",
-    "url": "https://www.youtube.com/watch?v=MEGKoOrrQqY",
-    "thumbnail": "https://i.ytimg.com/vi/MEGKoOrrQqY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAc5Iqlir2tLnUgsVaEViOgn-WACQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "upcoming",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "iku-hoshifuri",
     "talentName": "Iku Hoshifuri",
     "groupId": "cosmia",
@@ -69,6 +54,21 @@
     "startAt": "2026-12-21T12:00:00Z",
     "url": "https://www.youtube.com/watch?v=1_hocnVg6Js",
     "thumbnail": "https://i.ytimg.com/vi/1_hocnVg6Js/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCssSMq3vStDmGsTCn96oV4BHycNQ",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
+    "talentId": "luto-araka",
+    "talentName": "Luto Araka",
+    "groupId": "equilibria",
+    "groupName": "EQUILIBRIA",
+    "talentStatus": "independent",
+    "title": "REPO w/ Iku and Nato 😈",
+    "startAt": "2026-12-21T12:00:00Z",
+    "url": "https://www.youtube.com/watch?v=MEGKoOrrQqY",
+    "thumbnail": "https://i.ytimg.com/vi/MEGKoOrrQqY/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAc5Iqlir2tLnUgsVaEViOgn-WACQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
