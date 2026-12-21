@@ -45,21 +45,6 @@
     "isLiveRoom": true
   },
   {
-    "talentId": "yura-rikudou",
-    "talentName": "Yura Rikudou",
-    "groupId": "requiem",
-    "groupName": "REQUIEM",
-    "talentStatus": "independent",
-    "title": "【GTA VI】I miss Lucia and Jason! It's been too long!!!!",
-    "startAt": "2026-12-21T13:23:11Z",
-    "url": "https://www.youtube.com/watch?v=-mAophF7YdE",
-    "thumbnail": "https://i.ytimg.com/vi/-mAophF7YdE/hq720.jpg?v=6b233367&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCBtjifFFRWiLV59-to2HFwe-B9KQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "oumiya-emma",
     "talentName": "Oumiya Emma",
     "groupId": "cerulea",
@@ -188,7 +173,7 @@
     "title": "【ASMR】Umi the Cat Noises",
     "startAt": "2026-12-30T04:00:00Z",
     "url": "https://www.youtube.com/watch?v=LZUDnq1OHE8",
-    "thumbnail": "https://i.ytimg.com/vi/LZUDnq1OHE8/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARg-IFYocjAPuALzGA==&rs=AOn4CLC8CIFYYekd6XoUtFMLsYsjAB06yg",
+    "thumbnail": "https://i.ytimg.com/vi/LZUDnq1OHE8/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARg-IFYocjAP&rs=AOn4CLA7KjuahQjAsrpPR0oBZyzS8B1V2A",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
