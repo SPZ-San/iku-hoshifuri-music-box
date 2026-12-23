@@ -15,6 +15,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "mako-sameshima",
+    "talentName": "Mako Sameshima",
+    "groupId": "cerulea",
+    "groupName": "CERULEA",
+    "talentStatus": "independent",
+    "title": "【12 STREAMS OF XMAS】klaus watchalong!",
+    "startAt": "2026-12-23T20:00:00Z",
+    "url": "https://www.youtube.com/watch?v=3JIbIgKH-qA",
+    "thumbnail": "https://i.ytimg.com/vi/3JIbIgKH-qA/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDzCfCeOpHveJbKLPHAsflxTQuMTQ",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "rita-kamishiro",
     "talentName": "Rita Kamishiro",
     "groupId": "equilibria",
