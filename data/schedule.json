@@ -15,21 +15,6 @@
     "isLiveRoom": true
   },
   {
-    "talentId": "oumiya-emma",
-    "talentName": "Oumiya Emma",
-    "groupId": "cerulea",
-    "groupName": "CERULEA",
-    "talentStatus": "independent",
-    "title": "Give me your attention",
-    "startAt": "2026-12-23T14:41:47Z",
-    "url": "https://www.youtube.com/watch?v=Gm66Co23xfg",
-    "thumbnail": "https://i.ytimg.com/vi/Gm66Co23xfg/hq720.jpg?v=6b2bc6dd&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBiGqST18dt_si2_fL6aRBwxv8ZnA",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "rita-kamishiro",
     "talentName": "Rita Kamishiro",
     "groupId": "equilibria",
@@ -218,7 +203,7 @@
     "title": "this week's schedule & free chat!",
     "startAt": "2027-01-02T04:59:00Z",
     "url": "https://www.youtube.com/watch?v=Z_mAxte-GhU",
-    "thumbnail": "https://i.ytimg.com/vi/Z_mAxte-GhU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB65yBATgbkXXGBDb-QCJtOwiV4xw",
+    "thumbnail": "https://i.ytimg.com/vi/Z_mAxte-GhU/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLDaLZd-QQ6SeLKXnQ0OUVb2DzEuXw",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
