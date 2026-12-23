@@ -8,10 +8,25 @@
     "title": "【雪葬】雪かきしたことないけど！任せてください！【らぴぶい/ #奏瑠フルール 】 #vtuber #新人vtuber",
     "startAt": "2026-12-23T12:08:51Z",
     "url": "https://www.youtube.com/watch?v=7POTOLtOgTc",
-    "thumbnail": "https://i.ytimg.com/vi/7POTOLtOgTc/hq720.jpg?v=6b26f510&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLArKN6lqL1gGplMbo9bTcTB14Wckg",
+    "thumbnail": "https://i.ytimg.com/vi/7POTOLtOgTc/hq720.jpg?v=6b26f510&sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLBktFpkhbDKAnbtE1CWnf9ZCM70xQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "live",
+    "isLiveRoom": true
+  },
+  {
+    "talentId": "amau-meiko",
+    "talentName": "Amau Meiko",
+    "groupId": "nyori-sisters",
+    "groupName": "NYORI SISTERS",
+    "talentStatus": "independent",
+    "title": "【メン限Watchalong】『マインクラフト/ザ・ムービー』観よ！／A Minecraft Movie (2025)【Vtuber天羽めいこ】",
+    "startAt": "2026-12-23T13:00:00Z",
+    "url": "https://www.youtube.com/watch?v=SmS0MTBBLTQ",
+    "thumbnail": "https://i.ytimg.com/vi/SmS0MTBBLTQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDZ6GzjlkAgQVk52I8ahRYUkRvYDg",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
     "isLiveRoom": true
   },
   {
