@@ -15,21 +15,6 @@
     "isLiveRoom": true
   },
   {
-    "talentId": "amau-meiko",
-    "talentName": "Amau Meiko",
-    "groupId": "nyori-sisters",
-    "groupName": "NYORI SISTERS",
-    "talentStatus": "independent",
-    "title": "【メン限Watchalong】『マインクラフト/ザ・ムービー』観よ！／A Minecraft Movie (2025)【Vtuber天羽めいこ】",
-    "startAt": "2026-12-23T13:02:06Z",
-    "url": "https://www.youtube.com/watch?v=SmS0MTBBLTQ",
-    "thumbnail": "https://i.ytimg.com/vi/SmS0MTBBLTQ/hq720.jpg?v=6b2bbfb4&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDZ6GzjlkAgQVk52I8ahRYUkRvYDg",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "oumiya-emma",
     "talentName": "Oumiya Emma",
     "groupId": "cerulea",
@@ -323,7 +308,7 @@
     "title": "【FREE CHAT SPACE】",
     "startAt": "2028-02-01T03:00:00Z",
     "url": "https://www.youtube.com/watch?v=uvqEP6gBA7k",
-    "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD6HvZCo9K11qFhEDRa0iEL2n3New",
+    "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLD6yU4zcOBa4B0jgXvV24XV_U4Tyw",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
