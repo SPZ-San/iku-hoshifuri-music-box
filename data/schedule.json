@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "tsukinami-nato",
-    "talentName": "Tsukinami Nato",
-    "groupId": "nyori-sisters",
-    "groupName": "NYORI SISTERS",
-    "talentStatus": "independent",
-    "title": "Speaking of Christmas!【#natolive / #nightreign    】",
-    "startAt": "2026-12-24T13:56:30Z",
-    "url": "https://www.youtube.com/watch?v=TDGs2oSmH60",
-    "thumbnail": "https://i.ytimg.com/vi/TDGs2oSmH60/hq720.jpg?v=6b2d1864&sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCUP6LEW7Sfi-tZ6wvR4VuT3So62g",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "luto-araka",
     "talentName": "Luto Araka",
     "groupId": "equilibria",
