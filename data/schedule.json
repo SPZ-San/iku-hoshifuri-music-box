@@ -36,13 +36,13 @@
     "groupName": "COSMIA",
     "talentStatus": "independent",
     "title": "【ASMR】Iku shows you her entire Sougo collection",
-    "startAt": "2026-12-25T04:00:00Z",
+    "startAt": "2026-12-25T04:00:09Z",
     "url": "https://www.youtube.com/watch?v=Xrnvn3GuK74",
     "thumbnail": "https://i.ytimg.com/vi/Xrnvn3GuK74/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDsOlOHWV6ettc7RabjU9Voyk65Cw",
     "description": "",
-    "eventType": "livestream",
+    "eventType": "premiere",
     "eventStatus": "upcoming",
-    "isLiveRoom": true
+    "isLiveRoom": false
   },
   {
     "talentId": "soul-fleur",
