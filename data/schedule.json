@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "pina-pengin",
-    "talentName": "Pina Pengin",
-    "groupId": "requiem",
-    "groupName": "REQUIEM",
-    "talentStatus": "independent",
-    "title": "Xmas Eve Guerrilla Stream with Pengin Family!",
-    "startAt": "2026-12-25T00:19:53Z",
-    "url": "https://www.youtube.com/watch?v=6LhMjvjmwSY",
-    "thumbnail": "https://i.ytimg.com/vi/6LhMjvjmwSY/hq720.jpg?v=6b2cbeb9&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCpNFFj6WOT7v57U8zxrNWHk09qUw",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "luto-araka",
     "talentName": "Luto Araka",
     "groupId": "equilibria",
@@ -353,7 +338,7 @@
     "title": "【FREE CHAT SPACE】",
     "startAt": "2028-02-01T03:00:00Z",
     "url": "https://www.youtube.com/watch?v=uvqEP6gBA7k",
-    "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD6HvZCo9K11qFhEDRa0iEL2n3New",
+    "thumbnail": "https://i.ytimg.com/vi/uvqEP6gBA7k/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLD6yU4zcOBa4B0jgXvV24XV_U4Tyw",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
