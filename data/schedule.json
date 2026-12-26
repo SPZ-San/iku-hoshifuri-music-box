@@ -45,6 +45,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "uten-hiyori",
+    "talentName": "Uten Hiyori",
+    "groupId": "nyori-sisters",
+    "groupName": "NYORI SISTERS",
+    "talentStatus": "independent",
+    "title": "【歌枠】もう年末な歌枠【Vtuber羽天ひより #ひよりch karaoke】",
+    "startAt": "2026-12-27T10:00:00Z",
+    "url": "https://www.youtube.com/watch?v=-3bbSLX_AxU",
+    "thumbnail": "https://i.ytimg.com/vi/-3bbSLX_AxU/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDdtV6fqlBmKfKOYa-4FZqpceSthw",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "rita-kamishiro",
     "talentName": "Rita Kamishiro",
     "groupId": "equilibria",
