@@ -1,5 +1,20 @@
 [
   {
+    "talentId": "mako-sameshima",
+    "talentName": "Mako Sameshima",
+    "groupId": "cerulea",
+    "groupName": "CERULEA",
+    "talentStatus": "independent",
+    "title": "【12 STREAMS OF XMAS】post christmas yap session!",
+    "startAt": "2026-12-26T22:00:00Z",
+    "url": "https://www.youtube.com/watch?v=QQCoUGvfk8U",
+    "thumbnail": "https://i.ytimg.com/vi/QQCoUGvfk8U/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBfjSkZGxbkIVLnPe9BusIBF9sagA",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "rita-kamishiro",
     "talentName": "Rita Kamishiro",
     "groupId": "equilibria",
