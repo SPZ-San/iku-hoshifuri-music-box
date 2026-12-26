@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "luto-araka",
-    "talentName": "Luto Araka",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "How Better To Spend Christmas Other Than Gaming Together?!!  😈",
-    "startAt": "2026-12-26T02:07:14Z",
-    "url": "https://www.youtube.com/watch?v=KAckw-1Ksjw",
-    "thumbnail": "https://i.ytimg.com/vi/KAckw-1Ksjw/hq720.jpg?v=6b2eb2df&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCYAv7yxy_kDiph5L1zCeN0bvF5mA",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "yura-rikudou",
     "talentName": "Yura Rikudou",
     "groupId": "requiem",
