@@ -4,12 +4,21 @@ from datetime import datetime, timedelta, timezone
 
 os.environ.setdefault("YOUTUBE_API_KEY", "unit-test-placeholder")
 
-from scripts.update_schedule import EXCLUDED_VIDEO_IDS, is_live_broadcast, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure
+from scripts.update_schedule import is_live_broadcast, is_members_only_content, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure
 
 
 class LivestreamLifecycleTests(unittest.TestCase):
-    def test_iku_member_only_archive_is_excluded_from_public_schedule(self):
-        self.assertIn("_Rgez4TvdEE", EXCLUDED_VIDEO_IDS)
+    def test_english_members_only_badge_is_excluded(self):
+        self.assertTrue(is_members_only_content({"thumbnailBadgeViewModel": {"text": "Members only"}}))
+
+    def test_member_only_marker_is_detected_in_accessibility_metadata(self):
+        self.assertTrue(is_members_only_content({"accessibility": {"label": "Members-only live stream"}}))
+
+    def test_japanese_members_only_badge_is_excluded(self):
+        self.assertTrue(is_members_only_content({"badge": "メンバー限定"}))
+
+    def test_public_stream_is_not_mistaken_for_members_only(self):
+        self.assertFalse(is_members_only_content({"badge": "LIVE", "title": "Free chat with members"}))
 
     def test_stream_is_live_after_actual_start(self):
         self.assertTrue(is_live_broadcast({"actualStartTime": "2026-12-06T10:00:00Z"}))
