@@ -275,6 +275,11 @@ def is_members_only_content(value):
     return any(marker in normalized for marker in MEMBERS_ONLY_MARKERS)
 
 
+def should_retain_previous_event(video_id, excluded_members_only_ids):
+    """Do not resurrect a previously listed event after its card is identified as members-only."""
+    return video_id not in excluded_members_only_ids
+
+
 def walk_badge_text(value):
     if isinstance(value, dict):
         badge = value.get("thumbnailBadgeViewModel")
@@ -414,9 +419,10 @@ def resolve_channel_id(talent):
     return items[0]["id"]
 
 
-def collect_page_candidates(page, talent, groups, now, source_kind):
+def collect_page_candidates(page, talent, groups, now, source_kind, excluded_members_only_ids=None):
     data = extract_initial_data(page)
     candidates = {}
+    excluded_members_only_ids = excluded_members_only_ids if excluded_members_only_ids is not None else set()
 
     for model in walk_lockup_models(data):
         if model.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
@@ -425,6 +431,7 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
         if not isinstance(video_id, str) or len(video_id) != 11:
             continue
         if is_members_only_content(model):
+            excluded_members_only_ids.add(video_id)
             continue
         badge_text = " ".join(walk_badge_text(model)).casefold()
         is_live_badge = source_kind == "streams" and "live" in badge_text
@@ -444,7 +451,10 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
 
     for renderer in walk_video_renderers(data):
         video_id = renderer.get("videoId")
-        if not video_id or is_members_only_content(renderer):
+        if not video_id:
+            continue
+        if is_members_only_content(renderer):
+            excluded_members_only_ids.add(video_id)
             continue
         upcoming = renderer.get("upcomingEventData") or {}
         start_epoch = upcoming.get("startTime")
@@ -487,6 +497,7 @@ def main():
     now = datetime.now(timezone.utc)
     candidates = {}
     failed_talent_ids = set()
+    excluded_members_only_ids = set()
     previous_events = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else []
 
     # Avoid search.list entirely: it has a separate, small daily request bucket.
@@ -498,7 +509,7 @@ def main():
         for source_kind in ("videos", "streams"):
             try:
                 page = fetch_channel_page("", talent["handle"], source_kind)
-                found = collect_page_candidates(page, talent, groups, now, source_kind)
+                found = collect_page_candidates(page, talent, groups, now, source_kind, excluded_members_only_ids)
                 for video_id, card in found.items():
                     # Keep a Streams-tab LIVE signal when the same video also appears in Videos.
                     existing = channel_candidates.get(video_id)
@@ -528,6 +539,9 @@ def main():
         video_id = old_event.get("url", "").split("v=")[-1].split("&")[0]
         talent = talent_by_id.get(old_event.get("talentId"))
         if len(video_id) != 11 or not talent:
+            continue
+        if not should_retain_previous_event(video_id, excluded_members_only_ids):
+            print(f"Removed members-only event from public schedule: {old_event.get('title', video_id)}")
             continue
         previous_by_video[video_id] = old_event
         if video_id not in candidates:
