@@ -15,6 +15,9 @@ OUTPUT_PATH = Path("data/schedule.json")
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SAMPLE_PREMIERE_ID = "AwsDGI6oNVQ"
 
+# Exclude Iku's member-only archive room from the public schedule.
+EXCLUDED_VIDEO_IDS = {"_Rgez4TvdEE"}
+
 
 def api_get(resource, params):
     query = dict(params)
@@ -294,7 +297,7 @@ def scan_channel_premieres(channel_id, talent, groups, now):
         if model.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
             continue
         video_id = model.get("contentId", "")
-        if not isinstance(video_id, str) or len(video_id) != 11:
+        if not isinstance(video_id, str) or len(video_id) != 11 or video_id in EXCLUDED_VIDEO_IDS:
             continue
         lockup_count += 1
         badge_text = " ".join(walk_badge_text(model)).casefold()
@@ -424,7 +427,7 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
 
     for renderer in walk_video_renderers(data):
         video_id = renderer.get("videoId")
-        if not video_id:
+        if not video_id or video_id in EXCLUDED_VIDEO_IDS:
             continue
         upcoming = renderer.get("upcomingEventData") or {}
         start_epoch = upcoming.get("startTime")
