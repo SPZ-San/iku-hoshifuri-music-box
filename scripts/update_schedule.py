@@ -15,8 +15,14 @@ OUTPUT_PATH = Path("data/schedule.json")
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 SAMPLE_PREMIERE_ID = "AwsDGI6oNVQ"
 
-# Exclude Iku's member-only archive room from the public schedule.
-EXCLUDED_VIDEO_IDS = {"_Rgez4TvdEE"}
+# YouTube can surface members-only rooms in public channel tabs. Never publish
+# these in the public schedule, regardless of which talent owns the channel.
+MEMBERS_ONLY_MARKERS = (
+    "members only", "members-only", "member only", "member-only",
+    "channel members", "members exclusive", "members-only live",
+    "khusus anggota", "khusus member", "anggota channel",
+    "メンバー限定", "メンバーのみ", "会員限定", "仅限会员", "僅限會員",
+)
 
 
 def api_get(resource, params):
@@ -262,6 +268,13 @@ def walk_lockup_models(value):
             yield from walk_lockup_models(child)
 
 
+def is_members_only_content(value):
+    """Detect membership-restricted content from YouTube card metadata and labels."""
+    serialized = json.dumps(value, ensure_ascii=False).casefold() if not isinstance(value, str) else value.casefold()
+    normalized = serialized.replace("-", " ").replace("_", " ")
+    return any(marker in normalized for marker in MEMBERS_ONLY_MARKERS)
+
+
 def walk_badge_text(value):
     if isinstance(value, dict):
         badge = value.get("thumbnailBadgeViewModel")
@@ -297,7 +310,9 @@ def scan_channel_premieres(channel_id, talent, groups, now):
         if model.get("contentType") != "LOCKUP_CONTENT_TYPE_VIDEO":
             continue
         video_id = model.get("contentId", "")
-        if not isinstance(video_id, str) or len(video_id) != 11 or video_id in EXCLUDED_VIDEO_IDS:
+        if not isinstance(video_id, str) or len(video_id) != 11:
+            continue
+        if is_members_only_content(model):
             continue
         lockup_count += 1
         badge_text = " ".join(walk_badge_text(model)).casefold()
@@ -315,7 +330,7 @@ def scan_channel_premieres(channel_id, talent, groups, now):
     # Retain compatibility with legacy YouTube renderer cards.
     for renderer in walk_video_renderers(data):
         video_id = renderer.get("videoId")
-        if not video_id or not is_premiere_renderer(renderer):
+        if not video_id or is_members_only_content(renderer) or not is_premiere_renderer(renderer):
             continue
         upcoming = renderer.get("upcomingEventData") or {}
         start_epoch = upcoming.get("startTime")
@@ -409,6 +424,8 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
         video_id = model.get("contentId", "")
         if not isinstance(video_id, str) or len(video_id) != 11:
             continue
+        if is_members_only_content(model):
+            continue
         badge_text = " ".join(walk_badge_text(model)).casefold()
         is_live_badge = source_kind == "streams" and "live" in badge_text
         if "upcoming" not in badge_text and "premiere" not in badge_text and not is_live_badge:
@@ -427,7 +444,7 @@ def collect_page_candidates(page, talent, groups, now, source_kind):
 
     for renderer in walk_video_renderers(data):
         video_id = renderer.get("videoId")
-        if not video_id or video_id in EXCLUDED_VIDEO_IDS:
+        if not video_id or is_members_only_content(renderer):
             continue
         upcoming = renderer.get("upcomingEventData") or {}
         start_epoch = upcoming.get("startTime")
