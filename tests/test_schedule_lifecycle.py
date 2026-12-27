@@ -4,10 +4,13 @@ from datetime import datetime, timedelta, timezone
 
 os.environ.setdefault("YOUTUBE_API_KEY", "unit-test-placeholder")
 
-from scripts.update_schedule import is_live_broadcast, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure
+from scripts.update_schedule import EXCLUDED_VIDEO_IDS, is_live_broadcast, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure
 
 
 class LivestreamLifecycleTests(unittest.TestCase):
+    def test_iku_member_only_archive_is_excluded_from_public_schedule(self):
+        self.assertIn("_Rgez4TvdEE", EXCLUDED_VIDEO_IDS)
+
     def test_stream_is_live_after_actual_start(self):
         self.assertTrue(is_live_broadcast({"actualStartTime": "2026-12-06T10:00:00Z"}))
 
