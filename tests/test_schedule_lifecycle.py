@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 os.environ.setdefault("YOUTUBE_API_KEY", "unit-test-placeholder")
 
-from scripts.update_schedule import is_live_broadcast, is_members_only_content, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure
+from scripts.update_schedule import is_live_broadcast, is_members_only_content, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure, should_retain_previous_event
 
 
 class LivestreamLifecycleTests(unittest.TestCase):
@@ -19,6 +19,12 @@ class LivestreamLifecycleTests(unittest.TestCase):
 
     def test_public_stream_is_not_mistaken_for_members_only(self):
         self.assertFalse(is_members_only_content({"badge": "LIVE", "title": "Free chat with members"}))
+
+    def test_previously_listed_members_only_event_is_not_resurrected(self):
+        self.assertFalse(should_retain_previous_event("video1234567", {"video1234567"}))
+
+    def test_previous_public_event_can_still_be_retained(self):
+        self.assertTrue(should_retain_previous_event("public123456", {"members1234"}))
 
     def test_stream_is_live_after_actual_start(self):
         self.assertTrue(is_live_broadcast({"actualStartTime": "2026-12-06T10:00:00Z"}))
