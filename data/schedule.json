@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "tsukinami-nato",
-    "talentName": "Tsukinami Nato",
-    "groupId": "nyori-sisters",
-    "groupName": "NYORI SISTERS",
-    "talentStatus": "independent",
-    "title": "We're drunk.【 NatoTsukinami / #APEX / #NatoLive   】",
-    "startAt": "2026-12-28T12:04:02Z",
-    "url": "https://www.youtube.com/watch?v=q6m-kUZ-dh4",
-    "thumbnail": "https://i.ytimg.com/vi/q6m-kUZ-dh4/hq720.jpg?v=6b324ee4&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCvdPiEyguhYmo7KgCyljpqxfZyEQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "yura-rikudou",
     "talentName": "Yura Rikudou",
     "groupId": "requiem",
@@ -53,7 +38,7 @@
     "title": "【ASMR】Umi the Cat Noises",
     "startAt": "2026-12-30T04:00:00Z",
     "url": "https://www.youtube.com/watch?v=LZUDnq1OHE8",
-    "thumbnail": "https://i.ytimg.com/vi/LZUDnq1OHE8/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARg-IFYocjAPuAL3GA==&rs=AOn4CLBVS_3DffiAAHC4HruB6ZiB06yGWQ",
+    "thumbnail": "https://i.ytimg.com/vi/LZUDnq1OHE8/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARg-IFYocjAP&rs=AOn4CLA7KjuahQjAsrpPR0oBZyzS8B1V2A",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
@@ -188,7 +173,7 @@
     "title": "〖 FREE TALK 〗Just using this for Twitter space and junk",
     "startAt": "2027-06-12T09:25:00Z",
     "url": "https://www.youtube.com/watch?v=Pd8LErV0CgE",
-    "thumbnail": "https://i.ytimg.com/vi/Pd8LErV0CgE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAsWDltsNi6Vds1gDSvavgplfadHw",
+    "thumbnail": "https://i.ytimg.com/vi/Pd8LErV0CgE/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLC1cJVQlms0vwX1YypzdqJh56rXLQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
