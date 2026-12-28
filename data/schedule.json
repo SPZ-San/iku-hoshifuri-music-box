@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "mako-sameshima",
-    "talentName": "Mako Sameshima",
-    "groupId": "cerulea",
-    "groupName": "CERULEA",
-    "talentStatus": "independent",
-    "title": "【DEADLOCK】deranking in the cursed apple",
-    "startAt": "2026-12-28T19:56:31Z",
-    "url": "https://www.youtube.com/watch?v=ICNmkFOTIfk",
-    "thumbnail": "https://i.ytimg.com/vi/ICNmkFOTIfk/hq720.jpg?v=6b32be36&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBFhY3uMkvbK9Bhbm4XCQxQyXs1pA",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "rita-kamishiro",
     "talentName": "Rita Kamishiro",
     "groupId": "equilibria",
@@ -38,7 +23,7 @@
     "title": "【ASMR】Umi the Cat Noises",
     "startAt": "2026-12-30T04:00:00Z",
     "url": "https://www.youtube.com/watch?v=LZUDnq1OHE8",
-    "thumbnail": "https://i.ytimg.com/vi/LZUDnq1OHE8/hq720.jpg?sqp=-oaymwE6CNAFEJQDSFXyq4qpAywIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARg-IFYocjAPuAL3GA==&rs=AOn4CLBVS_3DffiAAHC4HruB6ZiB06yGWQ",
+    "thumbnail": "https://i.ytimg.com/vi/LZUDnq1OHE8/hq720.jpg?sqp=-oaymwE2CNAFEJQDSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARg-IFYocjAP&rs=AOn4CLA7KjuahQjAsrpPR0oBZyzS8B1V2A",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
