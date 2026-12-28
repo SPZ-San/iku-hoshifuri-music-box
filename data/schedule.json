@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "rita-kamishiro",
-    "talentName": "Rita Kamishiro",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "Monster in the Mist?! Time to Investigate!!  | FIRST PLAY: Trails in the Sky SC",
-    "startAt": "2026-12-27T23:01:21Z",
-    "url": "https://www.youtube.com/watch?v=3Twz3xgum_Q",
-    "thumbnail": "https://i.ytimg.com/vi/3Twz3xgum_Q/hq720.jpg?v=6b2aaa18&sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC9xg=&rs=AOn4CLCHip7T6NCbximZ9TSOsEsajlmBsQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "naki-kamizuki",
     "talentName": "Naki Kamizuki",
     "groupId": "everafter",
