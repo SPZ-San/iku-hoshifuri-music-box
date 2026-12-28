@@ -1,5 +1,20 @@
 [
   {
+    "talentId": "tsukinami-nato",
+    "talentName": "Tsukinami Nato",
+    "groupId": "nyori-sisters",
+    "groupName": "NYORI SISTERS",
+    "talentStatus": "independent",
+    "title": "We're drunk.【 NatoTsukinami / #APEX / #NatoLive   】",
+    "startAt": "2026-12-28T12:00:00Z",
+    "url": "https://www.youtube.com/watch?v=q6m-kUZ-dh4",
+    "thumbnail": "https://i.ytimg.com/vi/q6m-kUZ-dh4/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCvdPiEyguhYmo7KgCyljpqxfZyEQ",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "yura-rikudou",
     "talentName": "Yura Rikudou",
     "groupId": "requiem",
@@ -128,7 +143,7 @@
     "title": "☔Free chat! Weekly Schedule🐣",
     "startAt": "2027-02-21T14:45:00Z",
     "url": "https://www.youtube.com/watch?v=Vsis8jTQK_Y",
-    "thumbnail": "https://i.ytimg.com/vi/Vsis8jTQK_Y/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBG7sJQZ3z_ZxSPOVRyQwYUA838RA",
+    "thumbnail": "https://i.ytimg.com/vi/Vsis8jTQK_Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAV060hsyL-gy039LGzirunDEXViQ",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
