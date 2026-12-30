@@ -1,5 +1,20 @@
 [
   {
+    "talentId": "yura-rikudou",
+    "talentName": "Yura Rikudou",
+    "groupId": "requiem",
+    "groupName": "REQUIEM",
+    "talentStatus": "independent",
+    "title": "【GTA VI】Chapter 4 for real today!!",
+    "startAt": "2026-12-30T13:00:00Z",
+    "url": "https://www.youtube.com/watch?v=FAfni1j7xuQ",
+    "thumbnail": "https://i.ytimg.com/vi/FAfni1j7xuQ/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDJmKKuClJB-zyHchAWg_TC1W9ITA",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "rita-kamishiro",
     "talentName": "Rita Kamishiro",
     "groupId": "equilibria",
@@ -113,7 +128,7 @@
     "title": "☔Free chat! Weekly Schedule🐣",
     "startAt": "2027-02-21T14:45:00Z",
     "url": "https://www.youtube.com/watch?v=Vsis8jTQK_Y",
-    "thumbnail": "https://i.ytimg.com/vi/Vsis8jTQK_Y/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAV060hsyL-gy039LGzirunDEXViQ",
+    "thumbnail": "https://i.ytimg.com/vi/Vsis8jTQK_Y/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLBG7sJQZ3z_ZxSPOVRyQwYUA838RA",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
