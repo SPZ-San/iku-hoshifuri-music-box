@@ -647,7 +647,12 @@ def main():
             previous = card.get("previous", {})
             is_premiere = "premiere" in card.get("badge", "").casefold() or previous.get("eventType") == "premiere"
             event_type = "premiere" if is_premiere else "livestream"
-            event_status = resolve_event_status(is_live, event_type)
+            # A Premiere is in progress once its scheduled start has passed,
+            # provided YouTube has not reported actualEndTime (checked above).
+            # YouTube may not expose Premiere playback through actualStartTime
+            # or liveBroadcastContent, so do not rely on livestream signals.
+            premiere_in_progress = is_premiere and start <= now
+            event_status = resolve_event_status(is_live or premiere_in_progress, event_type)
             title = card.get("title") or snippet.get("title") or f'{talent["name"]} {event_type.title()}'
             thumbnail = card.get("thumbnail", "")
             if not thumbnail:
