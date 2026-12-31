@@ -280,6 +280,11 @@ def should_retain_previous_event(video_id, excluded_members_only_ids):
     return video_id not in excluded_members_only_ids
 
 
+def resolve_event_status(is_live, event_type):
+    """Keep an in-progress Premiere visible just like an in-progress livestream."""
+    return "live" if is_live else "upcoming"
+
+
 def walk_badge_text(value):
     if isinstance(value, dict):
         badge = value.get("thumbnailBadgeViewModel")
@@ -642,7 +647,7 @@ def main():
             previous = card.get("previous", {})
             is_premiere = "premiere" in card.get("badge", "").casefold() or previous.get("eventType") == "premiere"
             event_type = "premiere" if is_premiere else "livestream"
-            event_status = "live" if is_live and event_type == "livestream" else "upcoming"
+            event_status = resolve_event_status(is_live, event_type)
             title = card.get("title") or snippet.get("title") or f'{talent["name"]} {event_type.title()}'
             thumbnail = card.get("thumbnail", "")
             if not thumbnail:
