@@ -134,8 +134,8 @@ function renderSchedule(){
    const date=eventDate(event);const videoId=getVideoId(event.url);const eventTalent=talents.find(item=>item.id===event.talentId);
    const image=event.thumbnail||(videoId?"https://i.ytimg.com/vi/"+encodeURIComponent(videoId)+"/hqdefault.jpg":"");
    const type=event.eventType==="premiere"?"premiere":"livestream";const isLive=event.eventStatus==="live"||event.isLiveNow===true;
-   const label=isLive?"LIVE NOW":type==="premiere"?"PREMIERE":"LIVESTREAM";
-   const action=isLive?"Watch Live Stream ↗":type==="premiere"?"Watch Premiere ↗":"Open YouTube Waiting Room ↗";
+   const label=isLive?(type==="premiere"?"PREMIERE NOW":"LIVE NOW"):type==="premiere"?"PREMIERE":"LIVESTREAM";
+   const action=type==="premiere"?"Watch Premiere ↗":isLive?"Watch Live Stream ↗":"Open YouTube Waiting Room ↗";
    return '<article class="event'+(isLive?' is-live':'')+'"><div class="thumb">'+(image?'<img src="'+escapeHTML(image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'✦')+'</div><div>'+(allTalents?'<p class="event-talent">'+escapeHTML(eventTalent?.name||"PRIMA Project")+'</p>':'')+'<span class="event-type '+(isLive?'live':type)+'">'+(isLive?'<i class="live-pulse"></i>':'')+label+'</span><h3>'+escapeHTML(event.title||((allTalents?eventTalent?.name:talent.name)||"PRIMA Project")+(type==="premiere"?" Premiere":" Livestream"))+'</h3><p class="event-meta">'+(isLive?'Streaming now · Started ':'')+escapeHTML(formatDate(date))+'<br>'+escapeHTML(formatTime(date))+'</p><a class="open-link" href="'+escapeHTML(event.url)+'" target="_blank" rel="noopener noreferrer">'+action+'</a></div></article>';
   }).join("");
   return '<section class="day-section"><h2 class="day-heading">'+escapeHTML(new Intl.DateTimeFormat(undefined,{weekday:"long",day:"numeric",month:"long"}).format(group.date))+'</h2><div class="events">'+cards+'</div></section>';
