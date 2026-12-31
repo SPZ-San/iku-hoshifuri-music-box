@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 os.environ.setdefault("YOUTUBE_API_KEY", "unit-test-placeholder")
 
-from scripts.update_schedule import is_live_broadcast, is_members_only_content, is_schedule_announcement, is_within_waiting_room_grace, should_preserve_after_api_failure, should_retain_previous_event
+from scripts.update_schedule import is_live_broadcast, is_members_only_content, is_schedule_announcement, is_within_waiting_room_grace, resolve_event_status, should_preserve_after_api_failure, should_retain_previous_event
 
 
 class LivestreamLifecycleTests(unittest.TestCase):
@@ -28,6 +28,12 @@ class LivestreamLifecycleTests(unittest.TestCase):
 
     def test_stream_is_live_after_actual_start(self):
         self.assertTrue(is_live_broadcast({"actualStartTime": "2026-12-06T10:00:00Z"}))
+
+    def test_in_progress_premiere_gets_live_status(self):
+        self.assertEqual(resolve_event_status(True, "premiere"), "live")
+
+    def test_future_premiere_remains_upcoming(self):
+        self.assertEqual(resolve_event_status(False, "premiere"), "upcoming")
 
     def test_stream_is_not_live_before_actual_start(self):
         self.assertFalse(is_live_broadcast({}))
