@@ -15,6 +15,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "amau-meiko",
+    "talentName": "Amau Meiko",
+    "groupId": "nyori-sisters",
+    "groupName": "NYORI SISTERS",
+    "talentStatus": "independent",
+    "title": "【#Chat】2026年！年納め雑談【Vtuber天羽めいこ】",
+    "startAt": "2026-12-31T12:30:00Z",
+    "url": "https://www.youtube.com/watch?v=Z4gRnHXR0Z0",
+    "thumbnail": "https://i.ytimg.com/vi/Z4gRnHXR0Z0/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDukgIrd6JQFYAbWXM6B9B0BOlf_A",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "naki-kamizuki",
     "talentName": "Naki Kamizuki",
     "groupId": "everafter",
