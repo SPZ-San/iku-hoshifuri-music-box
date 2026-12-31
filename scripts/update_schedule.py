@@ -285,6 +285,11 @@ def resolve_event_status(is_live, event_type):
     return "live" if is_live else "upcoming"
 
 
+def is_broadcast_ended(live_details):
+    """YouTube's actualEndTime is the authoritative end signal for any room."""
+    return bool((live_details or {}).get("actualEndTime"))
+
+
 def walk_badge_text(value):
     if isinstance(value, dict):
         badge = value.get("thumbnailBadgeViewModel")
@@ -600,7 +605,7 @@ def main():
             # YouTube's actualEndTime is authoritative: never keep a room
             # when the broadcast has an end timestamp, regardless of badge
             # text or liveBroadcastContent.
-            if actual_end:
+            if is_broadcast_ended(live_details):
                 talent_name = card.get("talent", {}).get("name", "unknown talent")
                 print(
                     f"Skipped ended stream for {talent_name}: "
