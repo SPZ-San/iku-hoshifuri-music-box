@@ -1,20 +1,5 @@
 [
   {
-    "talentId": "rita-kamishiro",
-    "talentName": "Rita Kamishiro",
-    "groupId": "equilibria",
-    "groupName": "EQUILIBRIA",
-    "talentStatus": "independent",
-    "title": "DEFEAT Mr. Okumura!! We can SAVE Haru!! | Persona 5 Royal",
-    "startAt": "2027-01-01T00:01:16Z",
-    "url": "https://www.youtube.com/watch?v=JPjRQrq0Kqc",
-    "thumbnail": "https://i.ytimg.com/vi/JPjRQrq0Kqc/hq720.jpg?v=6b367b82&sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBknkAgmg7SKKDEMSKpLGtKmBZxLQ",
-    "description": "",
-    "eventType": "livestream",
-    "eventStatus": "live",
-    "isLiveRoom": true
-  },
-  {
     "talentId": "luto-araka",
     "talentName": "Luto Araka",
     "groupId": "equilibria",
@@ -98,7 +83,7 @@
     "title": "【雑談】ただいま！そしてあけおめです！【らぴぶい/ #奏瑠フルール 】 #vtuber",
     "startAt": "2027-01-02T11:00:00Z",
     "url": "https://www.youtube.com/watch?v=qqhWHgsmNfw",
-    "thumbnail": "https://i.ytimg.com/vi/qqhWHgsmNfw/hq720.jpg?sqp=-oaymwEgCNAFEJQDSFXyq4qpAxIIARUAAIhCGAFwAcABBrgC8xg=&rs=AOn4CLAlQomsWXazLhGgX8SGR5XX15-zcQ",
+    "thumbnail": "https://i.ytimg.com/vi/qqhWHgsmNfw/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDYV_y_ZA26yCV46OqjDFejrQPJKg",
     "description": "",
     "eventType": "livestream",
     "eventStatus": "upcoming",
