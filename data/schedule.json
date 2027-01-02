@@ -90,6 +90,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "shiki-miyoshino",
+    "talentName": "Shiki Miyoshino",
+    "groupId": "requiem",
+    "groupName": "REQUIEM",
+    "talentStatus": "independent",
+    "title": "SNOWED UNDER",
+    "startAt": "2027-01-05T20:30:00Z",
+    "url": "https://www.youtube.com/watch?v=mCVl2uHDfy8",
+    "thumbnail": "https://i.ytimg.com/vi/mCVl2uHDfy8/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDMJYSFGTxtCCnxzVeu6_oQUxoD4A",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "amau-meiko",
     "talentName": "Amau Meiko",
     "groupId": "nyori-sisters",
