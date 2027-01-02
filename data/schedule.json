@@ -75,6 +75,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "shiki-miyoshino",
+    "talentName": "Shiki Miyoshino",
+    "groupId": "requiem",
+    "groupName": "REQUIEM",
+    "talentStatus": "independent",
+    "title": "Returning to Pokemon Shining Pearl!!!!",
+    "startAt": "2027-01-04T20:30:00Z",
+    "url": "https://www.youtube.com/watch?v=frOJWzhr-LE",
+    "thumbnail": "https://i.ytimg.com/vi/frOJWzhr-LE/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB-SlGd4oDGxi6WuVy9y5IQkxU1Dw",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "amau-meiko",
     "talentName": "Amau Meiko",
     "groupId": "nyori-sisters",
