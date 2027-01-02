@@ -45,6 +45,21 @@
     "isLiveRoom": true
   },
   {
+    "talentId": "yura-rikudou",
+    "talentName": "Yura Rikudou",
+    "groupId": "requiem",
+    "groupName": "REQUIEM",
+    "talentStatus": "independent",
+    "title": "【GTA VI】Still too poor for Chapter 4...",
+    "startAt": "2027-01-02T13:00:00Z",
+    "url": "https://www.youtube.com/watch?v=VoL9O4CgZ-c",
+    "thumbnail": "https://i.ytimg.com/vi/VoL9O4CgZ-c/hq720.jpg?sqp=-oaymwEcCNAFEJQDSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCT5eR-ZgdzMSBectzc5hEPv0Ne5Q",
+    "description": "",
+    "eventType": "livestream",
+    "eventStatus": "upcoming",
+    "isLiveRoom": true
+  },
+  {
     "talentId": "luto-araka",
     "talentName": "Luto Araka",
     "groupId": "equilibria",
